@@ -1,0 +1,145 @@
+import Testing
+import Tests_Test_Support
+import Time
+
+enum `Tests.History.Analysis Tests` {}
+
+extension `Tests.History.Analysis Tests` {
+    @Suite
+    struct Test {
+        @Suite struct Unit {}
+        @Suite struct `Edge Case` {}
+    }
+}
+
+// MARK: - Helpers
+
+private func _makeRecord(
+    secondsSinceUnixEpoch: Int64,
+    metricValue: Duration,
+    name: Swift.String = "t",
+    module: Swift.String = "M"
+) -> Tests.History.Record {
+    let id = Tests_Core.Test.ID.stub(name, module: module)
+    let measurement = Test::Test.Benchmark.Measurement(durations: [metricValue])
+    let environment = Test::Test.Environment.capture()
+
+    return Tests.History.Record(
+        timestamp: Time::Time.Instant(secondsSinceUnixEpoch: secondsSinceUnixEpoch),
+        testID: id,
+        metric: .median,
+        metricValue: metricValue,
+        measurement: measurement,
+        environment: environment,
+        coefficientOfVariation: nil,
+        outlierCount: nil
+    )
+}
+
+/// The `none` interpretation for stable trends.
+///
+/// Avoids ambiguity with `Optional.none`.
+private let _noTrend = Test::Test.Benchmark.Trend.Interpretation.none
+
+// MARK: - Unit
+
+extension `Tests.History.Analysis Tests`.Test.Unit {
+    @Test
+    func `detects increasing trend from degrading records`() {
+        // Mann-Kendall needs ~8 monotonic points for Z > 1.96
+        let records = (0..<10).map { i in
+            _makeRecord(
+                secondsSinceUnixEpoch: Int64(i),
+                metricValue: .milliseconds(10 + i * 5)
+            )
+        }
+
+        let analysis = Tests.History.Analysis.analyze(records)
+        #expect(analysis != nil)
+        #expect(analysis?.trend.interpretation == .increasing)
+        #expect(analysis?.recordCount == 10)
+    }
+
+    @Test
+    func `detects decreasing trend from improving records`() {
+        let records = (0..<10).map { i in
+            _makeRecord(
+                secondsSinceUnixEpoch: Int64(i),
+                metricValue: .milliseconds(100 - i * 5)
+            )
+        }
+
+        let analysis = Tests.History.Analysis.analyze(records)
+        #expect(analysis != nil)
+        #expect(analysis?.trend.interpretation == .decreasing)
+    }
+
+    @Test
+    func `computes overall change correctly`() {
+        let records = [
+            _makeRecord(secondsSinceUnixEpoch: 1, metricValue: .milliseconds(100)),
+            _makeRecord(secondsSinceUnixEpoch: 2, metricValue: .milliseconds(110)),
+            _makeRecord(secondsSinceUnixEpoch: 3, metricValue: .milliseconds(120)),
+        ]
+
+        let analysis = Tests.History.Analysis.analyze(records)
+        #expect(analysis != nil)
+
+        // (120 - 100) / 100 = 0.2
+        if let analysis {
+            #expect(abs(analysis.overallChange - 0.2) < 0.001)
+        }
+    }
+
+    @Test
+    func `earliest and latest values match temporal order`() {
+        let records = [
+            _makeRecord(secondsSinceUnixEpoch: 3, metricValue: .milliseconds(30)),
+            _makeRecord(secondsSinceUnixEpoch: 1, metricValue: .milliseconds(10)),
+            _makeRecord(secondsSinceUnixEpoch: 2, metricValue: .milliseconds(20)),
+        ]
+
+        let analysis = Tests.History.Analysis.analyze(records)
+        #expect(analysis != nil)
+
+        if let analysis {
+            let earliestDiff = abs(analysis.earliestValue.inSeconds - 0.010)
+            let latestDiff = abs(analysis.latestValue.inSeconds - 0.030)
+            #expect(earliestDiff < 0.001)
+            #expect(latestDiff < 0.001)
+        }
+    }
+}
+
+// MARK: - EdgeCase
+
+extension `Tests.History.Analysis Tests`.Test.`Edge Case` {
+    @Test
+    func `returns nil with fewer than 3 records`() {
+        let records = [
+            _makeRecord(secondsSinceUnixEpoch: 1, metricValue: .milliseconds(10)),
+            _makeRecord(secondsSinceUnixEpoch: 2, metricValue: .milliseconds(20)),
+        ]
+
+        #expect(Tests.History.Analysis.analyze(records) == nil)
+    }
+
+    @Test
+    func `returns nil with empty records`() {
+        #expect(Tests.History.Analysis.analyze([]) == nil)
+    }
+
+    @Test
+    func `stable values produce no significant trend`() {
+        let records = [
+            _makeRecord(secondsSinceUnixEpoch: 1, metricValue: .milliseconds(10)),
+            _makeRecord(secondsSinceUnixEpoch: 2, metricValue: .milliseconds(10)),
+            _makeRecord(secondsSinceUnixEpoch: 3, metricValue: .milliseconds(10)),
+        ]
+
+        let analysis = Tests.History.Analysis.analyze(records)
+        #expect(analysis != nil)
+        #expect(analysis?.trend.interpretation == _noTrend)
+        #expect(analysis?.overallChange == 0.0)
+    }
+}

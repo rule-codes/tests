@@ -1,0 +1,29 @@
+import Testing
+import Tests_Test_Support
+
+enum `Tests.Baseline.Recording Tests` {}
+
+extension `Tests.Baseline.Recording Tests` {
+    @Suite
+    struct Test {
+        @Suite struct Unit {}
+    }
+}
+
+// MARK: - Unit
+
+extension `Tests.Baseline.Recording Tests`.Test.Unit {
+    @Test
+    func `raw values match expected strings`() {
+        #expect(Tests.Baseline.Recording.normal.rawValue == "normal")
+        #expect(Tests.Baseline.Recording.all.rawValue == "all")
+        #expect(Tests.Baseline.Recording.never.rawValue == "never")
+    }
+
+    @Test
+    func `current defaults to normal`() {
+        // Assumes SWIFT_BENCHMARK_RECORD is not set in the test process.
+        let mode = Tests.Baseline.Recording.current
+        #expect(mode == .normal)
+    }
+}

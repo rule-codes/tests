@@ -1,0 +1,39 @@
+import Synchronization
+
+extension Tests.Diagnostic {
+    /// Thread-safe collector for accumulating performance diagnostics
+    /// across multiple test suites during a test run.
+    ///
+    /// Used by the `.timed()` scope provider to register diagnostics
+    /// as they complete. After all tests finish, the runner prints
+    /// a summary table from the collected diagnostics.
+    public final class Collector: Sendable {
+        private let _storage = Mutex<[Tests.Diagnostic]>([])
+
+        public init() {}
+    }
+}
+
+extension Tests.Diagnostic.Collector {
+    /// Shared collector for the current test run.
+    public static let shared = Tests.Diagnostic.Collector()
+
+    /// Registers a diagnostic from a completed `.timed()` test.
+    public func append(_ diagnostic: Tests.Diagnostic) {
+        _storage.withLock { $0.append(diagnostic) }
+    }
+
+    /// Drains all collected diagnostics, resetting the collector.
+    public func drain() -> [Tests.Diagnostic] {
+        _storage.withLock { diagnostics in
+            let result = diagnostics
+            diagnostics.removeAll()
+            return result
+        }
+    }
+
+    /// Whether any diagnostics have been collected.
+    public var isEmpty: Bool {
+        _storage.withLock { $0.isEmpty }
+    }
+}
