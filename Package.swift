@@ -51,10 +51,6 @@ let package = Package(
             branch: "main"
         ),
         .package(
-            url: "https://github.com/rule-codes/set-ordered",
-            branch: "main"
-        ),
-        .package(
             url: "https://github.com/rule-codes/hash-table",
             branch: "main"
         ),
@@ -71,8 +67,8 @@ let package = Package(
             branch: "main"
         ),
         .package(
-            url: "https://github.com/rule-codes/tree-keyed",
-            branch: "main"
+            url: "https://github.com/rule-codes/tree",
+            branch: "main", traits: ["Dictionary"]
         ),
         .package(url: "https://github.com/rule-codes/kernel", branch: "main"),
         .package(
@@ -147,8 +143,8 @@ let package = Package(
                 .product(name: "Issue Reporting", package: "issue-reporting"),
                 .product(name: "Witnesses", package: "witnesses"),
                 .product(name: "Set", package: "set"),
-                .product(name: "Set Ordered", package: "set-ordered"),
-                .product(name: "Tree Keyed", package: "tree-keyed"),
+                .product(name: "Set Ordered", package: "set"),
+                .product(name: "Tree Keyed", package: "tree"),
                 .product(name: "Hash Indexed Primitive", package: "hash-table"),
                 .product(name: "Hash Table Primitive", package: "hash-table"),
                 .product(
