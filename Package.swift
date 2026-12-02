@@ -86,7 +86,7 @@ let package = Package(
             branch: "main",
             traits: ["Threads"]
         ),
-        .package(url: "https://github.com/rule-codes/threads", branch: "main"),
+        .package(url: "https://github.com/rule-codes/thread", branch: "main"),
         .package(url: "https://github.com/rule-codes/io-kernel", branch: "main"),
         .package(url: "https://github.com/rule-codes/json", branch: "main"),
         .package(url: "https://github.com/rule-codes/loader", branch: "main"),
@@ -218,7 +218,7 @@ let package = Package(
                 .product(name: "Dependency", package: "dependency"),
                 .product(name: "Kernel Clock", package: "kernel"),
                 .product(name: "File System", package: "file-system"),
-                .product(name: "Thread Pool", package: "threads"),
+                .product(name: "Thread Pool", package: "thread"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "Environment", package: "environment"),
                 .product(name: "IO Kernel", package: "io-kernel"),
