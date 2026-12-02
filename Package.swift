@@ -27,10 +27,7 @@ let package = Package(
             url: "https://github.com/rule-codes/ascii",
             branch: "main"
         ),
-        .package(
-            url: "https://github.com/rule-codes/test",
-            branch: "main", traits: [.defaults, "AppleTesting"]
-        ),
+        .package(url: "https://github.com/rule-codes/test", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/binary",
             branch: "main"
@@ -91,10 +88,7 @@ let package = Package(
             url: "https://github.com/rule-codes/sample",
             branch: "main"
         ),
-        .package(
-            url: "https://github.com/rule-codes/environment",
-            branch: "main"
-        ),
+        .package(url: "https://github.com/rule-codes/environment", branch: "main", traits: [.defaults, "AppleTesting"]),
         .package(url: "https://github.com/rule-codes/witnesses", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/html-render",
@@ -135,7 +129,7 @@ let package = Package(
                 .product(name: "Ownership", package: "ownership"),
                 .product(name: "Dependency", package: "dependency"),
                 .product(name: "Loader", package: "kernel"),
-                .product(name: "Issue Reporting", package: "test"),
+                .product(name: "Issue Reporting", package: "environment"),
                 .product(name: "Witnesses", package: "witnesses"),
                 .product(name: "Set", package: "set"),
                 .product(name: "Set Ordered", package: "set"),
@@ -255,7 +249,7 @@ let package = Package(
             name: "Tests Apple Testing Bridge",
             dependencies: [
                 .target(name: "Tests Snapshot"),
-                .product(name: "Issue Reporting Apple Testing", package: "test"),
+                .product(name: "Issue Reporting Apple Testing", package: "environment"),
                 .product(name: "Dependency", package: "dependency"),
             ]
         ),
