@@ -22,6 +22,7 @@ let package = Package(
         .library(name: "Tests Test Support", targets: ["Tests Test Support"]),
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/iso-9899", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/ascii",
             branch: "main"
@@ -171,6 +172,7 @@ let package = Package(
                 .product(name: "JSON", package: "json"),
                 .product(name: "Dependency", package: "dependency"),
                 .product(name: "Kernel", package: "kernel"),
+                .product(name: "ISO 9899 String", package: "iso-9899"),
                 .product(
                     name: "Byte",
                     package: "byte"
