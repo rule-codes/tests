@@ -28,7 +28,7 @@ let package = Package(
         ),
         .package(
             url: "https://github.com/rule-codes/test",
-            branch: "main"
+            branch: "main", traits: [.defaults, "AppleTesting"]
         ),
         .package(
             url: "https://github.com/rule-codes/binary",
@@ -70,7 +70,7 @@ let package = Package(
             url: "https://github.com/rule-codes/tree",
             branch: "main", traits: ["Dictionary"]
         ),
-        .package(url: "https://github.com/rule-codes/kernel", branch: "main"),
+        .package(url: "https://github.com/rule-codes/kernel", branch: "main", traits: [.defaults, "Loader"]),
         .package(
             url: "https://github.com/rule-codes/memory-mapping",
             branch: "main"
@@ -85,13 +85,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/thread", branch: "main"),
         .package(url: "https://github.com/rule-codes/io-kernel", branch: "main"),
         .package(url: "https://github.com/rule-codes/json", branch: "main"),
-        .package(url: "https://github.com/rule-codes/loader", branch: "main"),
         .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
-        .package(
-            url: "https://github.com/rule-codes/issue-reporting",
-            branch: "main",
-            traits: ["AppleTesting"]
-        ),
         .package(
             url: "https://github.com/rule-codes/sample",
             branch: "main"
@@ -139,8 +133,8 @@ let package = Package(
                 .product(name: "Test", package: "test"),
                 .product(name: "Ownership", package: "ownership"),
                 .product(name: "Dependency", package: "dependency"),
-                .product(name: "Loader", package: "loader"),
-                .product(name: "Issue Reporting", package: "issue-reporting"),
+                .product(name: "Loader", package: "kernel"),
+                .product(name: "Issue Reporting", package: "test"),
                 .product(name: "Witnesses", package: "witnesses"),
                 .product(name: "Set", package: "set"),
                 .product(name: "Set Ordered", package: "set"),
@@ -259,7 +253,7 @@ let package = Package(
             name: "Tests Apple Testing Bridge",
             dependencies: [
                 .target(name: "Tests Snapshot"),
-                .product(name: "Issue Reporting Apple Testing", package: "issue-reporting"),
+                .product(name: "Issue Reporting Apple Testing", package: "test"),
                 .product(name: "Dependency", package: "dependency"),
             ]
         ),
