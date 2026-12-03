@@ -1,4 +1,4 @@
-internal import Issue_Reporting
+internal import Environment_Test
 import Synchronization
 public import Test
 
@@ -18,16 +18,14 @@ func _nextExpectationID() -> Test.Expectation.ID {
 }
 
 extension Test.Expectation {
-    /// Reports a failure through ``Test/Issue/Reporter`` when no collector is active, so it reaches the test
+    /// Reports a failure through ``Test/Issue/report()`` when no collector is active, so it reaches the test
     /// runner whose adapter is linked (under Apple's Swift Testing, `Tests Apple Testing Bridge` links one).
     static func _reportExternalFailure(
         _ message: Swift.String,
         at location: Source.Location
     ) {
         guard Collector.current == nil else { return }
-        Test.Issue.Reporter.report(
-            Test.Issue(kind: .unconditional(Test.Text(message)), sourceLocation: location)
-        )
+        Test.Issue(kind: .unconditional(Test.Text(message)), sourceLocation: location).report()
     }
 }
 
@@ -98,7 +96,7 @@ extension Test.Expectation {
     /// Creates a failing expectation and records it with the current collector.
     ///
     /// When no collector is installed, the failure is reported through
-    /// ``Test/Issue/Reporter``.
+    /// ``Test/Issue/report()``.
     ///
     /// - Parameters:
     ///   - message: Description of the failure.
