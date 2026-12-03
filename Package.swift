@@ -106,10 +106,6 @@ let package = Package(
         ),
         .package(url: "https://github.com/rule-codes/memory", branch: "main"),
         .package(
-            url: "https://github.com/rule-codes/memory-allocation",
-            branch: "main"
-        ),
-        .package(
             url: "https://github.com/rule-codes/storage",
             branch: "main",
             traits: ["Generational", "Memory"]
@@ -147,9 +143,9 @@ let package = Package(
                 .product(name: "Buffer", package: "buffer"),
                 .product(name: "Buffer Linear Bounded Primitive", package: "buffer-linear"),
                 .product(name: "Buffer Ring Primitive", package: "buffer-ring"),
-                .product(name: "Memory Allocator Pool", package: "memory-allocation"),
-                .product(name: "Memory Pool", package: "memory-allocation"),
-                .product(name: "Memory Allocator", package: "memory-allocation"),
+                .product(name: "Memory Allocator Pool", package: "memory"),
+                .product(name: "Memory Pool", package: "memory"),
+                .product(name: "Memory Allocator", package: "memory"),
                 .product(name: "Memory", package: "memory"),
                 .product(name: "Storage", package: "storage"),
                 .product(name: "Store", package: "store"),
