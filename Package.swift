@@ -53,14 +53,6 @@ let package = Package(
             branch: "main"
         ),
         .package(
-            url: "https://github.com/rule-codes/ownership-shared",
-            branch: "main"
-        ),
-        .package(
-            url: "https://github.com/rule-codes/buffer-linear",
-            branch: "main"
-        ),
-        .package(
             url: "https://github.com/rule-codes/byte",
             branch: "main"
         ),
@@ -96,8 +88,7 @@ let package = Package(
         ),
         .package(url: "https://github.com/rule-codes/iec-80000-13", branch: "main"),
         .package(url: "https://github.com/swiftlang/swift-syntax.git", "604.0.0"..<"605.0.0"),
-        .package(url: "https://github.com/rule-codes/buffer", branch: "main"),
-        .package(url: "https://github.com/rule-codes/buffer-ring", branch: "main"),
+        .package(url: "https://github.com/rule-codes/buffer", branch: "main", traits: ["Linear", "Ring", "Shared"]),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/formatter",
@@ -132,17 +123,10 @@ let package = Package(
                 .product(name: "Tree Keyed", package: "tree"),
                 .product(name: "Hash Indexed Primitive", package: "hash-table"),
                 .product(name: "Hash Table Primitive", package: "hash-table"),
-                .product(
-                    name: "Ownership Shared Primitive",
-                    package: "ownership-shared"
-                ),
-                .product(
-                    name: "Buffer Linear Primitive",
-                    package: "buffer-linear"
-                ),
+                .product(name: "Buffer Shared", package: "buffer"),
+                .product(name: "Buffer Linear", package: "buffer"),
                 .product(name: "Buffer", package: "buffer"),
-                .product(name: "Buffer Linear Bounded Primitive", package: "buffer-linear"),
-                .product(name: "Buffer Ring Primitive", package: "buffer-ring"),
+                .product(name: "Buffer Ring", package: "buffer"),
                 .product(name: "Memory Allocator Pool", package: "memory"),
                 .product(name: "Memory Pool", package: "memory"),
                 .product(name: "Memory Allocator", package: "memory"),
@@ -163,10 +147,7 @@ let package = Package(
                 .product(name: "Dependency", package: "dependency"),
                 .product(name: "Kernel", package: "kernel"),
                 .product(name: "ISO 9899 String", package: "iso-9899"),
-                .product(
-                    name: "Byte",
-                    package: "byte"
-                ),
+                .product(name: "Byte", package: "byte"),
             ]
         ),
 
@@ -256,18 +237,9 @@ let package = Package(
             name: "Tests Test Support",
             dependencies: [
                 .target(name: "Tests"),
-                .product(
-                    name: "Test",
-                    package: "test"
-                ),
-                .product(
-                    name: "Kernel Test Support",
-                    package: "kernel"
-                ),
-                .product(
-                    name: "File System Test Support",
-                    package: "file-system"
-                ),
+                .product(name: "Test", package: "test"),
+                .product(name: "Kernel Test Support", package: "kernel"),
+                .product(name: "File System Test Support", package: "file-system"),
             ],
             path: "Tests/Support"
         ),
