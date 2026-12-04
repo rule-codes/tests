@@ -22,7 +22,7 @@ extension Test::Test.Snapshot.Test.Unit {
                 as: .html,
                 record: .never,
                 {
-                    HTML.Document { "Hello" }
+                    WHATWG.HTML.Document { "Hello" }
                 },
                 matches: {
                     """

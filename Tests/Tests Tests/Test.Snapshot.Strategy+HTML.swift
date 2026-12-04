@@ -3,17 +3,17 @@ import Testing
 import Tests_Test_Support
 
 extension Test::Test.Snapshot.Strategy
-where Value: HTML.Document.`Protocol`, Format == Swift.String {
+where Value: WHATWG.HTML.Document.`Protocol`, Format == Swift.String {
     static var html: Self {
         .html()
     }
 
-    static func html(configuration: HTML.Context.Configuration = .pretty) -> Self {
+    static func html(configuration: WHATWG.HTML.Context.Configuration = .pretty) -> Self {
         Test::Test.Snapshot.Strategy(
             pathExtension: "html",
             diffing: Test::Test.Snapshot.Diffing.lines,
             snapshot: { value in
-                HTML.Context.Configuration.$current.withValue(configuration) {
+                WHATWG.HTML.Context.Configuration.$current.withValue(configuration) {
                     do {
                         return try Swift.String(value, configuration: configuration)
                     } catch {
@@ -26,17 +26,17 @@ where Value: HTML.Document.`Protocol`, Format == Swift.String {
     }
 }
 
-extension Test::Test.Snapshot.Strategy where Value: HTML.View, Format == Swift.String {
+extension Test::Test.Snapshot.Strategy where Value: WHATWG.HTML.View, Format == Swift.String {
     static var html: Self {
         .html()
     }
 
-    static func html(configuration: HTML.Context.Configuration = .pretty) -> Self {
+    static func html(configuration: WHATWG.HTML.Context.Configuration = .pretty) -> Self {
         Test::Test.Snapshot.Strategy(
             pathExtension: "html",
             diffing: Test::Test.Snapshot.Diffing.lines,
             snapshot: { value in
-                HTML.Context.Configuration.$current.withValue(configuration) {
+                WHATWG.HTML.Context.Configuration.$current.withValue(configuration) {
                     do {
                         return try Swift.String(value, configuration: configuration)
                     } catch {
