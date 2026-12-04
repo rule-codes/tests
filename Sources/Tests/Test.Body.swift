@@ -38,14 +38,14 @@ extension Test.Body {
     ) -> Self {
         Self(
             kind: .sync({ () throws(Error) in
-                do {
+                do throws(E) {
                     try body()
                 } catch {
                     if error is Test.Requirement.Failed {
                         throw Error.requirementFailed
                     }
                     throw Error.caught(
-                        type: Swift.String(describing: type(of: error)),
+                        type: Swift.String(describing: type(of: error as any Swift.Error)),
                         description: Swift.String(describing: error)
                     )
                 }
@@ -64,14 +64,14 @@ extension Test.Body {
     ) -> Self {
         Self(
             kind: .async({ () async throws(Error) in
-                do {
+                do throws(E) {
                     try await body()
                 } catch {
                     if error is Test.Requirement.Failed {
                         throw Error.requirementFailed
                     }
                     throw Error.caught(
-                        type: Swift.String(describing: type(of: error)),
+                        type: Swift.String(describing: type(of: error as any Swift.Error)),
                         description: Swift.String(describing: error)
                     )
                 }

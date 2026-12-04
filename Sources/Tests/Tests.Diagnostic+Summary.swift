@@ -63,15 +63,10 @@ extension Tests.Diagnostic {
     private static func _stripCommonPrefix(_ names: [Swift.String]) -> [Swift.String] {
         guard let first = names.first else { return names }
         let parts = first.split(separator: ".")
-        var shared = 0
-        for i in 0..<parts.count {
-            let prefix = parts[0...i].joined(separator: ".")
-            let dotPrefix = prefix + "."
-            guard names.allSatisfy({ $0.hasPrefix(dotPrefix) }) else {
-                break
-            }
-            shared = i + 1
-        }
+        let shared = parts.indices.prefix { i in
+            let dotPrefix = parts[0...i].joined(separator: ".") + "."
+            return names.allSatisfy { $0.hasPrefix(dotPrefix) }
+        }.count
         guard shared > 0 else { return names }
         let dropLength = parts[0..<shared].joined(separator: ".").count + 1
         return names.map { Swift.String($0.dropFirst(dropLength)) }

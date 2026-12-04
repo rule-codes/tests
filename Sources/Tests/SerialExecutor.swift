@@ -67,6 +67,7 @@ public var _useSerialExecutor: Bool {
 private typealias OriginalHook = @convention(thin) (UnownedJob) -> Void
 private typealias TaskEnqueueHook = @convention(thin) (UnownedJob, OriginalHook) -> Void
 
+// SAFETY: the pointer is looked up once, by the lazy global initializer, and never reassigned; writes go through its pointee only.
 nonisolated(unsafe)
     private let _taskEnqueueHookPointer: UnsafeMutablePointer<TaskEnqueueHook?>? = {
         let symbol: UnsafeRawPointer

@@ -95,6 +95,7 @@ extension Tests.Complexity.Policy {
 }
 
 extension Tests.Complexity.Policy {
+    // swift-format-ignore
     @available(*, deprecated, message: "rewrite: init(candidates: $0, minimum: (points: Cardinal(UInt(clamping: $1)), scale: $2), floor: (logLog: $3, candidate: $4), separation: (high: $5, medium: $6), exponentConsistencyTolerance: $7, variation: $8)")
     public init(
         candidateClasses: [Test.Benchmark.Complexity.Class],

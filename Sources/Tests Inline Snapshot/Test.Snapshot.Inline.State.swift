@@ -36,7 +36,7 @@
         ///
         /// - NOT thread-safe for the `atexit` handler itself (process is exiting).
         /// - Does NOT guarantee which drainer runs -- safe by `drain()`-then-empty design.
-        public final class State: @unsafe @unchecked Sendable {
+        public final class State: Sendable {
             private let mutex = Mutex<[Swift.String: [Entry]]>([:])
 
             public init() {}

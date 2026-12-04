@@ -107,6 +107,7 @@ extension Test.Environment {
 }
 
 extension Test.Environment {
+    // swift-format-ignore
     @available(*, deprecated, message: "rewrite: init(architecture: $0, processors: .init(physical: Cardinal(UInt(clamping: $1)), logical: Cardinal(UInt(clamping: $2))), memoryBytes: $3, version: .init(system: $4, swift: $5), optimization: $6, features: $7)")
     public init(
         architecture: Swift.String,

@@ -93,18 +93,18 @@ extension Test.Runner {
             )
         )
 
-        let counters: Counters
-        if let root = plan.tree.root {
-            counters = await walk(
-                plan.tree,
-                at: root,
-                concurrency: concurrency,
-                sender: sender,
-                startTime: startTime
-            )
-        } else {
-            counters = Counters()
-        }
+        let counters: Counters =
+            if let root = plan.tree.root {
+                await walk(
+                    plan.tree,
+                    at: root,
+                    concurrency: concurrency,
+                    sender: sender,
+                    startTime: startTime
+                )
+            } else {
+                Counters()
+            }
 
         await sender.send(Test.Event(kind: .runEnded, elapsed: elapsed(since: startTime)))
 
@@ -370,18 +370,15 @@ extension Test.Runner {
         var bodyThrew = false
 
         let testResult: Test.Event.Result
-        do {
-            try await Test.Expectation.Collector.with(collector) {
+        do throws(Self.Error) {
+            try await Test.Expectation.Collector.with(collector) { () async throws(Self.Error) in
                 try await run(entry, traits: traits)
             }
         } catch {
             bodyThrew = true
 
-            let isRequirementFailure: Bool
-            isRequirementFailure =
-                if let runnerError = error as? Self.Error,
-                    case .bodyFailed(.requirementFailed) = runnerError
-                {
+            let isRequirementFailure: Bool =
+                if case .bodyFailed(.requirementFailed) = error {
                     true
                 } else {
                     false

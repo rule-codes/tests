@@ -34,7 +34,7 @@ extension Test.Reporter {
     /// ## Non-Goals
     ///
     /// - NOT for in-process consumption; `finish()` writes to disk.
-    private final class StructuredSink: Sink.Implementation, @unsafe @unchecked Sendable {
+    private final class StructuredSink: Sink.Implementation, Sendable {
         private let _path: Swift.String
         private let _records = Mutex<[JSON]>([])
 

@@ -49,23 +49,23 @@ extension Tests.Diagnostic {
 
         if let cv = coefficientOfVariation {
             let cvStr = "\(cv.formatted(Formatter::Formatter.Number(fractionDigits: 2)))%"
-            let label: Swift.String
-            if cv <= 5.0 {
-                label = Console.Style.success.apply(
-                    to: "STABLE - result is trustworthy",
-                    capability: cap
-                )
-            } else if cv <= 10.0 {
-                label = Console.Style.warning.apply(
-                    to: "MODERATE - consider more iterations",
-                    capability: cap
-                )
-            } else {
-                label = Console.Style.error.apply(
-                    to: "NOISY - result may be unreliable",
-                    capability: cap
-                )
-            }
+            let label: Swift.String =
+                if cv <= 5.0 {
+                    Console.Style.success.apply(
+                        to: "STABLE - result is trustworthy",
+                        capability: cap
+                    )
+                } else if cv <= 10.0 {
+                    Console.Style.warning.apply(
+                        to: "MODERATE - consider more iterations",
+                        capability: cap
+                    )
+                } else {
+                    Console.Style.error.apply(
+                        to: "NOISY - result may be unreliable",
+                        capability: cap
+                    )
+                }
             lines.append("    CV:     \(cvStr) (\(label))")
         }
 
@@ -84,20 +84,20 @@ extension Tests.Diagnostic {
         lines.append("")
         lines.append("  Trend:")
         let zStr = trend.z.formatted(Formatter::Formatter.Number(fractionDigits: 2))
-        let trendLabel: Swift.String
-        if trend.interpretation == .increasing {
-            trendLabel = Console.Style.error.apply(
-                to: "INCREASING - possible thermal throttle",
-                capability: cap
-            )
-        } else if trend.interpretation == .decreasing {
-            trendLabel = Console.Style.warning.apply(
-                to: "DECREASING - possible caching/warmup effect",
-                capability: cap
-            )
-        } else {
-            trendLabel = "NO TREND - not thermal throttle"
-        }
+        let trendLabel: Swift.String =
+            if trend.interpretation == .increasing {
+                Console.Style.error.apply(
+                    to: "INCREASING - possible thermal throttle",
+                    capability: cap
+                )
+            } else if trend.interpretation == .decreasing {
+                Console.Style.warning.apply(
+                    to: "DECREASING - possible caching/warmup effect",
+                    capability: cap
+                )
+            } else {
+                "NO TREND - not thermal throttle"
+            }
         lines.append("    Mann-Kendall Z: \(zStr) (\(trendLabel))")
 
         if let comparison {
@@ -132,20 +132,20 @@ extension Tests.Diagnostic {
             let historyZStr = history.trend.z.formatted(
                 Formatter::Formatter.Number(fractionDigits: 2)
             )
-            let historyTrendLabel: Swift.String
-            if history.trend.interpretation == .increasing {
-                historyTrendLabel = Console.Style.error.apply(
-                    to: "DEGRADING over time",
-                    capability: cap
-                )
-            } else if history.trend.interpretation == .decreasing {
-                historyTrendLabel = Console.Style.success.apply(
-                    to: "IMPROVING over time",
-                    capability: cap
-                )
-            } else {
-                historyTrendLabel = "STABLE across runs"
-            }
+            let historyTrendLabel: Swift.String =
+                if history.trend.interpretation == .increasing {
+                    Console.Style.error.apply(
+                        to: "DEGRADING over time",
+                        capability: cap
+                    )
+                } else if history.trend.interpretation == .decreasing {
+                    Console.Style.success.apply(
+                        to: "IMPROVING over time",
+                        capability: cap
+                    )
+                } else {
+                    "STABLE across runs"
+                }
             lines.append("    Cross-run Z:  \(historyZStr) (\(historyTrendLabel))")
             lines.append("    Earliest:     \(history.earliest.formatted(durationFormat))")
             lines.append("    Latest:       \(history.latest.formatted(durationFormat))")

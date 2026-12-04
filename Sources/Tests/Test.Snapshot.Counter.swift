@@ -18,7 +18,7 @@ extension Test.Snapshot {
     /// ## Safety Invariant
     ///
     /// All mutable state (`counts` dictionary) is guarded by a `Mutex`. Every
-    /// mutation path goes through `lock.withLock`.
+    /// mutation path goes through `counts.withLock`.
     ///
     /// ## Intended Use
     ///
@@ -28,9 +28,8 @@ extension Test.Snapshot {
     /// ## Non-Goals
     ///
     /// - NOT a general-purpose counter; specific to snapshot numbering.
-    public final class Counter: @unsafe @unchecked Sendable {
-        private var counts: [String: Int] = [:]
-        private let lock = Mutex(())
+    public final class Counter: Sendable {
+        private let counts = Mutex<[Swift.String: Int]>([:])
 
         /// Creates a new counter.
         public init() {}
@@ -50,7 +49,7 @@ extension Test.Snapshot.Counter {
     /// - Parameter key: Unique key (typically `<filePath>/<function>`).
     /// - Returns: The next sequential number (1, 2, 3, ...).
     public func next(for key: Swift.String) -> Cardinal {
-        lock.withLock { _ in
+        counts.withLock { counts in
             let next = (counts[key] ?? 0) + 1
             counts[key] = next
             return Cardinal(UInt(clamping: next))
@@ -61,18 +60,14 @@ extension Test.Snapshot.Counter {
     ///
     /// Call between test runs to ensure fresh numbering.
     public func reset() {
-        lock.withLock { _ in
-            counts.removeAll()
-        }
+        counts.withLock { $0.removeAll() }
     }
 
     /// Resets the counter for a specific key.
     ///
     /// - Parameter key: The key to reset.
     public func reset(for key: Swift.String) {
-        _ = lock.withLock { _ in
-            counts.removeValue(forKey: key)
-        }
+        _ = counts.withLock { $0.removeValue(forKey: key) }
     }
 }
 

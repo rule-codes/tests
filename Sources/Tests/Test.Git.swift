@@ -50,7 +50,7 @@ extension Test.Git {
 private func _read(_ path: Swift.String) -> Swift.String? {
     let file = File(File.Path(stringLiteral: path))
     guard file.stat.exists else { return nil }
-    var result: Swift.String
+    let result: Swift.String
     do throws(Either<File.System.Read.Full.Error, Never>) {
         result = try file.read.full { span in
             span.withUnsafeBufferPointer { buffer in
@@ -61,11 +61,14 @@ private func _read(_ path: Swift.String) -> Swift.String? {
         return nil
     }
 
-    while let last = result.unicodeScalars.last,
-        last == "\n" || last == "\r" || last == " " || last == "\t"
-    {
-        result.unicodeScalars.removeLast()
+    var end = result.utf8.endIndex
+    while end > result.utf8.startIndex {
+        let before = result.utf8.index(before: end)
+        let byte = result.utf8[before]
+        guard byte == 0x0A || byte == 0x0D || byte == 0x20 || byte == 0x09 else { break }
+        end = before
     }
 
-    return result.isEmpty ? nil : result
+    let trimmed = Swift.String(result[..<end])
+    return trimmed.isEmpty ? nil : trimmed
 }

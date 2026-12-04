@@ -26,14 +26,14 @@ extension Tests.Complexity.Baseline: JSON.Serializable {
     }
 
     public static func deserialize(_ json: JSON) throws(JSON.Error) -> Self {
-        let bestClass: Test.Benchmark.Complexity.Class?
-        if json.bestClass.isNull || !json.bestClass.isString {
-            bestClass = nil
-        } else {
-            bestClass = Test.Benchmark.Complexity.Class(
-                rawValue: try Swift.String.deserialize(json.bestClass)
-            )
-        }
+        let bestClass: Test.Benchmark.Complexity.Class? =
+            if json.bestClass.isNull || !json.bestClass.isString {
+                nil
+            } else {
+                Test.Benchmark.Complexity.Class(
+                    rawValue: try Swift.String.deserialize(json.bestClass)
+                )
+            }
 
         guard let exponent = Double(json.exponent) else {
             throw .missingKey("exponent")

@@ -89,30 +89,30 @@
         let mode = Test::Test.Snapshot.Configuration.resolve(recording: recording)
         let config = Test::Test.Snapshot.Configuration.current
 
-        let failure: Swift.String?
-        if let name {
-            failure = Test::Test.Snapshot.Storage.resolve(
-                actual: actual,
-                strategy: effective,
-                name: name,
-                mode: mode,
-                filePath: filePath,
-                function: function,
-                directory: config?.directory,
-                subdirectory: config?.subdirectory
-            )
-        } else {
-            failure = Test::Test.Snapshot.Inline.resolve(
-                actual: actual,
-                strategy: effective,
-                expected: expected,
-                mode: mode,
-                filePath: filePath,
-                line: line,
-                column: column,
-                function: function
-            )
-        }
+        let failure: Swift.String? =
+            if let name {
+                Test::Test.Snapshot.Storage.resolve(
+                    actual: actual,
+                    strategy: effective,
+                    name: name,
+                    mode: mode,
+                    filePath: filePath,
+                    function: function,
+                    directory: config?.directory,
+                    subdirectory: config?.subdirectory
+                )
+            } else {
+                Test::Test.Snapshot.Inline.resolve(
+                    actual: actual,
+                    strategy: effective,
+                    expected: expected,
+                    mode: mode,
+                    filePath: filePath,
+                    line: line,
+                    column: column,
+                    function: function
+                )
+            }
 
         if let failure {
             return .record(failing: failure, sourceCode: "snapshot(as: ...)", at: location)
@@ -155,30 +155,30 @@
         let mode = Test::Test.Snapshot.Configuration.resolve(recording: recording)
         let config = Test::Test.Snapshot.Configuration.current
 
-        let failure: Swift.String?
-        if let name {
-            failure = Test::Test.Snapshot.Storage.resolve(
-                actual: actual,
-                strategy: effective,
-                name: name,
-                mode: mode,
-                filePath: filePath,
-                function: function,
-                directory: config?.directory,
-                subdirectory: config?.subdirectory
-            )
-        } else {
-            failure = Test::Test.Snapshot.Inline.resolve(
-                actual: actual,
-                strategy: effective,
-                expected: expected,
-                mode: mode,
-                filePath: filePath,
-                line: line,
-                column: column,
-                function: function
-            )
-        }
+        let failure: Swift.String? =
+            if let name {
+                Test::Test.Snapshot.Storage.resolve(
+                    actual: actual,
+                    strategy: effective,
+                    name: name,
+                    mode: mode,
+                    filePath: filePath,
+                    function: function,
+                    directory: config?.directory,
+                    subdirectory: config?.subdirectory
+                )
+            } else {
+                Test::Test.Snapshot.Inline.resolve(
+                    actual: actual,
+                    strategy: effective,
+                    expected: expected,
+                    mode: mode,
+                    filePath: filePath,
+                    line: line,
+                    column: column,
+                    function: function
+                )
+            }
 
         if let failure {
             return .record(failing: failure, sourceCode: "snapshot(as: ...)", at: location)
@@ -288,172 +288,5 @@
             )
         }
         return .record(passing: "snapshot(as: ..., named: ...)", at: location)
-    }
-
-    extension Test::Test.Snapshot.Inline {
-        // swiftlint:disable function_parameter_count
-        /// Resolves an inline snapshot against the closure-provided expected value.
-        ///
-        /// Each recording mode behaves as it does for a file-backed snapshot: recording a
-        /// value (`.all`, or a missing one under `.missing` and `.failed`) passes, and only a
-        /// mismatch, or a missing value under `.never`, fails.
-        ///
-        /// Returns a failure message, or `nil` when the snapshot matches or was recorded.
-        static func resolve<Value>(
-            actual: Swift.String,
-            strategy: Test::Test.Snapshot.Strategy<Value, Swift.String>,
-            expected: (() -> Swift.String)?,
-            mode: Test::Test.Snapshot.Recording,
-            filePath: Swift.String,
-            line: Int,
-            column: Int,
-            function: Swift.String
-        ) -> Swift.String? {
-            let expectedValue = expected?()
-
-            func register() {
-                state.register(
-                    .init(
-                        expected: expectedValue,
-                        actual: actual,
-                        wasRecording: true,
-                        filePath: filePath,
-                        function: function,
-                        line: line,
-                        column: column
-                    )
-                )
-            }
-
-            switch mode {
-            case .all:
-                register()
-                return nil
-
-            case .missing where expectedValue == nil:
-                register()
-                return nil
-
-            case .missing, .never:
-                guard let expectedValue else {
-                    return mode == .never
-                        ? "No inline snapshot found. Run with record mode '.missing' or '.all'."
-                        : nil
-                }
-                if let diff = strategy.diffing.diff(expectedValue, actual) {
-                    return diff.message(prefix: "Inline snapshot does not match.")
-                }
-                return nil
-
-            case .failed:
-                guard let expectedValue else {
-                    register()
-                    return nil
-                }
-                if let diff = strategy.diffing.diff(expectedValue, actual) {
-                    register()
-                    return diff.message(
-                        prefix: "Inline snapshot mismatch. Updated recorded. Re-run to assert."
-                    )
-                }
-                return nil
-            }
-        }
-        // swiftlint:enable function_parameter_count
-    }
-
-    extension Test::Test.Snapshot.Storage {
-        /// Resolves a file-backed snapshot against the filesystem reference.
-        ///
-        /// Returns a failure message, or `nil` when the snapshot matches.
-        static func resolve<Value, Format: Sendable>(
-            actual: Format,
-            strategy: Test::Test.Snapshot.Strategy<Value, Format>,
-            name: Swift.String,
-            mode: Test::Test.Snapshot.Recording,
-            filePath: Swift.String,
-            function: Swift.String,
-            directory: File.Path? = nil,
-            subdirectory: File.Path.Component? = nil
-        ) -> Swift.String? {
-            let snapshotPath = path(
-                testFilePath: filePath,
-                function: function,
-                name: name,
-                counter: 0,
-                pathExtension: strategy.pathExtension ?? "",
-                directory: directory,
-                subdirectory: subdirectory
-            )
-            let actualBytes = strategy.diffing.toBytes(actual)
-            let referenceBytes = reference(at: snapshotPath)
-            let pathString = Swift.String("\(snapshotPath)")
-
-            func write() -> Swift.String? {
-                do throws(Self.Error) {
-                    try Self.write(bytes: actualBytes, to: snapshotPath)
-                    return nil
-                } catch {
-                    return "Failed to write snapshot: \(error)"
-                }
-            }
-
-            func compare(_ reference: [Byte]) -> Swift.String? {
-                if reference == actualBytes { return nil }
-
-                guard let referenceFormat = strategy.diffing.fromBytes(reference) else {
-                    return "Failed to deserialize reference snapshot at: \(pathString)"
-                }
-
-                if let diff = strategy.diffing.diff(referenceFormat, actual) {
-                    Test::Test.Attachment.collector.record(
-                        .init(
-                            name: "actual.\(strategy.pathExtension ?? "bin")",
-                            bytes: actualBytes
-                        )
-                    )
-                    Test::Test.Attachment.collector.record(
-                        .init(name: "snapshot-diff.txt", string: diff.description)
-                    )
-                    return diff.message(
-                        prefix: "Snapshot does not match reference at: \(pathString)"
-                    )
-                }
-                return nil
-            }
-
-            switch mode {
-            case .all:
-                return write()
-
-            case .missing:
-                if let referenceBytes { return compare(referenceBytes) }
-                return write()
-
-            case .never:
-                if let referenceBytes { return compare(referenceBytes) }
-                return "No reference snapshot at: \(pathString). "
-                    + "Use record mode '.missing' or '.all'."
-
-            case .failed:
-                if let referenceBytes {
-                    let failure = compare(referenceBytes)
-                    if failure != nil { _ = write() }
-                    return failure
-                }
-                return write()
-            }
-        }
-    }
-
-    extension Test::Test.Snapshot.Diff.Result {
-        /// Formats this diff result with a prefix message.
-        fileprivate func message(prefix: Swift.String) -> Swift.String {
-            var result = prefix + "\n" + summary
-            if let unifiedDiff {
-                result += "\n\n\(unifiedDiff)"
-            }
-            return result
-        }
     }
 #endif

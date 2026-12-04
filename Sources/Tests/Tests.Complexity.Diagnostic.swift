@@ -54,23 +54,23 @@ extension Tests.Complexity.Diagnostic {
         let evidence = result.evidence
         var lines: [Swift.String] = []
 
-        let header: Swift.String
-        if result.confidence == .inconclusive {
-            header = Console.Style.warning.apply(
-                to: "COMPLEXITY ANALYSIS — INCONCLUSIVE",
-                capability: cap
-            )
-        } else if let best = result.best {
-            header = Console.Style.success.apply(
-                to: "COMPLEXITY ANALYSIS — \(best.complexity.rawValue.uppercased())",
-                capability: cap
-            )
-        } else {
-            header = Console.Style.warning.apply(
-                to: "COMPLEXITY ANALYSIS — NO RESULT",
-                capability: cap
-            )
-        }
+        let header: Swift.String =
+            if result.confidence == .inconclusive {
+                Console.Style.warning.apply(
+                    to: "COMPLEXITY ANALYSIS — INCONCLUSIVE",
+                    capability: cap
+                )
+            } else if let best = result.best {
+                Console.Style.success.apply(
+                    to: "COMPLEXITY ANALYSIS — \(best.complexity.rawValue.uppercased())",
+                    capability: cap
+                )
+            } else {
+                Console.Style.warning.apply(
+                    to: "COMPLEXITY ANALYSIS — NO RESULT",
+                    capability: cap
+                )
+            }
         lines.append(header)
 
         lines.append("")
@@ -241,7 +241,7 @@ extension Tests.Complexity.Diagnostic {
 
         json.append("  \"candidates\": [")
         for (i, c) in evidence.candidates.enumerated() {
-            let comma = i < evidence.candidates.count - 1 ? "," : ""
+            let comma = i == evidence.candidates.indices.last ? "" : ","
             json.append(
                 "    {\"class\": \(_jsonString(c.complexity.rawValue)), \"r_squared\": \(c.regression.rSquared.formatted(Formatter::Formatter.Number(fractionDigits: 4)))}\(comma)"
             )
@@ -250,7 +250,7 @@ extension Tests.Complexity.Diagnostic {
 
         json.append("  \"points\": [")
         for (i, p) in points.enumerated() {
-            let comma = i < points.count - 1 ? "," : ""
+            let comma = i == points.indices.last ? "" : ","
             json.append(
                 "    {\"size\": \(p.size), \"seconds\": \(p.metric.inSeconds.formatted(Formatter::Formatter.Number(fractionDigits: 6)))}\(comma)"
             )

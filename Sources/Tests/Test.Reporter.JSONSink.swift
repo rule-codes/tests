@@ -33,7 +33,7 @@ extension Test.Reporter {
     /// ## Non-Goals
     ///
     /// - NOT for streaming; events are collected and emitted in batch at `finish()`.
-    private final class JSONSink: Sink.Implementation, @unsafe @unchecked Sendable {
+    private final class JSONSink: Sink.Implementation, Sendable {
         let outputPath: Swift.String?
         private let _events = Mutex<[Test.Event]>([])
 

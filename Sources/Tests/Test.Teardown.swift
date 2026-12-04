@@ -1,3 +1,4 @@
+import Synchronization
 public import Test
 
 extension Test {
@@ -19,24 +20,26 @@ extension Test {
     ///
     /// ## Thread Safety
     ///
-    /// Registration happens during `static let` initialization, which is
-    /// `dispatch_once`-guarded. Concurrent registration from multiple
-    /// initializers is safe but not expected in practice.
+    /// The actions are guarded by a `Mutex`. `drain()` takes them out under
+    /// the lock and runs them after it, so an action may register another.
     public enum Teardown {
     }
 }
 
 extension Test.Teardown {
-    nonisolated(unsafe) static var actions: [@Sendable () async -> Void] = []
+    static let actions = Mutex<[@Sendable () async -> Void]>([])
 
     /// Registers an action to run after all tests complete.
     public static func register(_ action: @Sendable @escaping () async -> Void) {
-        unsafe actions.append(action)
+        actions.withLock { $0.append(action) }
     }
 
     /// Executes and removes all registered teardown actions.
     public static func drain() async {
-        for action in unsafe actions { await action() }
-        unsafe actions.removeAll()
+        let pending = actions.withLock { actions in
+            defer { actions.removeAll() }
+            return actions
+        }
+        for action in pending { await action() }
     }
 }

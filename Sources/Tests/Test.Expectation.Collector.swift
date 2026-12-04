@@ -36,7 +36,7 @@ extension Test.Expectation {
     /// // results[0].isPassing == true
     /// // results[1].isFailing == true
     /// ```
-    public final class Collector: @unsafe @unchecked Sendable {
+    public final class Collector: Sendable {
         private let _storage = Mutex<[Test.Expectation]>([])
 
         public init() {}

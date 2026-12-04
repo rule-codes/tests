@@ -34,7 +34,7 @@ extension Test.Reporter {
     /// ## Non-Goals
     ///
     /// - NOT intended for non-terminal output; see `JSONSink` / `StructuredSink`.
-    private final class Terminal: Sink.Implementation, @unsafe @unchecked Sendable {
+    private final class Terminal: Sink.Implementation, Sendable {
         private let capability: Console.Capability
         private let _counts = Mutex((passed: 0, failed: 0, skipped: 0, issues: 0))
 

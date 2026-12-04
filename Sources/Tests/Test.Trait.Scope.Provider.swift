@@ -18,8 +18,6 @@ extension Test.Trait.Scope {
         public let id: Swift.String
 
         /// Execution priority (lower runs first, wrapping outer).
-        // swift-linter:disable:next int public parameter
-        // REASON: a sort key that any integer may be, as 50 and 300 are; it is no count and no position, and providers order by it.
         public let priority: Int
 
         /// Determines whether this provider should activate for the given traits.
@@ -42,9 +40,7 @@ extension Test.Trait.Scope {
         ///   - provide: The scoping closure.
         public init(
             id: Swift.String,
-            // swift-linter:disable:next int public parameter
-            // REASON: a sort key that any integer may be, as 50 and 300 are; it is no count and no position, and providers order by it.
-            priority: Int,
+            priority: some BinaryInteger,
             shouldActivate: @escaping @Sendable (Test.Trait.Collection) -> Bool,
             provide:
                 @escaping @Sendable (
@@ -54,7 +50,7 @@ extension Test.Trait.Scope {
                 ) async throws(Error) -> Void
         ) {
             self.id = id
-            self.priority = priority
+            self.priority = Int(clamping: priority)
             self.shouldActivate = shouldActivate
             self.provide = provide
         }
@@ -285,9 +281,7 @@ extension Test.Trait.Scope.Provider {
     @available(*, deprecated, renamed: "init(id:priority:shouldActivate:provide:)")
     public init(
         id: Swift.String,
-        // swift-linter:disable:next int public parameter
-        // REASON: a sort key that any integer may be, as 50 and 300 are; it is no count and no position, and providers order by it.
-        priority: Int,
+        priority: some BinaryInteger,
         shouldActivate: @escaping @Sendable (Test.Trait.Collection) -> Bool,
         provideScope:
             @escaping @Sendable (

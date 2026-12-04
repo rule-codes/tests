@@ -1,5 +1,5 @@
-public import Cardinal
 import Binary
+public import Cardinal
 import Console
 import Formatter
 import IEC_80000_13_Formatting
