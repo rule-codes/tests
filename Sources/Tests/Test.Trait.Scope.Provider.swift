@@ -1,9 +1,88 @@
+import Dependency
 import File_System
 import IO_Kernel
 import Kernel
 import Kernel_Clock
 import Memory_Mapping
 import Thread_Pool
+public import Witness
+
+extension Test.Trait.Scope {
+    /// A scope provider that wraps test execution with trait-specific behavior.
+    ///
+    /// Scope providers replace the hardcoded execution chain in the runner.
+    /// Each provider checks whether it should activate for a given trait collection,
+    /// and if so, wraps the test execution with its behavior.
+    public struct Provider: Sendable, Witness.`Protocol` {
+        /// Unique identifier for this provider.
+        public let id: Swift.String
+
+        /// Execution priority (lower runs first, wrapping outer).
+        public let priority: Int
+
+        /// Determines whether this provider should activate for the given traits.
+        public var shouldActivate: @Sendable (Test.Trait.Collection) -> Bool
+
+        /// Wraps the test execution with this provider's behavior.
+        public var provideScope:
+            @Sendable (
+                Test.Plan.Entry,
+                Test.Trait.Collection,
+                @Sendable () async throws(Error) -> Void
+            ) async throws(Error) -> Void
+
+        /// Creates a scope provider.
+        ///
+        /// - Parameters:
+        ///   - id: Unique identifier.
+        ///   - priority: Execution priority (lower runs first).
+        ///   - shouldActivate: Predicate for activation.
+        ///   - provideScope: The scoping closure.
+        public init(
+            id: Swift.String,
+            priority: Int,
+            shouldActivate: @escaping @Sendable (Test.Trait.Collection) -> Bool,
+            provideScope:
+                @escaping @Sendable (
+                    Test.Plan.Entry,
+                    Test.Trait.Collection,
+                    @Sendable () async throws(Error) -> Void
+                ) async throws(Error) -> Void
+        ) {
+            self.id = id
+            self.priority = priority
+            self.shouldActivate = shouldActivate
+            self.provideScope = provideScope
+        }
+    }
+}
+
+extension Test.Trait.Scope.Provider {
+    /// Scope provider that injects snapshot configuration into the dependency scope.
+    public static var snapshot: Self {
+        Self(
+            id: "snapshot",
+            priority: 300,
+            shouldActivate: { $0[Test.Trait.Snapshot.self] != nil },
+            provideScope: _snapshotScope
+        )
+    }
+
+    @Sendable
+    private static func _snapshotScope(
+        _ entry: Test.Plan.Entry,
+        _ traits: Test.Trait.Collection,
+        _ operation: @Sendable () async throws(Error) -> Void
+    ) async throws(Error) {
+        guard let snapshot = traits[Test.Trait.Snapshot.self] else {
+            preconditionFailure("the snapshot scope runs only for entries carrying the trait")
+        }
+        try await Dependency.Scope.with(
+            { $0[Test.Snapshot.Configuration.Key.self] = snapshot.configuration },
+            operation: operation
+        )
+    }
+}
 
 extension Test.Trait.Scope.Provider {
     /// Scope provider for timed benchmark measurement.

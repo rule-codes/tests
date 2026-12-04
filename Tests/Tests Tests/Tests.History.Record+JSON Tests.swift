@@ -17,7 +17,7 @@ extension `Tests.History.Record Tests` {
 extension `Tests.History.Record Tests`.Test.Unit {
     @Test
     func `serialize roundtrip preserves all fields`() throws {
-        let id = Tests_Core.Test.ID.stub("benchTest", module: "MyModule", suite: "MySuite")
+        let id = Test::Test.ID.stub("benchTest", module: "MyModule", suite: "MySuite")
         let measurement = Test::Test.Benchmark.Measurement(durations: [
             .milliseconds(10), .milliseconds(12), .milliseconds(11),
         ])
@@ -59,7 +59,7 @@ extension `Tests.History.Record Tests`.Test.Unit {
 
     @Test
     func `serialize roundtrip preserves metric value`() throws {
-        let id = Tests_Core.Test.ID.stub("t", module: "M")
+        let id = Test::Test.ID.stub("t", module: "M")
         let measurement = Test::Test.Benchmark.Measurement(durations: [
             .milliseconds(50)
         ])
@@ -85,7 +85,7 @@ extension `Tests.History.Record Tests`.Test.Unit {
 
     @Test
     func `all metric cases roundtrip`() throws {
-        let id = Tests_Core.Test.ID.stub("t", module: "M")
+        let id = Test::Test.ID.stub("t", module: "M")
         let measurement = Test::Test.Benchmark.Measurement(durations: [.seconds(1)])
         let environment = Test::Test.Environment.capture()
 
@@ -121,7 +121,7 @@ extension `Tests.History.Record Tests`.Test.Unit {
 extension `Tests.History.Record Tests`.Test.`Edge Case` {
     @Test
     func `roundtrip with nil suite`() throws {
-        let id = Tests_Core.Test.ID.stub("t", module: "M")
+        let id = Test::Test.ID.stub("t", module: "M")
         let measurement = Test::Test.Benchmark.Measurement(durations: [.seconds(1)])
         let environment = Test::Test.Environment.capture()
 
@@ -144,7 +144,7 @@ extension `Tests.History.Record Tests`.Test.`Edge Case` {
 
     @Test
     func `roundtrip with nil optional fields`() throws {
-        let id = Tests_Core.Test.ID.stub("t", module: "M")
+        let id = Test::Test.ID.stub("t", module: "M")
         let measurement = Test::Test.Benchmark.Measurement(durations: [.seconds(1)])
         let environment = Test::Test.Environment.capture()
 

@@ -78,7 +78,7 @@ extension `Tests.Complexity Tests`.Test.Calibration.`Power Law` {
         // The effective exponent of the winner diverges from the observed 0.5,
         // so cross-validation should flag inconsistentSignals.
         #expect(abs(evidence.exponent.value - 0.5) < 0.1)
-        if let best = result.best {
+        if result.best != nil {
             let hasInconsistency = result.reasons.contains(.inconsistentSignals)
             let isLowConfidence = result.confidence == .low || result.confidence == .medium
             #expect(hasInconsistency || isLowConfidence)

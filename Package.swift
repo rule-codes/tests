@@ -12,14 +12,13 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Tests Core", targets: ["Tests Core"]),
-        .library(name: "Tests Snapshot", targets: ["Tests Snapshot"]),
-        .library(name: "Tests Inline Snapshot", targets: ["Tests Inline Snapshot"]),
-        .library(name: "Tests Performance", targets: ["Tests Performance"]),
-        .library(name: "Tests Reporter", targets: ["Tests Reporter"]),
         .library(name: "Tests", targets: ["Tests"]),
+        .library(name: "Tests Inline Snapshot", targets: ["Tests Inline Snapshot"]),
         .library(name: "Tests Apple Testing Bridge", targets: ["Tests Apple Testing Bridge"]),
         .library(name: "Tests Test Support", targets: ["Tests Test Support"]),
+    ],
+    traits: [
+        .trait(name: "SwiftSyntax", description: "Inline snapshots, which rewrite the test's source with swift-syntax")
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/iso-9899", branch: "main"),
@@ -106,17 +105,17 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
     ],
     targets: [
-
-        // MARK: - Core
-
         .target(
-            name: "Tests Core",
+            name: "Tests",
             dependencies: [
-                .product(name: "ASCII", package: "ascii"),
                 .product(name: "Test", package: "test"),
+                .product(name: "ASCII", package: "ascii"),
                 .product(name: "Ownership", package: "ownership"),
                 .product(name: "Dependency", package: "dependency"),
                 .product(name: "Loader", package: "kernel"),
+                .product(name: "Kernel", package: "kernel"),
+                .product(name: "Kernel Clock", package: "kernel"),
+                .product(name: "Environment", package: "environment"),
                 .product(name: "Environment Test", package: "environment"),
                 .product(name: "Witnesses", package: "witnesses"),
                 .product(name: "Set", package: "set"),
@@ -124,129 +123,62 @@ let package = Package(
                 .product(name: "Tree Keyed", package: "tree"),
                 .product(name: "Hash Indexed Primitive", package: "hash-table"),
                 .product(name: "Hash Table Primitive", package: "hash-table"),
-                .product(name: "Buffer Shared", package: "buffer"),
-                .product(name: "Buffer Linear", package: "buffer"),
                 .product(name: "Buffer", package: "buffer"),
+                .product(name: "Buffer Linear", package: "buffer"),
                 .product(name: "Buffer Ring", package: "buffer"),
+                .product(name: "Buffer Shared", package: "buffer"),
+                .product(name: "Memory", package: "memory"),
+                .product(name: "Memory Allocator", package: "memory"),
                 .product(name: "Memory Allocator Pool", package: "memory"),
                 .product(name: "Memory Pool", package: "memory"),
-                .product(name: "Memory Allocator", package: "memory"),
-                .product(name: "Memory", package: "memory"),
                 .product(name: "Storage", package: "storage"),
                 .product(name: "Store", package: "store"),
-            ]
-        ),
-
-        // MARK: - Snapshot
-
-        .target(
-            name: "Tests Snapshot",
-            dependencies: [
-                .target(name: "Tests Core"),
                 .product(name: "File System", package: "file-system"),
                 .product(name: "JSON", package: "json"),
-                .product(name: "Dependency", package: "dependency"),
-                .product(name: "Kernel", package: "kernel"),
                 .product(name: "ISO 9899 String", package: "iso-9899"),
                 .product(name: "Byte", package: "byte"),
-            ]
-        ),
-
-        // MARK: - Inline Snapshot
-
-        .target(
-            name: "Tests Inline Snapshot",
-            dependencies: [
-                .target(name: "Tests Snapshot"),
-                .target(name: "Tests Apple Testing Bridge"),
-                .product(name: "HTML Rendering Core Test Support", package: "html-render"),
-                .product(name: "SwiftParser", package: "swift-syntax"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
-            ]
-        ),
-
-        // MARK: - Performance
-
-        .target(
-            name: "Tests Performance",
-            dependencies: [
-                .target(name: "Tests Core"),
-                .target(name: "Tests Snapshot"),
                 .product(name: "Sample", package: "sample"),
                 .product(name: "Time", package: "time"),
                 .product(name: "Console", package: "console"),
-                .product(name: "Kernel", package: "kernel"),
                 .product(name: "Memory Mapping", package: "memory-mapping"),
                 .product(name: "Binary", package: "binary"),
-                .product(name: "Dependency", package: "dependency"),
-                .product(name: "Kernel Clock", package: "kernel"),
-                .product(name: "File System", package: "file-system"),
                 .product(name: "Thread Pool", package: "thread"),
-                .product(name: "JSON", package: "json"),
-                .product(name: "Environment", package: "environment"),
                 .product(name: "IO Kernel", package: "io-kernel"),
                 .product(name: "IEC 80000-13 Formatting", package: "iec-80000-13"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Formatter", package: "formatter"),
                 .product(name: "Tagged", package: "tagged"),
                 .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
-            ]
-        ),
-
-        // MARK: - Reporter
-
-        .target(
-            name: "Tests Reporter",
-            dependencies: [
-                .target(name: "Tests Core"),
                 .product(name: "Path", package: "path"),
-                .product(name: "Console", package: "console"),
-                .product(name: "Kernel", package: "kernel"),
-                .product(name: "JSON", package: "json"),
-                .product(name: "Time", package: "time"),
-                .product(name: "Formatter", package: "formatter"),
             ]
         ),
-
-        // MARK: - Umbrella
-
         .target(
-            name: "Tests",
+            name: "Tests Inline Snapshot",
             dependencies: [
-                .target(name: "Tests Core"),
-                .target(name: "Tests Reporter"),
-                .target(name: "Tests Snapshot"),
-                .target(name: "Tests Performance"),
+                .target(name: "Tests"),
+                .target(name: "Tests Apple Testing Bridge"),
+                .product(name: "SwiftParser", package: "swift-syntax"),
+                .product(name: "SwiftSyntax", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
             ]
         ),
-
-        // MARK: - Apple Testing Bridge
-
         .target(
             name: "Tests Apple Testing Bridge",
             dependencies: [
-                .target(name: "Tests Snapshot"),
+                .target(name: "Tests"),
                 .product(name: "Environment Test Apple", package: "environment"),
                 .product(name: "Dependency", package: "dependency"),
             ]
         ),
-
-        // MARK: - Test Support
-
         .target(
             name: "Tests Test Support",
             dependencies: [
                 .target(name: "Tests"),
-                .product(name: "Test", package: "test"),
                 .product(name: "Kernel Test Support", package: "kernel"),
                 .product(name: "File System Test Support", package: "file-system"),
             ],
             path: "Tests/Support"
         ),
-
-        // MARK: - Tests
-
         .testTarget(
             name: "Tests Tests",
             dependencies: [

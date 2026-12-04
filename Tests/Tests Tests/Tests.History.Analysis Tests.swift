@@ -20,7 +20,7 @@ private func _makeRecord(
     name: Swift.String = "t",
     module: Swift.String = "M"
 ) -> Tests.History.Record {
-    let id = Tests_Core.Test.ID.stub(name, module: module)
+    let id = Test::Test.ID.stub(name, module: module)
     let measurement = Test::Test.Benchmark.Measurement(durations: [metricValue])
     let environment = Test::Test.Environment.capture()
 

@@ -1,6 +1,9 @@
 import Kernel_Clock
 public import Time
 
+/// Namespace for performance testing utilities integrated with Swift Testing.
+public enum Tests {}
+
 extension Tests {
     /// Assert that an operation completes within a duration threshold
     ///

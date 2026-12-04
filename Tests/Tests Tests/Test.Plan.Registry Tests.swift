@@ -64,7 +64,7 @@ extension Test::Test.Plan.Registry.Test.Unit {
             name: "",
             sourceLocation: .stub()
         )
-        let components = Tests_Core.Test.Plan.components(for: suiteID)
+        let components = Test::Test.Plan.components(for: suiteID)
         #expect(components == ["M", "MySuite"])
     }
 
@@ -74,7 +74,7 @@ extension Test::Test.Plan.Registry.Test.Unit {
 
         // Register a suite with .serialized
         registry.add(
-            suite: Tests_Core.Test.Suite.Registration(
+            suite: Test::Test.Suite.Registration(
                 id: .init(module: "M", suite: "MySuite", name: "", sourceLocation: .stub()),
                 modifiers: [.serialized]
             )
@@ -89,8 +89,8 @@ extension Test::Test.Plan.Registry.Test.Unit {
         let plan = registry.finalize()
 
         // The test node should have inherited .serialized from the suite
-        let node: Tests_Core.Test.Plan.Node? = plan.tree["M", "MySuite", "testFoo"]
+        let node: Test::Test.Plan.Node? = plan.tree["M", "MySuite", "testFoo"]
         #expect(node != nil)
-        #expect(node?.traits[Tests_Core.Test.Trait.Serialized.self] == true)
+        #expect(node?.traits[Test::Test.Trait.Serialized.self] == true)
     }
 }

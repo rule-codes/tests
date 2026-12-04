@@ -20,7 +20,7 @@ extension Test::Test.Benchmark.Measurement {
 
 // MARK: - Test.Plan.Entry Factory
 
-extension Tests_Core.Test.Plan.Entry {
+extension Test::Test.Plan.Entry {
     /// Creates a plan entry with sensible defaults.
     ///
     /// ```swift
@@ -29,8 +29,8 @@ extension Tests_Core.Test.Plan.Entry {
     public static func stub(
         _ name: Swift.String,
         module: Swift.String = "TestModule",
-        modifiers: [Tests_Core.Test.Trait.Collection.Modifier] = [],
-        body: Tests_Core.Test.Body = .sync {}
+        modifiers: [Test::Test.Trait.Collection.Modifier] = [],
+        body: Test::Test.Body = .sync {}
     ) -> Self {
         .init(
             id: .stub(name, module: module),
@@ -43,7 +43,7 @@ extension Tests_Core.Test.Plan.Entry {
 // MARK: - Spy Sink
 
 /// A sink that captures all events for test assertions.
-public final class SpySink: Tests_Core.Test.Reporter.Sink.Implementation, @unchecked Sendable {
+public final class SpySink: Test::Test.Reporter.Sink.Implementation, @unchecked Sendable {
     private let _events = Mutex<[Test::Test.Event]>([])
 
     public init() {}
@@ -67,16 +67,16 @@ extension SpySink {
 public enum SpyReporter {}
 
 extension SpyReporter {
-    public static func make() -> (Tests_Core.Test.Reporter, SpySink) {
+    public static func make() -> (Test::Test.Reporter, SpySink) {
         let spy = SpySink()
-        let reporter = Tests_Core.Test.Reporter {
-            Tests_Core.Test.Reporter.Sink(spy)
+        let reporter = Test::Test.Reporter {
+            Test::Test.Reporter.Sink(spy)
         }
         return (reporter, spy)
     }
 }
 
-extension Tests_Core.Test.ID {
+extension Test::Test.ID {
     public static func stub(
         _ name: Swift.String,
         module: Swift.String = "TestModule",
