@@ -18,8 +18,8 @@ extension Test.Snapshot.Diffing where Format == Swift.String {
     /// ~ name: "Alice" → "Bob"
     /// - phone: "555-1234"
     /// ```
-    public static var structuralJSON: Self {
-        structuralJSON()
+    public static var json: Self {
+        json()
     }
 
     /// Structural JSON diff with formatting options.
@@ -28,8 +28,12 @@ extension Test.Snapshot.Diffing where Format == Swift.String {
     ///   - sortKeys: Whether to sort keys in serialized output. Default: `true`.
     ///   - pretty: Whether to pretty-print serialized output. Default: `true`.
     /// - Returns: A diffing strategy that performs structural JSON comparison.
-    public static func structuralJSON(
+    public static func json(
+        // swift-linter:disable:next bool public parameter
+        // REASON: the flags are those of JSON.serialize(pretty:sortKeys:) on json's main; they follow json's JSON.Layout and JSON.Order when that branch lands.
         sortKeys: Bool = true,
+        // swift-linter:disable:next bool public parameter
+        // REASON: the flags are those of JSON.serialize(pretty:sortKeys:) on json's main; they follow json's JSON.Layout and JSON.Order when that branch lands.
         pretty: Bool = true
     ) -> Self {
         Self(
@@ -109,5 +113,20 @@ extension Test.Snapshot.Diffing where Format == Swift.String {
                 )
             }
         )
+    }
+}
+
+extension Test.Snapshot.Diffing where Format == Swift.String {
+    @available(*, deprecated, renamed: "json")
+    public static var structuralJSON: Self {
+        json
+    }
+
+    @available(*, deprecated, renamed: "json(sortKeys:pretty:)")
+    public static func structuralJSON(
+        sortKeys: Bool = true,
+        pretty: Bool = true
+    ) -> Self {
+        json(sortKeys: sortKeys, pretty: pretty)
     }
 }

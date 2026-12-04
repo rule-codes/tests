@@ -1,3 +1,4 @@
+public import Cardinal
 import Binary
 import Console
 import Formatter
@@ -18,7 +19,7 @@ extension Tests {
         _ name: Swift.String,
         _ measurement: Test.Benchmark.Measurement,
         allocations: [Int]? = nil,
-        peakMemory: Int? = nil
+        peakMemory: Cardinal? = nil
     ) {
         var output = """
             ⏱️ \(name)
@@ -43,7 +44,7 @@ extension Tests {
                 """
         }
 
-        if let peak = peakMemory {
+        if let peak = peakMemory.map({ Int(clamping: $0) }) {
             output += """
 
                    Peak Memory: \(peak.formatted(.bytes(.binary)))
@@ -97,5 +98,23 @@ extension Tests {
         )
         print(summaryColored)
         print("╚══════════════════════════════════════════════════════════╝\n")
+    }
+}
+
+extension Tests {
+    @available(*, deprecated, message: "peakMemory: is a Cardinal")
+    @_disfavoredOverload
+    public static func report<Peak: BinaryInteger>(
+        _ name: Swift.String,
+        _ measurement: Test.Benchmark.Measurement,
+        allocations: [Int]? = nil,
+        peakMemory: Peak?
+    ) {
+        report(
+            name,
+            measurement,
+            allocations: allocations,
+            peakMemory: peakMemory.map { Cardinal(UInt(clamping: $0)) }
+        )
     }
 }

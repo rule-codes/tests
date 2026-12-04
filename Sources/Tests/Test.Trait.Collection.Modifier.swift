@@ -1,3 +1,4 @@
+public import Cardinal
 import Dependency
 public import Sample
 
@@ -7,7 +8,7 @@ extension Test.Trait.Collection {
     /// Modifiers are the transport mechanism for trait declarations.
     /// Each modifier encapsulates the effect of a single trait
     /// (e.g., `.serialized` sets `Serialized.self = true`,
-    /// `.timeLimit(.seconds(30))` sets `TimeLimit.self = .seconds(30)`).
+    /// `.time(limit: .seconds(30))` sets `Timeout.self = .seconds(30)`).
     ///
     /// Factory methods on this type mirror the existing `Test.Trait`
     /// factories, providing identical names and parameters.
@@ -68,8 +69,8 @@ extension Test.Trait.Collection.Modifier {
     /// Sets a time limit for test execution.
     ///
     /// - Parameter duration: The maximum duration for the test.
-    public static func timeLimit(_ duration: Duration) -> Self {
-        Self { $0[Test.Trait.TimeLimit.self] = duration }
+    public static func time(limit duration: Duration) -> Self {
+        Self { $0[Test.Trait.Timeout.self] = duration }
     }
 
     /// Adds a tag for filtering and categorization.
@@ -88,8 +89,9 @@ extension Test.Trait.Collection.Modifier {
     /// - Parameters:
     ///   - condition: Whether the test should run.
     ///   - comment: Explanation for why the test is disabled.
-    public static func enabled(if condition: Bool, _ comment: Test.Text? = nil) -> Self {
-        Self { $0[Test.Trait.Enabled.self] = .init(isEnabled: condition, comment: comment) }
+    public static func enabled(if condition: @autoclosure () -> Bool, _ comment: Test.Text? = nil) -> Self {
+        let isEnabled = condition()
+        return Self { $0[Test.Trait.Enabled.self] = .init(isEnabled: isEnabled, comment: comment) }
     }
 
     /// Disables the test.
@@ -137,16 +139,18 @@ extension Test.Trait.Collection.Modifier {
     ///     (e.g., `0.10` = 10%). When set, baselines are loaded, compared, and
     ///     saved automatically.
     public static func timed(
-        iterations: Int = 10,
-        warmup: Int = 0,
+        iterations: Cardinal = 10,
+        warmup: Cardinal = 0,
         threshold: Duration? = nil,
         metric: Test.Benchmark.Metric = .median,
+        // swift-linter:disable:next bool public parameter
+        // REASON: the flag of Test.Trait.timed(trackAllocations:) on test's main, which this modifier mirrors; it follows test's Test.Benchmark.Allocations when that branch lands.
         trackAllocations: Bool = false,
         baselineTolerance: Double? = nil
     ) -> Self {
         Self {
             $0[Test.Trait.Timed.self] = .init(
-                iteration: .init(count: iterations, warmup: warmup),
+                iteration: .init(count: Int(clamping: iterations), warmup: Int(clamping: warmup)),
                 evaluation: .init(
                     threshold: threshold,
                     metric: metric,
@@ -198,5 +202,34 @@ extension Test.Trait.Collection.Modifier {
     /// - Returns: A modifier that sets the snapshot recording mode.
     public static func snapshots(record recording: Test.Snapshot.Recording) -> Self {
         .snapshots(configuration: .init(recording: recording))
+    }
+}
+
+extension Test.Trait.Collection.Modifier {
+    @available(*, deprecated, renamed: "time(limit:)")
+    public static func timeLimit(_ duration: Duration) -> Self {
+        time(limit: duration)
+    }
+
+    @available(*, deprecated, message: "iterations: and warmup: are Cardinal")
+    @_disfavoredOverload
+    public static func timed<Iterations: BinaryInteger, Warmup: BinaryInteger>(
+        iterations: Iterations? = Int?.none,
+        warmup: Warmup? = Int?.none,
+        threshold: Duration? = nil,
+        metric: Test.Benchmark.Metric = .median,
+        // swift-linter:disable:next bool public parameter
+        // REASON: the flag of Test.Trait.timed(trackAllocations:) on test's main, which this modifier mirrors; it follows test's Test.Benchmark.Allocations when that branch lands.
+        trackAllocations: Bool = false,
+        baselineTolerance: Double? = nil
+    ) -> Self {
+        timed(
+            iterations: iterations.map { Cardinal(UInt(clamping: $0)) } ?? 10,
+            warmup: warmup.map { Cardinal(UInt(clamping: $0)) } ?? 0,
+            threshold: threshold,
+            metric: metric,
+            trackAllocations: trackAllocations,
+            baselineTolerance: baselineTolerance
+        )
     }
 }

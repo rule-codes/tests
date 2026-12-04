@@ -87,7 +87,7 @@ extension Test.Runner {
 
         await sender.send(
             Test.Event(
-                kind: .planRecord,
+                kind: .plan,
                 elapsed: elapsed(since: startTime),
                 payload: Self.planJSON(plan).serialize()
             )
@@ -114,9 +114,9 @@ extension Test.Runner {
 
             await sender.send(
                 Test.Event(
-                    kind: .performanceDiagnostic,
+                    kind: .performance,
                     elapsed: elapsed(since: startTime),
-                    payload: diagnostic.jsonBlock()
+                    payload: diagnostic.json()
                 )
             )
         }
@@ -126,7 +126,7 @@ extension Test.Runner {
 
             await sender.send(
                 Test.Event(
-                    kind: .performanceSummary,
+                    kind: .benchmarks,
                     elapsed: elapsed(since: startTime)
                 )
             )
@@ -134,7 +134,7 @@ extension Test.Runner {
 
         await sender.send(
             Test.Event(
-                kind: .summaryRecord,
+                kind: .summary,
                 elapsed: elapsed(since: startTime),
                 payload: Self.summaryJSON(counters, elapsed: elapsed(since: startTime)).serialize()
             )
@@ -504,7 +504,7 @@ extension Test.Runner {
         for provider in providers.reversed() {
             let inner = chain
             chain = { () async throws(Error) in
-                try await provider.provideScope(entry, traits, inner)
+                try await provider.provide(entry, traits, inner)
             }
         }
 

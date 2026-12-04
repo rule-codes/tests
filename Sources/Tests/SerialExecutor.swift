@@ -9,7 +9,7 @@ internal import Loader
 /// runs normally without serial enforcement.
 ///
 /// ```swift
-/// await withSerialExecutor {
+/// await serialized {
 ///     // All async work here runs serially and deterministically
 /// }
 /// ```
@@ -17,7 +17,7 @@ internal import Loader
 /// - Warning: Only use this in tests. Do not use in production code.
 /// - Parameter operation: The async operation to perform serially.
 @MainActor
-public func withSerialExecutor<E: Swift.Error>(
+public func serialized<E: Swift.Error>(
     @_implicitSelfCapture operation: @isolated(any) () async throws(E) -> Void
 ) async throws(E) {
     let previous = _useSerialExecutor
@@ -32,7 +32,7 @@ public func withSerialExecutor<E: Swift.Error>(
 ///
 /// - Warning: Only use this in tests. Do not use in production code.
 /// - Parameter operation: The operation to perform.
-public func withSerialExecutor<E: Swift.Error>(
+public func serialized<E: Swift.Error>(
     operation: () throws(E) -> Void
 ) throws(E) {
     let previous = _useSerialExecutor
@@ -82,3 +82,18 @@ nonisolated(unsafe)
             mutating: symbol.assumingMemoryBound(to: TaskEnqueueHook?.self)
         )
     }()
+
+@available(*, deprecated, renamed: "serialized(operation:)")
+@MainActor
+public func withSerialExecutor<E: Swift.Error>(
+    @_implicitSelfCapture operation: @isolated(any) () async throws(E) -> Void
+) async throws(E) {
+    try await serialized(operation: operation)
+}
+
+@available(*, deprecated, renamed: "serialized(operation:)")
+public func withSerialExecutor<E: Swift.Error>(
+    operation: () throws(E) -> Void
+) throws(E) {
+    try serialized(operation: operation)
+}

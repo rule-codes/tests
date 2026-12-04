@@ -4,8 +4,8 @@ extension Test.Trait.Scope.Provider {
         Self(
             id: "timeLimit",
             priority: 100,
-            shouldActivate: { $0[Test.Trait.TimeLimit.self] != nil },
-            provideScope: _timeLimitScope
+            shouldActivate: { $0[Test.Trait.Timeout.self] != nil },
+            provide: _timeLimitScope
         )
     }
 
@@ -15,7 +15,7 @@ extension Test.Trait.Scope.Provider {
             id: "exclusive",
             priority: 200,
             shouldActivate: { $0[Test.Trait.Exclusive.self] != nil },
-            provideScope: _exclusiveScope
+            provide: _exclusiveScope
         )
     }
 }
@@ -27,7 +27,7 @@ extension Test.Trait.Scope.Provider {
         _ traits: Test.Trait.Collection,
         _ operation: @Sendable () async throws(Error) -> Void
     ) async throws(Error) {
-        guard let limit = traits[Test.Trait.TimeLimit.self] else {
+        guard let limit = traits[Test.Trait.Timeout.self] else {
             preconditionFailure("the time-limit scope runs only for entries carrying the trait")
         }
         // WHY: `rethrows` cannot be narrowed to `throws(Error)` by the
@@ -60,7 +60,7 @@ extension Test.Trait.Scope.Provider {
             preconditionFailure("the exclusive scope runs only for entries carrying the trait")
         }
         let group = exclusive.group
-        try await Test.Exclusion.Controller.shared.withExclusiveAccess(
+        try await Test.Exclusion.Controller.shared.exclusive(
             group: group,
             operation
         )

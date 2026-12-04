@@ -24,14 +24,14 @@ extension Tests.Complexity {
         public let ambiguousWith: [Test.Benchmark.Complexity.Class]
 
         /// Reasons for uncertainty or inconclusiveness.
-        public let reasons: [InconclusiveReason]
+        public let reasons: [Reason]
 
         public init(
             evidence: Test.Benchmark.Complexity.Evidence,
             best: Test.Benchmark.Complexity.Candidate.Fit?,
             confidence: Confidence,
             ambiguousWith: [Test.Benchmark.Complexity.Class],
-            reasons: [InconclusiveReason]
+            reasons: [Reason]
         ) {
             self.evidence = evidence
             self.best = best

@@ -98,7 +98,7 @@ extension `Tests.Complexity Tests`.Test.Calibration.`Power Law` {
             classes: classesWithSqrt
         )
         var policy = Tests.Complexity.Policy.default
-        policy.candidateClasses.append(.squareRoot)
+        policy.candidates.append(.squareRoot)
 
         let result = Tests.Complexity.classify(evidence, under: policy)
 

@@ -43,10 +43,15 @@ extension Test.__TestContentKind {
     )
 
     /// An exit test declaration ('exit').
-    public static let exitTest = fourCC(
+    public static let exit = fourCC(
         ASCII.Character.Graphic.e,
         ASCII.Character.Graphic.x,
         ASCII.Character.Graphic.i,
         ASCII.Character.Graphic.t
     )
+}
+
+extension Test.__TestContentKind {
+    @available(*, deprecated, renamed: "exit")
+    public static var exitTest: Self { exit }
 }

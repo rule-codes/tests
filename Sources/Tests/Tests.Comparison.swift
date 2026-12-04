@@ -26,12 +26,9 @@ extension Tests {
 }
 
 extension Tests.Comparison {
-    public var currentValue: Duration {
-        metric.extract(from: current)
-    }
-
-    public var baselineValue: Duration {
-        metric.extract(from: baseline)
+    /// The metric's value of the current and of the baseline measurement.
+    public var values: (current: Duration, baseline: Duration) {
+        (metric.extract(from: current), metric.extract(from: baseline))
     }
 
     public var change: Double {
@@ -61,9 +58,17 @@ extension Tests.Comparison {
 
         return """
             \(changeEmoji) \(nameColored)
-                Baseline: \(baselineValue.formatted(Formatter::Formatter.Duration(numeric: Formatter::Formatter.Number())))
-                Current:  \(currentValue.formatted(Formatter::Formatter.Duration(numeric: Formatter::Formatter.Number())))
+                Baseline: \(values.baseline.formatted(Formatter::Formatter.Duration(numeric: Formatter::Formatter.Number())))
+                Current:  \(values.current.formatted(Formatter::Formatter.Duration(numeric: Formatter::Formatter.Number())))
                 Change:   \(changeColored)
             """
     }
+}
+
+extension Tests.Comparison {
+    @available(*, deprecated, renamed: "values.current")
+    public var currentValue: Duration { values.current }
+
+    @available(*, deprecated, renamed: "values.baseline")
+    public var baselineValue: Duration { values.baseline }
 }

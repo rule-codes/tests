@@ -1,3 +1,4 @@
+public import Cardinal
 import Kernel_Clock
 import Test
 
@@ -59,24 +60,24 @@ extension Tests.Complexity {
     ///   - policy: Classification thresholds.
     ///   - baselineKey: Optional key for baseline storage. When provided,
     ///     loads the previous baseline, compares, and saves the current result.
-    ///   - printDiagnostic: Whether to print the diagnostic to console (default: true).
+    ///   - output: Whether the diagnostic is printed to the console (default: `.printed`).
     ///   - operation: The workload to measure. Receives the input size.
     /// - Returns: A ``Diagnostic`` containing the ``Result`` and measurement data.
     @discardableResult
     public static func analyze<E: Swift.Error>(
         sizes: [Int],
-        warmup: Int = 2,
-        iterations: Int = 10,
+        warmup: Cardinal = 2,
+        iterations: Cardinal = 10,
         metric: Sample.Metric = .median,
         policy: Policy = .default,
         baselineKey: Swift.String? = nil,
-        printDiagnostic: Bool = true,
+        diagnostic output: Diagnostic.Output = .printed,
         operation: (Int) throws(E) -> Void
     ) throws(E) -> Diagnostic {
         let points = try _measure(
             sizes: sizes,
-            warmup: warmup,
-            iterations: iterations,
+            warmup: Int(clamping: warmup),
+            iterations: Int(clamping: iterations),
             metric: metric,
             operation: operation
         )
@@ -86,7 +87,7 @@ extension Tests.Complexity {
             metric: metric,
             policy: policy,
             baselineKey: baselineKey,
-            printDiagnostic: printDiagnostic
+            printDiagnostic: output == .printed
         )
     }
 
@@ -94,18 +95,18 @@ extension Tests.Complexity {
     @discardableResult
     public static func analyze<E: Swift.Error>(
         sizes: [Int],
-        warmup: Int = 2,
-        iterations: Int = 10,
+        warmup: Cardinal = 2,
+        iterations: Cardinal = 10,
         metric: Sample.Metric = .median,
         policy: Policy = .default,
         baselineKey: Swift.String? = nil,
-        printDiagnostic: Bool = true,
+        diagnostic output: Diagnostic.Output = .printed,
         operation: (Int) async throws(E) -> Void
     ) async throws(E) -> Diagnostic {
         let points = try await _measureAsync(
             sizes: sizes,
-            warmup: warmup,
-            iterations: iterations,
+            warmup: Int(clamping: warmup),
+            iterations: Int(clamping: iterations),
             metric: metric,
             operation: operation
         )
@@ -115,7 +116,7 @@ extension Tests.Complexity {
             metric: metric,
             policy: policy,
             baselineKey: baselineKey,
-            printDiagnostic: printDiagnostic
+            printDiagnostic: output == .printed
         )
     }
 }
@@ -130,7 +131,7 @@ extension Tests.Complexity {
     ) -> Diagnostic {
         let evidence = Test.Benchmark.Complexity.evidence(
             from: points,
-            classes: policy.candidateClasses
+            classes: policy.candidates
         )
 
         let result = classify(evidence, under: policy)
@@ -280,10 +281,27 @@ extension Tests.Complexity {
     ///   - factor: Multiplicative step between sizes (default: 10).
     /// - Returns: Array of input sizes in ascending order.
     public static func sizes(
-        from: Int,
-        through: Int,
-        factor: Int = 10
+        from: Cardinal,
+        through: Cardinal
     ) -> [Int] {
+        sizes(from: from, through: through, factor: 10)
+    }
+
+    /// Generates geometrically spaced input sizes with the given factor.
+    ///
+    /// - Parameters:
+    ///   - from: Starting size (must be > 0).
+    ///   - through: Maximum size (inclusive if reachable).
+    ///   - factor: Multiplicative step between sizes (must be >= 2).
+    /// - Returns: Array of input sizes in ascending order.
+    public static func sizes(
+        from: Cardinal,
+        through: Cardinal,
+        factor: some BinaryInteger
+    ) -> [Int] {
+        let from = Int(clamping: from)
+        let through = Int(clamping: through)
+        let factor = Int(clamping: factor)
         precondition(from > 0, "Starting size must be positive")
         precondition(through >= from, "End size must be >= start size")
         precondition(factor >= 2, "Factor must be >= 2")
@@ -297,5 +315,71 @@ extension Tests.Complexity {
             current = next.partialValue
         }
         return result
+    }
+}
+
+extension Tests.Complexity {
+    @available(*, deprecated, message: "from: and through: are Cardinal, and factor: is any BinaryInteger")
+    @_disfavoredOverload
+    public static func sizes<From: BinaryInteger, Through: BinaryInteger>(
+        from: From,
+        through: Through,
+        factor: Int = 10
+    ) -> [Int] {
+        sizes(
+            from: Cardinal(UInt(clamping: from)),
+            through: Cardinal(UInt(clamping: through)),
+            factor: factor
+        )
+    }
+
+    @available(*, deprecated, message: "warmup: and iterations: are Cardinal, and printDiagnostic: is diagnostic: .printed or .unprinted")
+    @_disfavoredOverload
+    @discardableResult
+    public static func analyze<E: Swift.Error, Warmup: BinaryInteger, Iterations: BinaryInteger>(
+        sizes: [Int],
+        warmup: Warmup? = Int?.none,
+        iterations: Iterations? = Int?.none,
+        metric: Sample.Metric = .median,
+        policy: Policy = .default,
+        baselineKey: Swift.String? = nil,
+        printDiagnostic: Bool = true,
+        operation: (Int) throws(E) -> Void
+    ) throws(E) -> Diagnostic {
+        try analyze(
+            sizes: sizes,
+            warmup: warmup.map { Cardinal(UInt(clamping: $0)) } ?? 2,
+            iterations: iterations.map { Cardinal(UInt(clamping: $0)) } ?? 10,
+            metric: metric,
+            policy: policy,
+            baselineKey: baselineKey,
+            diagnostic: printDiagnostic ? .printed : .unprinted,
+            operation: operation
+        )
+    }
+
+    @available(*, deprecated, message: "warmup: and iterations: are Cardinal, and printDiagnostic: is diagnostic: .printed or .unprinted")
+    @_disfavoredOverload
+    @discardableResult
+    public static func analyze<E: Swift.Error, Warmup: BinaryInteger, Iterations: BinaryInteger>(
+        sizes: [Int],
+        warmup: Warmup? = Int?.none,
+        iterations: Iterations? = Int?.none,
+        metric: Sample.Metric = .median,
+        policy: Policy = .default,
+        baselineKey: Swift.String? = nil,
+        printDiagnostic: Bool = true,
+        operation: (Int) async throws(E) -> Void
+    ) async throws(E) -> Diagnostic {
+        try await analyze(
+            sizes: sizes,
+            warmup: warmup.map { Cardinal(UInt(clamping: $0)) } ?? 2,
+            iterations: iterations.map { Cardinal(UInt(clamping: $0)) } ?? 10,
+            metric: metric,
+            policy: policy,
+            baselineKey: baselineKey,
+            diagnostic: printDiagnostic ? .printed : .unprinted,
+            operation: operation
+        )
     }
 }

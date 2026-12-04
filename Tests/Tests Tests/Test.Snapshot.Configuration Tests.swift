@@ -44,6 +44,6 @@ extension Test::Test.Snapshot.Configuration.Test.`Edge Case` {
     @Test
     func `snapshotDirectory defaults to nil`() {
         let config = Test::Test.Snapshot.Configuration.default
-        #expect(config.snapshotDirectory == nil)
+        #expect(config.directory == nil)
     }
 }

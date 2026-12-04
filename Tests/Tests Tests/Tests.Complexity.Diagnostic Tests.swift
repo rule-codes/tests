@@ -98,16 +98,16 @@ extension `Tests.Complexity.Diagnostic Tests`.Test.Formatted {
         var diagnostic = `Tests.Complexity.Diagnostic Tests`.Test.linearDiagnostic()
         diagnostic.baselineComparison = Tests.Complexity.Baseline.Comparison(
             previous: Tests.Complexity.Baseline(
-                bestClass: .quadratic,
+                complexity: .quadratic,
                 exponent: 2.0,
                 confidence: .high,
-                bestRSquared: 0.99
+                rSquared: 0.99
             ),
             current: Tests.Complexity.Baseline(
-                bestClass: .linear,
+                complexity: .linear,
                 exponent: 1.0,
                 confidence: .high,
-                bestRSquared: 0.99
+                rSquared: 0.99
             )
         )
         let output = diagnostic.formatted()
@@ -123,16 +123,16 @@ extension `Tests.Complexity.Diagnostic Tests`.Test.Formatted {
         var diagnostic = `Tests.Complexity.Diagnostic Tests`.Test.linearDiagnostic()
         diagnostic.baselineComparison = Tests.Complexity.Baseline.Comparison(
             previous: Tests.Complexity.Baseline(
-                bestClass: .linear,
+                complexity: .linear,
                 exponent: 1.0,
                 confidence: .high,
-                bestRSquared: 0.99
+                rSquared: 0.99
             ),
             current: Tests.Complexity.Baseline(
-                bestClass: .quadratic,
+                complexity: .quadratic,
                 exponent: 2.0,
                 confidence: .high,
-                bestRSquared: 0.99
+                rSquared: 0.99
             )
         )
         let output = diagnostic.formatted()
@@ -156,7 +156,7 @@ extension `Tests.Complexity.Diagnostic Tests`.Test.JSON {
     @Test
     func `JSON block contains delimiters`() {
         let diagnostic = `Tests.Complexity.Diagnostic Tests`.Test.linearDiagnostic()
-        let json = diagnostic.jsonBlock()
+        let json = diagnostic.json()
 
         #expect(json.contains("<!-- COMPLEXITY_DIAGNOSTIC_BEGIN -->"))
         #expect(json.contains("<!-- COMPLEXITY_DIAGNOSTIC_END -->"))
@@ -165,7 +165,7 @@ extension `Tests.Complexity.Diagnostic Tests`.Test.JSON {
     @Test
     func `JSON block contains required fields`() {
         let diagnostic = `Tests.Complexity.Diagnostic Tests`.Test.linearDiagnostic()
-        let json = diagnostic.jsonBlock()
+        let json = diagnostic.json()
 
         #expect(json.contains("\"exponent\""))
         #expect(json.contains("\"best\""))
@@ -180,19 +180,19 @@ extension `Tests.Complexity.Diagnostic Tests`.Test.JSON {
         var diagnostic = `Tests.Complexity.Diagnostic Tests`.Test.linearDiagnostic()
         diagnostic.baselineComparison = Tests.Complexity.Baseline.Comparison(
             previous: Tests.Complexity.Baseline(
-                bestClass: .linear,
+                complexity: .linear,
                 exponent: 1.0,
                 confidence: .high,
-                bestRSquared: 0.99
+                rSquared: 0.99
             ),
             current: Tests.Complexity.Baseline(
-                bestClass: .quadratic,
+                complexity: .quadratic,
                 exponent: 2.0,
                 confidence: .high,
-                bestRSquared: 0.99
+                rSquared: 0.99
             )
         )
-        let json = diagnostic.jsonBlock()
+        let json = diagnostic.json()
 
         #expect(json.contains("\"baseline\""))
         #expect(json.contains("\"previous_class\""))
@@ -202,7 +202,7 @@ extension `Tests.Complexity.Diagnostic Tests`.Test.JSON {
     @Test
     func `JSON block has null baseline when absent`() {
         let diagnostic = `Tests.Complexity.Diagnostic Tests`.Test.linearDiagnostic()
-        let json = diagnostic.jsonBlock()
+        let json = diagnostic.json()
 
         #expect(json.contains("\"baseline\": null"))
     }

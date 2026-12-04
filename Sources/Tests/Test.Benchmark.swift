@@ -1,3 +1,4 @@
+public import Cardinal
 import Formatter
 import Kernel_Clock
 public import Test
@@ -38,21 +39,21 @@ extension Test.Benchmark {
     /// - Throws: Rethrows any error from the body, or fails if threshold exceeded.
     @discardableResult
     public static func measure<E: Swift.Error>(
-        iterations: Int = 10,
-        warmup: Int = 0,
+        iterations: Cardinal = 10,
+        warmup: Cardinal = 0,
         name: Swift.String? = nil,
         threshold: Duration? = nil,
         metric: Metric = .median,
         _ body: () throws(E) -> Void
     ) throws(E) -> Measurement {
-        for _ in 0..<warmup {
+        for _ in 0..<Int(clamping: warmup) {
             try body()
         }
 
         var durations: [Duration] = []
-        durations.reserveCapacity(iterations)
+        durations.reserveCapacity(Int(clamping: iterations))
 
-        for _ in 0..<iterations {
+        for _ in 0..<Int(clamping: iterations) {
             let start = Clock::Clock.Continuous.now
             try body()
             durations.append(Clock::Clock.Continuous.now.offset - start.offset)
@@ -82,21 +83,21 @@ extension Test.Benchmark {
     /// Async version of measure for async test bodies.
     @discardableResult
     public static func measure<E: Swift.Error>(
-        iterations: Int = 10,
-        warmup: Int = 0,
+        iterations: Cardinal = 10,
+        warmup: Cardinal = 0,
         name: Swift.String? = nil,
         threshold: Duration? = nil,
         metric: Metric = .median,
         _ body: () async throws(E) -> Void
     ) async throws(E) -> Measurement {
-        for _ in 0..<warmup {
+        for _ in 0..<Int(clamping: warmup) {
             try await body()
         }
 
         var durations: [Duration] = []
-        durations.reserveCapacity(iterations)
+        durations.reserveCapacity(Int(clamping: iterations))
 
-        for _ in 0..<iterations {
+        for _ in 0..<Int(clamping: iterations) {
             let start = Clock::Clock.Continuous.now
             try await body()
             durations.append(Clock::Clock.Continuous.now.offset - start.offset)
@@ -138,6 +139,50 @@ extension Test.Benchmark {
                Max:        \(measurement.max.formatted(durationFormat))
                StdDev:     \(measurement.standardDeviation.formatted(durationFormat))
             """
+        )
+    }
+}
+
+extension Test.Benchmark {
+    @available(*, deprecated, message: "iterations: and warmup: are Cardinal")
+    @_disfavoredOverload
+    @discardableResult
+    public static func measure<E: Swift.Error, Iterations: BinaryInteger, Warmup: BinaryInteger>(
+        iterations: Iterations? = Int?.none,
+        warmup: Warmup? = Int?.none,
+        name: Swift.String? = nil,
+        threshold: Duration? = nil,
+        metric: Metric = .median,
+        _ body: () throws(E) -> Void
+    ) throws(E) -> Measurement {
+        try measure(
+            iterations: iterations.map { Cardinal(UInt(clamping: $0)) } ?? 10,
+            warmup: warmup.map { Cardinal(UInt(clamping: $0)) } ?? 0,
+            name: name,
+            threshold: threshold,
+            metric: metric,
+            body
+        )
+    }
+
+    @available(*, deprecated, message: "iterations: and warmup: are Cardinal")
+    @_disfavoredOverload
+    @discardableResult
+    public static func measure<E: Swift.Error, Iterations: BinaryInteger, Warmup: BinaryInteger>(
+        iterations: Iterations? = Int?.none,
+        warmup: Warmup? = Int?.none,
+        name: Swift.String? = nil,
+        threshold: Duration? = nil,
+        metric: Metric = .median,
+        _ body: () async throws(E) -> Void
+    ) async throws(E) -> Measurement {
+        try await measure(
+            iterations: iterations.map { Cardinal(UInt(clamping: $0)) } ?? 10,
+            warmup: warmup.map { Cardinal(UInt(clamping: $0)) } ?? 0,
+            name: name,
+            threshold: threshold,
+            metric: metric,
+            body
         )
     }
 }

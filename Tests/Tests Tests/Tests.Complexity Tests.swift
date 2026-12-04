@@ -115,7 +115,7 @@ extension `Tests.Complexity Tests`.Test.Classify {
     func `insufficient data points yields inconclusive`() {
         let evidence = `Tests.Complexity Tests`.Test.linearEvidence(sizes: [100, 1_000])
         var policy = Tests.Complexity.Policy.default
-        policy.minimumSizePoints = 4
+        policy.minimum.points = 4
 
         let result = Tests.Complexity.classify(evidence, under: policy)
 
@@ -174,7 +174,7 @@ extension `Tests.Complexity Tests`.Test.Result {
     func `inconclusive result fails isNoWorseThan`() {
         let evidence = `Tests.Complexity Tests`.Test.linearEvidence(sizes: [100, 1_000])
         var policy = Tests.Complexity.Policy.default
-        policy.minimumSizePoints = 4
+        policy.minimum.points = 4
 
         let result = Tests.Complexity.classify(evidence, under: policy)
 
@@ -285,7 +285,7 @@ extension `Tests.Complexity Tests`.Test.`Edge Case` {
             classes: [.constant, .logarithmic, .linear, .quadratic]
         )
         var policy = Tests.Complexity.Policy.default
-        policy.constantCVThreshold = 0
+        policy.variation = 0
 
         let result = Tests.Complexity.classify(evidence, under: policy)
 

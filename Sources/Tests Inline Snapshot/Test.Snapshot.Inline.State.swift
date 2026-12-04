@@ -50,7 +50,7 @@
                 let state = Test::Test.Snapshot.Inline.state
                 guard !state.isEmpty else { return }
                 do throws(Test::Test.Snapshot.Inline.Rewriter.Error) {
-                    try Test::Test.Snapshot.Inline.Rewriter.writeAll(from: state.drain())
+                    try Test::Test.Snapshot.Inline.Rewriter.write(from: state.drain())
                 } catch {
                     print(
                         "Warning: Failed to write inline snapshots from atexit: \(error)"

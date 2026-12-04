@@ -8,7 +8,7 @@ extension Tests.Complexity {
     /// complexity regressions (e.g., O(n) degrading to O(n^2)).
     public struct Baseline: Sendable {
         /// The best complexity class, or `nil` if inconclusive.
-        public let bestClass: Test.Benchmark.Complexity.Class?
+        public let complexity: Test.Benchmark.Complexity.Class?
 
         /// The continuous exponent from log-log regression.
         public let exponent: Double
@@ -17,26 +17,44 @@ extension Tests.Complexity {
         public let confidence: Confidence
 
         /// R-squared of the best candidate fit.
-        public let bestRSquared: Double?
+        public let rSquared: Double?
 
         public init(
-            bestClass: Test.Benchmark.Complexity.Class?,
+            complexity: Test.Benchmark.Complexity.Class?,
             exponent: Double,
             confidence: Confidence,
-            bestRSquared: Double?
+            rSquared: Double?
         ) {
-            self.bestClass = bestClass
+            self.complexity = complexity
             self.exponent = exponent
             self.confidence = confidence
-            self.bestRSquared = bestRSquared
+            self.rSquared = rSquared
         }
 
         /// Constructs a baseline from a complexity analysis result.
         public init(result: Result) {
-            self.bestClass = result.best?.complexity
+            self.complexity = result.best?.complexity
             self.exponent = result.evidence.exponent.value
             self.confidence = result.confidence
-            self.bestRSquared = result.best?.regression.rSquared
+            self.rSquared = result.best?.regression.rSquared
         }
     }
+}
+
+extension Tests.Complexity.Baseline {
+    @available(*, deprecated, renamed: "init(complexity:exponent:confidence:rSquared:)")
+    public init(
+        bestClass: Test.Benchmark.Complexity.Class?,
+        exponent: Double,
+        confidence: Tests.Complexity.Confidence,
+        bestRSquared: Double?
+    ) {
+        self.init(complexity: bestClass, exponent: exponent, confidence: confidence, rSquared: bestRSquared)
+    }
+
+    @available(*, deprecated, renamed: "complexity")
+    public var bestClass: Test.Benchmark.Complexity.Class? { complexity }
+
+    @available(*, deprecated, renamed: "rSquared")
+    public var bestRSquared: Double? { rSquared }
 }

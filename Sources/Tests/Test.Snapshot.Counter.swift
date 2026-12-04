@@ -1,3 +1,4 @@
+public import Cardinal
 public import Dependency
 import Synchronization
 public import Test
@@ -37,7 +38,7 @@ extension Test.Snapshot {
 
     /// Current counter for snapshot numbering.
     ///
-    /// Each test execution should set up its own counter via ``withCounter(_:operation:)``.
+    /// Each test execution should set up its own counter via ``with(_:operation:)``.
     public static var counter: Counter {
         Dependency.Scope.current[Counter.Key.self]
     }
@@ -48,11 +49,11 @@ extension Test.Snapshot.Counter {
     ///
     /// - Parameter key: Unique key (typically `<filePath>/<function>`).
     /// - Returns: The next sequential number (1, 2, 3, ...).
-    public func next(for key: Swift.String) -> Int {
+    public func next(for key: Swift.String) -> Cardinal {
         lock.withLock { _ in
             let next = (counts[key] ?? 0) + 1
             counts[key] = next
-            return next
+            return Cardinal(UInt(clamping: next))
         }
     }
 
@@ -108,7 +109,7 @@ extension Test.Snapshot {
     ///
     /// Use this to ensure each test gets fresh snapshot numbering:
     /// ```swift
-    /// Test.Snapshot.withCounter(Counter()) {
+    /// Test.Snapshot.with(Counter()) {
     ///     // Snapshots in here start at 1
     /// }
     /// ```
@@ -117,7 +118,7 @@ extension Test.Snapshot {
     ///   - counter: The counter to use (defaults to a new counter).
     ///   - operation: The operation to run.
     /// - Returns: The operation's result.
-    public static func withCounter<T, E: Swift.Error>(
+    public static func with<T, E: Swift.Error>(
         _ counter: Counter = Counter(),
         operation: () throws(E) -> T
     ) throws(E) -> T {
@@ -130,10 +131,36 @@ extension Test.Snapshot {
     ///   - counter: The counter to use.
     ///   - operation: The async operation to run.
     /// - Returns: The operation's result.
-    public static func withCounter<T, E: Swift.Error>(
+    public static func with<T, E: Swift.Error>(
         _ counter: Counter = Counter(),
         operation: () async throws(E) -> T
     ) async throws(E) -> T {
         try await Dependency.Scope.with({ $0[Counter.Key.self] = counter }, operation: operation)
+    }
+}
+
+extension Test.Snapshot.Counter {
+    @available(*, deprecated, message: "next(for:) gives a Cardinal")
+    @_disfavoredOverload
+    public func next(for key: Swift.String) -> Int {
+        Int(clamping: next(for: key) as Cardinal)
+    }
+}
+
+extension Test.Snapshot {
+    @available(*, deprecated, renamed: "with(_:operation:)")
+    public static func withCounter<T, E: Swift.Error>(
+        _ counter: Counter = Counter(),
+        operation: () throws(E) -> T
+    ) throws(E) -> T {
+        try with(counter, operation: operation)
+    }
+
+    @available(*, deprecated, renamed: "with(_:operation:)")
+    public static func withCounter<T, E: Swift.Error>(
+        _ counter: Counter = Counter(),
+        operation: () async throws(E) -> T
+    ) async throws(E) -> T {
+        try await with(counter, operation: operation)
     }
 }

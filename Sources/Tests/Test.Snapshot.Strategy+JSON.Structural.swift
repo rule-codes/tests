@@ -23,8 +23,8 @@ extension Test.Snapshot.Strategy where Value: JSON.Serializable & Sendable, Form
     /// ```
     ///
     /// File extension: `.json`
-    public static var structuralJSON: Self {
-        structuralJSON()
+    public static var structural: Self {
+        structural()
     }
 
     /// JSON strategy with structural diffing and custom formatting.
@@ -33,13 +33,17 @@ extension Test.Snapshot.Strategy where Value: JSON.Serializable & Sendable, Form
     ///   - pretty: Whether to pretty-print the serialized output.
     ///   - sortKeys: Whether to sort keys alphabetically.
     /// - Returns: A JSON strategy using structural diffing.
-    public static func structuralJSON(
+    public static func structural(
+        // swift-linter:disable:next bool public parameter
+        // REASON: the flags are those of JSON.serialize(pretty:sortKeys:) on json's main; they follow json's JSON.Layout and JSON.Order when that branch lands.
         pretty: Bool = true,
+        // swift-linter:disable:next bool public parameter
+        // REASON: the flags are those of JSON.serialize(pretty:sortKeys:) on json's main; they follow json's JSON.Layout and JSON.Order when that branch lands.
         sortKeys: Bool = true
     ) -> Self {
         Test.Snapshot.Strategy(
             pathExtension: "json",
-            diffing: .structuralJSON(sortKeys: sortKeys, pretty: pretty),
+            diffing: .json(sortKeys: sortKeys, pretty: pretty),
             snapshot: { value in
                 value.jsonString(pretty: pretty, sortKeys: sortKeys)
             }
@@ -51,8 +55,8 @@ extension Test.Snapshot.Strategy where Value == JSON, Format == Swift.String {
     /// JSON strategy with structural diffing for raw `JSON` values.
     ///
     /// File extension: `.json`
-    public static var structuralJSON: Self {
-        structuralJSON()
+    public static var structural: Self {
+        structural()
     }
 
     /// JSON strategy with structural diffing for raw `JSON` values.
@@ -61,16 +65,50 @@ extension Test.Snapshot.Strategy where Value == JSON, Format == Swift.String {
     ///   - pretty: Whether to pretty-print the serialized output.
     ///   - sortKeys: Whether to sort keys alphabetically.
     /// - Returns: A JSON strategy using structural diffing.
-    public static func structuralJSON(
+    public static func structural(
+        // swift-linter:disable:next bool public parameter
+        // REASON: the flags are those of JSON.serialize(pretty:sortKeys:) on json's main; they follow json's JSON.Layout and JSON.Order when that branch lands.
         pretty: Bool = true,
+        // swift-linter:disable:next bool public parameter
+        // REASON: the flags are those of JSON.serialize(pretty:sortKeys:) on json's main; they follow json's JSON.Layout and JSON.Order when that branch lands.
         sortKeys: Bool = true
     ) -> Self {
         Test.Snapshot.Strategy(
             pathExtension: "json",
-            diffing: .structuralJSON(sortKeys: sortKeys, pretty: pretty),
+            diffing: .json(sortKeys: sortKeys, pretty: pretty),
             snapshot: { json in
                 json.serialize(pretty: pretty, sortKeys: sortKeys)
             }
         )
+    }
+}
+
+extension Test.Snapshot.Strategy where Value: JSON.Serializable & Sendable, Format == Swift.String {
+    @available(*, deprecated, renamed: "structural")
+    public static var structuralJSON: Self {
+        structural
+    }
+
+    @available(*, deprecated, renamed: "structural(pretty:sortKeys:)")
+    public static func structuralJSON(
+        pretty: Bool = true,
+        sortKeys: Bool = true
+    ) -> Self {
+        structural(pretty: pretty, sortKeys: sortKeys)
+    }
+}
+
+extension Test.Snapshot.Strategy where Value == JSON, Format == Swift.String {
+    @available(*, deprecated, renamed: "structural")
+    public static var structuralJSON: Self {
+        structural
+    }
+
+    @available(*, deprecated, renamed: "structural(pretty:sortKeys:)")
+    public static func structuralJSON(
+        pretty: Bool = true,
+        sortKeys: Bool = true
+    ) -> Self {
+        structural(pretty: pretty, sortKeys: sortKeys)
     }
 }

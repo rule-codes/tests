@@ -18,10 +18,10 @@ extension Tests.Complexity {
         _ evidence: Test.Benchmark.Complexity.Evidence,
         under policy: Policy = .default
     ) -> Result {
-        if policy.constantCVThreshold > 0,
+        if policy.variation > 0,
             evidence.monotonicity.interpretation == .none,
-            evidence.metricCV < policy.constantCVThreshold,
-            evidence.points.count >= policy.minimumSizePoints,
+            evidence.metricCV < policy.variation,
+            evidence.points.count >= Int(clamping: policy.minimum.points),
             Self.hasScaleRange(evidence, policy: policy)
         {
             let constantCandidate =
@@ -39,9 +39,9 @@ extension Tests.Complexity {
                 )
             let confidence: Confidence
             confidence =
-                if evidence.metricCV < policy.constantCVThreshold * 0.2 {
+                if evidence.metricCV < policy.variation * 0.2 {
                     .high
-                } else if evidence.metricCV < policy.constantCVThreshold * 0.5 {
+                } else if evidence.metricCV < policy.variation * 0.5 {
                     .medium
                 } else {
                     .low
@@ -55,9 +55,9 @@ extension Tests.Complexity {
             )
         }
 
-        var reasons: [InconclusiveReason] = []
+        var reasons: [Reason] = []
 
-        if evidence.points.count < policy.minimumSizePoints {
+        if evidence.points.count < Int(clamping: policy.minimum.points) {
             reasons.append(.insufficientData)
         }
 
@@ -71,7 +71,7 @@ extension Tests.Complexity {
             reasons.append(.nonMonotone)
         }
 
-        if evidence.exponent.fit.rSquared < policy.logLogRSquaredFloor {
+        if evidence.exponent.fit.rSquared < policy.floor.logLog {
             reasons.append(.weakContinuousFit)
         }
 
@@ -87,7 +87,7 @@ extension Tests.Complexity {
 
         let viable = evidence.candidates.filter {
             $0.regression.slope > 0
-                && $0.regression.rSquared >= policy.candidateRSquaredFloor
+                && $0.regression.rSquared >= policy.floor.candidate
         }
 
         guard let best = viable.first else {
@@ -109,14 +109,14 @@ extension Tests.Complexity {
         let ambiguous = viable.filter {
             $0.complexity != best.complexity
                 && (best.regression.rSquared - $0.regression.rSquared)
-                    < policy.mediumSeparationThreshold
+                    < policy.separation.medium
         }.map(\.complexity)
 
         var confidence: Confidence
         confidence =
-            if separation >= policy.highSeparationThreshold {
+            if separation >= policy.separation.high {
                 .high
-            } else if separation >= policy.mediumSeparationThreshold {
+            } else if separation >= policy.separation.medium {
                 .medium
             } else {
                 .low
@@ -155,6 +155,6 @@ extension Tests.Complexity {
             let last = evidence.points.last,
             first.size > 0
         else { return false }
-        return Double(last.size) / Double(first.size) >= policy.minimumScaleRange
+        return Double(last.size) / Double(first.size) >= policy.minimum.scale
     }
 }

@@ -66,11 +66,11 @@ extension `Tests.History.Storage Tests`.Test.Unit {
             timestamp: Time::Time.Instant(secondsSinceUnixEpoch: 1_710_100_000),
             testID: id,
             metric: .median,
-            metricValue: .milliseconds(11),
+            value: .milliseconds(11),
             measurement: measurement,
             environment: environment,
             coefficientOfVariation: 3.2,
-            outlierCount: 0
+            outliers: 0
         )
 
         try File.Directory.temporary { dir in
@@ -108,11 +108,11 @@ extension `Tests.History.Storage Tests`.Test.Unit {
                     timestamp: Time::Time.Instant(secondsSinceUnixEpoch: Int64(1_710_100_000 + i)),
                     testID: id,
                     metric: .median,
-                    metricValue: .milliseconds(10 + i),
+                    value: .milliseconds(10 + i),
                     measurement: measurement,
                     environment: environment,
                     coefficientOfVariation: nil,
-                    outlierCount: nil
+                    outliers: nil
                 )
                 try Tests.History.Storage.append(record, root: root)
             }
@@ -137,11 +137,11 @@ extension `Tests.History.Storage Tests`.Test.Unit {
             timestamp: Time::Time.Instant(secondsSinceUnixEpoch: 1),
             testID: id,
             metric: .median,
-            metricValue: .seconds(1),
+            value: .seconds(1),
             measurement: measurement,
             environment: environment,
             coefficientOfVariation: nil,
-            outlierCount: nil
+            outliers: nil
         )
 
         try File.Directory.temporary { dir in

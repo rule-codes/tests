@@ -35,7 +35,7 @@ extension Test::Test.Snapshot.Storage.Test.Unit {
             name: "my-snapshot",
             counter: 0,
             pathExtension: "json",
-            snapshotDirectory: customDir
+            directory: customDir
         )
         #expect(Swift.String(path) == Swift.String(File.Path("/custom/snapshots/my-snapshot.json")))
     }
@@ -97,7 +97,7 @@ extension Test::Test.Snapshot.Storage.Test.`Edge Case` {
             name: "output",
             counter: 0,
             pathExtension: "txt",
-            snapshotDirectory: File.Path("/custom"),
+            directory: File.Path("/custom"),
             subdirectory: sub
         )
         #expect(Swift.String(path) == Swift.String(File.Path("/custom/MyType/output.txt")))

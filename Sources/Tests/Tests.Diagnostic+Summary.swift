@@ -11,13 +11,13 @@ extension Tests.Diagnostic {
     public static func summary(_ diagnostics: [Tests.Diagnostic]) {
         guard !diagnostics.isEmpty else { return }
 
-        let sorted = diagnostics.sorted { $0.qualifiedName < $1.qualifiedName }
+        let sorted = diagnostics.sorted { $0.name.qualified < $1.name.qualified }
         let cap = Tests.consoleCapability
         let format = Formatter::Formatter.Duration(
             numeric: Formatter::Formatter.Number(fractionDigits: 3)
         )
 
-        let displayNames = _stripCommonPrefix(sorted.map(\.qualifiedName))
+        let displayNames = _stripCommonPrefix(sorted.map(\.name.qualified))
 
         let nameWidth = max(
             displayNames.map(\.count).max() ?? 0,

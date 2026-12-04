@@ -1,3 +1,4 @@
+public import Cardinal
 import Formatter
 import Time
 
@@ -19,8 +20,8 @@ extension Tests.Suite {
     /// Run and measure a synchronous benchmark operation.
     public mutating func benchmark<T>(
         _ name: Swift.String,
-        warmup: Int = 0,
-        iterations: Int = 10,
+        warmup: Cardinal = 0,
+        iterations: Cardinal = 10,
         operation: () -> T
     ) -> T {
         let (result, measurement) = Tests.measure(
@@ -35,8 +36,8 @@ extension Tests.Suite {
     /// Run and measure an asynchronous benchmark operation.
     public mutating func benchmark<T, E: Swift.Error>(
         _ name: Swift.String,
-        warmup: Int = 0,
-        iterations: Int = 10,
+        warmup: Cardinal = 0,
+        iterations: Cardinal = 10,
         operation: () async throws(E) -> T
     ) async throws(E) -> T {
         let (result, measurement) = try await Tests.measure(
@@ -73,5 +74,39 @@ extension Tests.Suite {
     private func pad(_ string: Swift.String, to length: Int) -> Swift.String {
         if string.count >= length { return string }
         return string + Swift.String(repeating: " ", count: length - string.count)
+    }
+}
+
+extension Tests.Suite {
+    @available(*, deprecated, message: "warmup: and iterations: are Cardinal")
+    @_disfavoredOverload
+    public mutating func benchmark<T, Warmup: BinaryInteger, Iterations: BinaryInteger>(
+        _ name: Swift.String,
+        warmup: Warmup? = Int?.none,
+        iterations: Iterations? = Int?.none,
+        operation: () -> T
+    ) -> T {
+        benchmark(
+            name,
+            warmup: warmup.map { Cardinal(UInt(clamping: $0)) } ?? 0,
+            iterations: iterations.map { Cardinal(UInt(clamping: $0)) } ?? 10,
+            operation: operation
+        )
+    }
+
+    @available(*, deprecated, message: "warmup: and iterations: are Cardinal")
+    @_disfavoredOverload
+    public mutating func benchmark<T, E: Swift.Error, Warmup: BinaryInteger, Iterations: BinaryInteger>(
+        _ name: Swift.String,
+        warmup: Warmup? = Int?.none,
+        iterations: Iterations? = Int?.none,
+        operation: () async throws(E) -> T
+    ) async throws(E) -> T {
+        try await benchmark(
+            name,
+            warmup: warmup.map { Cardinal(UInt(clamping: $0)) } ?? 0,
+            iterations: iterations.map { Cardinal(UInt(clamping: $0)) } ?? 10,
+            operation: operation
+        )
     }
 }

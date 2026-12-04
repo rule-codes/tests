@@ -13,24 +13,14 @@ extension Test {
         /// CPU architecture (e.g., "arm64", "x86_64").
         public var architecture: Swift.String
 
-        /// Number of physical CPU cores.
-        public var physicalCPUCount: Int
-
-        /// Number of logical CPU cores (includes hyperthreading).
-        public var logicalCPUCount: Int
+        /// The number of physical and logical processors.
+        public var processors: Processors
 
         /// Total physical memory in bytes.
         public var memoryBytes: Cardinal
 
-        /// OS version string (e.g., "Darwin 24.3.0").
-        // swift-linter:disable:next raw concept
-        // REASON: the host's description for a benchmark report, such as Darwin 24.3.0; looked at Version.Semantic and Version.Tools, which refuse the system's name in front.
-        public var osVersion: Swift.String
-
-        /// Swift compiler version (compile-time detected range).
-        // swift-linter:disable:next raw concept
-        // REASON: the compile-time detected range of the Swift compiler as report text, not one version; looked at Version.Semantic and Version.Tools, which hold a single version.
-        public var swiftVersion: Swift.String
+        /// The versions of the operating system and of the Swift compiler.
+        public var version: Version
 
         /// Build optimization level.
         public var optimization: Optimization
@@ -44,24 +34,16 @@ extension Test {
 
         public init(
             architecture: Swift.String,
-            physicalCPUCount: Int,
-            logicalCPUCount: Int,
+            processors: Processors,
             memoryBytes: Cardinal,
-            // swift-linter:disable:next raw concept
-            // REASON: the host's description for a benchmark report, such as Darwin 24.3.0; looked at Version.Semantic and Version.Tools, which refuse the system's name in front.
-            osVersion: Swift.String,
-            // swift-linter:disable:next raw concept
-            // REASON: the compile-time detected range of the Swift compiler as report text, not one version; looked at Version.Semantic and Version.Tools, which hold a single version.
-            swiftVersion: Swift.String,
+            version: Version,
             optimization: Optimization,
             features: Features
         ) {
             self.architecture = architecture
-            self.physicalCPUCount = physicalCPUCount
-            self.logicalCPUCount = logicalCPUCount
+            self.processors = processors
             self.memoryBytes = memoryBytes
-            self.osVersion = osVersion
-            self.swiftVersion = swiftVersion
+            self.version = version
             self.optimization = optimization
             self.features = features
         }
@@ -71,17 +53,16 @@ extension Test {
 extension Test.Environment {
     /// Captures the current runtime and compile-time environment.
     public static func capture() -> Self {
-        let osVersion = Kernel.Name.current.map { "\($0.system) \($0.release)" } ?? "unknown"
-        let physical = Int(CPU.Core.count)
-        let logical = Int(CPU.Logical.count)
+        let system = Kernel.Name.current.map { "\($0.system) \($0.release)" } ?? "unknown"
         let memory = Memory.Physical.capacity.underlying
         return Self(
             architecture: _architecture,
-            physicalCPUCount: physical,
-            logicalCPUCount: logical,
+            processors: .init(
+                physical: Cardinal(UInt(clamping: Int(CPU.Core.count))),
+                logical: Cardinal(UInt(clamping: Int(CPU.Logical.count)))
+            ),
             memoryBytes: memory,
-            osVersion: osVersion,
-            swiftVersion: _swiftVersion,
+            version: .init(system: system, swift: _swiftVersion),
             optimization: .current,
             features: .current
         )
@@ -91,7 +72,7 @@ extension Test.Environment {
     ///
     /// Example: `"arm64-10c-debug-nnbd-sms"` or `"x86_64-8c-release"`
     public var fingerprint: Swift.String {
-        var parts = [architecture, "\(physicalCPUCount)c"]
+        var parts = [architecture, "\(processors.physical)c"]
         parts.append(optimization.rawValue)
         if features.nonisolatedNonsendingByDefault { parts.append("nnbd") }
         if features.strictMemorySafety { parts.append("sms") }
@@ -122,5 +103,55 @@ extension Test.Environment {
         #else
             "< 6.0"
         #endif
+    }
+}
+
+extension Test.Environment {
+    @available(*, deprecated, message: "rewrite: init(architecture: $0, processors: .init(physical: Cardinal(UInt(clamping: $1)), logical: Cardinal(UInt(clamping: $2))), memoryBytes: $3, version: .init(system: $4, swift: $5), optimization: $6, features: $7)")
+    public init(
+        architecture: Swift.String,
+        physicalCPUCount: Int,
+        logicalCPUCount: Int,
+        memoryBytes: Cardinal,
+        osVersion: Swift.String,
+        swiftVersion: Swift.String,
+        optimization: Optimization,
+        features: Features
+    ) {
+        self.init(
+            architecture: architecture,
+            processors: .init(
+                physical: Cardinal(UInt(clamping: physicalCPUCount)),
+                logical: Cardinal(UInt(clamping: logicalCPUCount))
+            ),
+            memoryBytes: memoryBytes,
+            version: .init(system: osVersion, swift: swiftVersion),
+            optimization: optimization,
+            features: features
+        )
+    }
+
+    @available(*, deprecated, message: "processors.physical is a Cardinal")
+    public var physicalCPUCount: Int {
+        get { Int(clamping: processors.physical) }
+        set { processors.physical = Cardinal(UInt(clamping: newValue)) }
+    }
+
+    @available(*, deprecated, message: "processors.logical is a Cardinal")
+    public var logicalCPUCount: Int {
+        get { Int(clamping: processors.logical) }
+        set { processors.logical = Cardinal(UInt(clamping: newValue)) }
+    }
+
+    @available(*, deprecated, renamed: "version.system")
+    public var osVersion: Swift.String {
+        get { version.system }
+        set { version.system = newValue }
+    }
+
+    @available(*, deprecated, renamed: "version.swift")
+    public var swiftVersion: Swift.String {
+        get { version.swift }
+        set { version.swift = newValue }
     }
 }

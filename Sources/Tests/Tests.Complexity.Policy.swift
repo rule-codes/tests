@@ -1,3 +1,4 @@
+public import Cardinal
 public import Test
 
 extension Tests.Complexity {
@@ -12,32 +13,24 @@ extension Tests.Complexity {
         ///
         /// Default excludes ``Test/Benchmark/Complexity/Class/squareRoot``
         /// and ``Test/Benchmark/Complexity/Class/exponential`` for robustness.
-        public var candidateClasses: [Test.Benchmark.Complexity.Class]
+        public var candidates: [Test.Benchmark.Complexity.Class]
 
-        /// Minimum number of size points required.
+        /// The minimum number of size points, and the minimum ratio between
+        /// the largest and the smallest input size.
         ///
-        /// Must be at least 5 for Mann-Kendall monotonicity testing to
+        /// `points` must be at least 5 for Mann-Kendall monotonicity testing to
         /// reach statistical significance (α = 0.05) with perfectly
         /// monotonic data. Recommend 8+ for noisy real-world benchmarks.
-        public var minimumSizePoints: Int
-
-        /// Minimum ratio between largest and smallest input size.
-        ///
-        /// For example, 100.0 means sizes must span at least 2 orders
+        /// A `scale` of 100.0 means sizes must span at least 2 orders
         /// of magnitude (e.g., 100 to 10,000).
-        public var minimumScaleRange: Double
+        public var minimum: (points: Cardinal, scale: Double)
 
-        /// Minimum R² for the log-log regression to be considered valid.
-        public var logLogRSquaredFloor: Double
+        /// The minimum R² for the log-log regression to be considered valid,
+        /// and for a discrete candidate to be considered viable.
+        public var floor: (logLog: Double, candidate: Double)
 
-        /// Minimum R² for a discrete candidate to be considered viable.
-        public var candidateRSquaredFloor: Double
-
-        /// R² gap above which the winner has high confidence.
-        public var highSeparationThreshold: Double
-
-        /// R² gap above which the winner has medium confidence.
-        public var mediumSeparationThreshold: Double
+        /// The R² gaps above which the winner has high and medium confidence.
+        public var separation: (high: Double, medium: Double)
 
         /// Minimum exponent deviation before cross-validation fails.
         ///
@@ -58,28 +51,22 @@ extension Tests.Complexity {
         /// - CV < threshold × 0.2 → high confidence
         /// - CV < threshold × 0.5 → medium confidence
         /// - CV < threshold → low confidence
-        public var constantCVThreshold: Double
+        public var variation: Double
 
         public init(
-            candidateClasses: [Test.Benchmark.Complexity.Class],
-            minimumSizePoints: Int,
-            minimumScaleRange: Double,
-            logLogRSquaredFloor: Double,
-            candidateRSquaredFloor: Double,
-            highSeparationThreshold: Double,
-            mediumSeparationThreshold: Double,
+            candidates: [Test.Benchmark.Complexity.Class],
+            minimum: (points: Cardinal, scale: Double),
+            floor: (logLog: Double, candidate: Double),
+            separation: (high: Double, medium: Double),
             exponentConsistencyTolerance: Double,
-            constantCVThreshold: Double
+            variation: Double
         ) {
-            self.candidateClasses = candidateClasses
-            self.minimumSizePoints = minimumSizePoints
-            self.minimumScaleRange = minimumScaleRange
-            self.logLogRSquaredFloor = logLogRSquaredFloor
-            self.candidateRSquaredFloor = candidateRSquaredFloor
-            self.highSeparationThreshold = highSeparationThreshold
-            self.mediumSeparationThreshold = mediumSeparationThreshold
+            self.candidates = candidates
+            self.minimum = minimum
+            self.floor = floor
+            self.separation = separation
             self.exponentConsistencyTolerance = exponentConsistencyTolerance
-            self.constantCVThreshold = constantCVThreshold
+            self.variation = variation
         }
     }
 }
@@ -90,7 +77,7 @@ extension Tests.Complexity.Policy {
     /// These values are implementation heuristics pending calibration.
     public static var `default`: Self {
         Self(
-            candidateClasses: [
+            candidates: [
                 .constant,
                 .logarithmic,
                 .linear,
@@ -98,14 +85,83 @@ extension Tests.Complexity.Policy {
                 .quadratic,
                 .cubic,
             ],
-            minimumSizePoints: 5,
-            minimumScaleRange: 100.0,
-            logLogRSquaredFloor: 0.80,
-            candidateRSquaredFloor: 0.85,
-            highSeparationThreshold: 0.03,
-            mediumSeparationThreshold: 0.01,
+            minimum: (points: 5, scale: 100.0),
+            floor: (logLog: 0.80, candidate: 0.85),
+            separation: (high: 0.03, medium: 0.01),
             exponentConsistencyTolerance: 0.2,
-            constantCVThreshold: 0.10
+            variation: 0.10
         )
+    }
+}
+
+extension Tests.Complexity.Policy {
+    @available(*, deprecated, message: "rewrite: init(candidates: $0, minimum: (points: Cardinal(UInt(clamping: $1)), scale: $2), floor: (logLog: $3, candidate: $4), separation: (high: $5, medium: $6), exponentConsistencyTolerance: $7, variation: $8)")
+    public init(
+        candidateClasses: [Test.Benchmark.Complexity.Class],
+        minimumSizePoints: Int,
+        minimumScaleRange: Double,
+        logLogRSquaredFloor: Double,
+        candidateRSquaredFloor: Double,
+        highSeparationThreshold: Double,
+        mediumSeparationThreshold: Double,
+        exponentConsistencyTolerance: Double,
+        constantCVThreshold: Double
+    ) {
+        self.init(
+            candidates: candidateClasses,
+            minimum: (points: Cardinal(UInt(clamping: minimumSizePoints)), scale: minimumScaleRange),
+            floor: (logLog: logLogRSquaredFloor, candidate: candidateRSquaredFloor),
+            separation: (high: highSeparationThreshold, medium: mediumSeparationThreshold),
+            exponentConsistencyTolerance: exponentConsistencyTolerance,
+            variation: constantCVThreshold
+        )
+    }
+
+    @available(*, deprecated, renamed: "candidates")
+    public var candidateClasses: [Test.Benchmark.Complexity.Class] {
+        get { candidates }
+        set { candidates = newValue }
+    }
+
+    @available(*, deprecated, message: "minimum.points is a Cardinal")
+    public var minimumSizePoints: Int {
+        get { Int(clamping: minimum.points) }
+        set { minimum.points = Cardinal(UInt(clamping: newValue)) }
+    }
+
+    @available(*, deprecated, renamed: "minimum.scale")
+    public var minimumScaleRange: Double {
+        get { minimum.scale }
+        set { minimum.scale = newValue }
+    }
+
+    @available(*, deprecated, renamed: "floor.logLog")
+    public var logLogRSquaredFloor: Double {
+        get { floor.logLog }
+        set { floor.logLog = newValue }
+    }
+
+    @available(*, deprecated, renamed: "floor.candidate")
+    public var candidateRSquaredFloor: Double {
+        get { floor.candidate }
+        set { floor.candidate = newValue }
+    }
+
+    @available(*, deprecated, renamed: "separation.high")
+    public var highSeparationThreshold: Double {
+        get { separation.high }
+        set { separation.high = newValue }
+    }
+
+    @available(*, deprecated, renamed: "separation.medium")
+    public var mediumSeparationThreshold: Double {
+        get { separation.medium }
+        set { separation.medium = newValue }
+    }
+
+    @available(*, deprecated, renamed: "variation")
+    public var constantCVThreshold: Double {
+        get { variation }
+        set { variation = newValue }
     }
 }

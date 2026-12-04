@@ -13,10 +13,11 @@ extension Test.Environment: JSON.Serializable {
         guard let memoryBytes = Int(exactly: value.memoryBytes.rawValue) else {
             preconditionFailure("Memory capacity is not representable as a JSON Int")
         }
-        precondition(
-            value.physicalCPUCount >= 0 && value.logicalCPUCount >= 0,
-            "CPU counts must be nonnegative"
-        )
+        guard let physicalCores = Int(exactly: value.processors.physical),
+            let logicalCores = Int(exactly: value.processors.logical)
+        else {
+            preconditionFailure("CPU counts are not representable as a JSON Int")
+        }
         let features: JSON = .object([
             (
                 "NonisolatedNonsendingByDefault",
@@ -29,15 +30,15 @@ extension Test.Environment: JSON.Serializable {
             ("architecture", JSON.string(value.architecture)),
             (
                 "physical_cores",
-                JSON.number(value.physicalCPUCount)
+                JSON.number(physicalCores)
             ),
             (
                 "logical_cores",
-                JSON.number(value.logicalCPUCount)
+                JSON.number(logicalCores)
             ),
             ("memory_bytes", JSON.number(memoryBytes)),
-            ("os", JSON.string(value.osVersion)),
-            ("swift_version", JSON.string(value.swiftVersion)),
+            ("os", JSON.string(value.version.system)),
+            ("swift_version", JSON.string(value.version.swift)),
             ("optimization", JSON.string(value.optimization.rawValue)),
             ("features", features),
             ("fingerprint", JSON.string(value.fingerprint)),
@@ -102,7 +103,8 @@ extension Test.Environment: JSON.Serializable {
             sms = false
         }
 
-        guard physicalCores >= 0, logicalCores >= 0,
+        guard let unsignedPhysicalCores = UInt(exactly: physicalCores),
+            let unsignedLogicalCores = UInt(exactly: logicalCores),
             let unsignedMemoryBytes = UInt(exactly: memoryBytes)
         else {
             throw .typeMismatch(expected: "nonnegative hardware counts", got: "negative value")
@@ -110,11 +112,12 @@ extension Test.Environment: JSON.Serializable {
 
         return Self(
             architecture: architecture,
-            physicalCPUCount: physicalCores,
-            logicalCPUCount: logicalCores,
+            processors: .init(
+                physical: Cardinal(unsignedPhysicalCores),
+                logical: Cardinal(unsignedLogicalCores)
+            ),
             memoryBytes: Cardinal(unsignedMemoryBytes),
-            osVersion: os,
-            swiftVersion: swiftVersion,
+            version: .init(system: os, swift: swiftVersion),
             optimization: .init(rawValue: optimization),
             features: .init(
                 nonisolatedNonsendingByDefault: nnbd,

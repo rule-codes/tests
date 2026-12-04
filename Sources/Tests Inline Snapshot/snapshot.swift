@@ -98,7 +98,7 @@
                 mode: mode,
                 filePath: filePath,
                 function: function,
-                snapshotDirectory: config?.snapshotDirectory,
+                directory: config?.directory,
                 subdirectory: config?.subdirectory
             )
         } else {
@@ -164,7 +164,7 @@
                 mode: mode,
                 filePath: filePath,
                 function: function,
-                snapshotDirectory: config?.snapshotDirectory,
+                directory: config?.directory,
                 subdirectory: config?.subdirectory
             )
         } else {
@@ -229,7 +229,7 @@
             mode: mode,
             filePath: filePath,
             function: function,
-            snapshotDirectory: config?.snapshotDirectory,
+            directory: config?.directory,
             subdirectory: config?.subdirectory
         )
 
@@ -276,7 +276,7 @@
             mode: mode,
             filePath: filePath,
             function: function,
-            snapshotDirectory: config?.snapshotDirectory,
+            directory: config?.directory,
             subdirectory: config?.subdirectory
         )
 
@@ -373,7 +373,7 @@
             mode: Test::Test.Snapshot.Recording,
             filePath: Swift.String,
             function: Swift.String,
-            snapshotDirectory: File.Path? = nil,
+            directory: File.Path? = nil,
             subdirectory: File.Path.Component? = nil
         ) -> Swift.String? {
             let snapshotPath = path(
@@ -382,7 +382,7 @@
                 name: name,
                 counter: 0,
                 pathExtension: strategy.pathExtension ?? "",
-                snapshotDirectory: snapshotDirectory,
+                directory: directory,
                 subdirectory: subdirectory
             )
             let actualBytes = strategy.diffing.toBytes(actual)

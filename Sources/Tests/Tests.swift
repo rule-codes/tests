@@ -1,3 +1,4 @@
+public import Cardinal
 import Kernel_Clock
 public import Time
 
@@ -16,8 +17,8 @@ extension Tests {
     @discardableResult
     public static func expect<T>(
         lessThan threshold: Duration,
-        warmup: Int = 0,
-        iterations: Int = 10,
+        warmup: Cardinal = 0,
+        iterations: Cardinal = 10,
         metric: Test.Benchmark.Metric = .median,
         operation: () -> T
     ) throws(Self.Error) -> (result: T, measurement: Test.Benchmark.Measurement) {
@@ -50,8 +51,8 @@ extension Tests {
     @discardableResult
     public static func expect<T>(
         lessThan threshold: Duration,
-        warmup: Int = 0,
-        iterations: Int = 10,
+        warmup: Cardinal = 0,
+        iterations: Cardinal = 10,
         metric: Test.Benchmark.Metric = .median,
         operation: () async -> T
     ) async throws(Self.Error) -> (result: T, measurement: Test.Benchmark.Measurement) {
@@ -79,11 +80,6 @@ extension Tests {
 }
 
 extension Tests {
-    // WHY: "no regression" is an indivisible semantic concept — splitting across
-    //   Swift parameter labels produces awkward signatures that obscure intent.
-    // WHEN TO REMOVE: When a Property-based nested accessor (e.g. expect.noRegression)
-    //   is available for the Tests namespace.
-    // TRACKING: naming-implementation-audit-swift-tests-swift-testing.md N16
     /// Performance regression detector
     ///
     /// Compares current performance against a baseline with tolerance.
@@ -93,13 +89,13 @@ extension Tests {
     /// let baseline = Test.Benchmark.Measurement(durations: [.milliseconds(10)])
     /// let (result, measurement) = Tests.measure { operation() }
     ///
-    /// Tests.expectNoRegression(
+    /// try Tests.expect(
     ///     current: measurement,
     ///     baseline: baseline,
     ///     tolerance: 0.10  // 10% regression allowed
     /// )
     /// ```
-    public static func expectNoRegression(
+    public static func expect(
         current: Test.Benchmark.Measurement,
         baseline: Test.Benchmark.Measurement,
         tolerance: Double = 0.10,
@@ -117,8 +113,8 @@ extension Tests {
                 .regressionDetected(
                     test: "",
                     metric: metric,
-                    baseline: comparison.baselineValue,
-                    current: comparison.currentValue,
+                    baseline: comparison.values.baseline,
+                    current: comparison.values.current,
                     regression: comparison.change,
                     tolerance: tolerance
                 )
@@ -135,19 +131,19 @@ extension Tests {
     /// collecting timing data for statistical analysis.
     @discardableResult
     public static func measure<T>(
-        warmup: Int = 0,
-        iterations: Int = 10,
+        warmup: Cardinal = 0,
+        iterations: Cardinal = 10,
         operation: () -> T
     ) -> (result: T, measurement: Test.Benchmark.Measurement) {
-        for _ in 0..<warmup {
+        for _ in 0..<Int(clamping: warmup) {
             _ = operation()
         }
 
         var durations: [Duration] = []
-        durations.reserveCapacity(iterations)
+        durations.reserveCapacity(Int(clamping: iterations))
         var lastResult: T?
 
-        for _ in 0..<iterations {
+        for _ in 0..<Int(clamping: iterations) {
             let start = Clock::Clock.Continuous.now
             lastResult = operation()
             durations.append(Clock::Clock.Continuous.now.offset - start.offset)
@@ -162,19 +158,19 @@ extension Tests {
     /// Measure performance of an async operation
     @discardableResult
     public static func measure<T, E: Swift.Error>(
-        warmup: Int = 0,
-        iterations: Int = 10,
+        warmup: Cardinal = 0,
+        iterations: Cardinal = 10,
         operation: () async throws(E) -> T
     ) async throws(E) -> (result: T, measurement: Test.Benchmark.Measurement) {
-        for _ in 0..<warmup {
+        for _ in 0..<Int(clamping: warmup) {
             _ = try await operation()
         }
 
         var durations: [Duration] = []
-        durations.reserveCapacity(iterations)
+        durations.reserveCapacity(Int(clamping: iterations))
         var lastResult: T?
 
-        for _ in 0..<iterations {
+        for _ in 0..<Int(clamping: iterations) {
             let start = Clock::Clock.Continuous.now
             lastResult = try await operation()
             durations.append(Clock::Clock.Continuous.now.offset - start.offset)
@@ -206,5 +202,85 @@ extension Tests {
         let start = Clock::Clock.Continuous.now
         let result = try await operation()
         return (result, Clock::Clock.Continuous.now.offset - start.offset)
+    }
+}
+
+extension Tests {
+    @available(*, deprecated, renamed: "expect(current:baseline:tolerance:metric:)")
+    public static func expectNoRegression(
+        current: Test.Benchmark.Measurement,
+        baseline: Test.Benchmark.Measurement,
+        tolerance: Double = 0.10,
+        metric: Test.Benchmark.Metric = .median
+    ) throws(Self.Error) {
+        try expect(current: current, baseline: baseline, tolerance: tolerance, metric: metric)
+    }
+
+    @available(*, deprecated, message: "warmup: and iterations: are Cardinal")
+    @_disfavoredOverload
+    @discardableResult
+    public static func expect<T, Warmup: BinaryInteger, Iterations: BinaryInteger>(
+        lessThan threshold: Duration,
+        warmup: Warmup? = Int?.none,
+        iterations: Iterations? = Int?.none,
+        metric: Test.Benchmark.Metric = .median,
+        operation: () -> T
+    ) throws(Self.Error) -> (result: T, measurement: Test.Benchmark.Measurement) {
+        try expect(
+            lessThan: threshold,
+            warmup: warmup.map { Cardinal(UInt(clamping: $0)) } ?? 0,
+            iterations: iterations.map { Cardinal(UInt(clamping: $0)) } ?? 10,
+            metric: metric,
+            operation: operation
+        )
+    }
+
+    @available(*, deprecated, message: "warmup: and iterations: are Cardinal")
+    @_disfavoredOverload
+    @discardableResult
+    public static func expect<T, Warmup: BinaryInteger, Iterations: BinaryInteger>(
+        lessThan threshold: Duration,
+        warmup: Warmup? = Int?.none,
+        iterations: Iterations? = Int?.none,
+        metric: Test.Benchmark.Metric = .median,
+        operation: () async -> T
+    ) async throws(Self.Error) -> (result: T, measurement: Test.Benchmark.Measurement) {
+        try await expect(
+            lessThan: threshold,
+            warmup: warmup.map { Cardinal(UInt(clamping: $0)) } ?? 0,
+            iterations: iterations.map { Cardinal(UInt(clamping: $0)) } ?? 10,
+            metric: metric,
+            operation: operation
+        )
+    }
+
+    @available(*, deprecated, message: "warmup: and iterations: are Cardinal")
+    @_disfavoredOverload
+    @discardableResult
+    public static func measure<T, Warmup: BinaryInteger, Iterations: BinaryInteger>(
+        warmup: Warmup? = Int?.none,
+        iterations: Iterations? = Int?.none,
+        operation: () -> T
+    ) -> (result: T, measurement: Test.Benchmark.Measurement) {
+        measure(
+            warmup: warmup.map { Cardinal(UInt(clamping: $0)) } ?? 0,
+            iterations: iterations.map { Cardinal(UInt(clamping: $0)) } ?? 10,
+            operation: operation
+        )
+    }
+
+    @available(*, deprecated, message: "warmup: and iterations: are Cardinal")
+    @_disfavoredOverload
+    @discardableResult
+    public static func measure<T, E: Swift.Error, Warmup: BinaryInteger, Iterations: BinaryInteger>(
+        warmup: Warmup? = Int?.none,
+        iterations: Iterations? = Int?.none,
+        operation: () async throws(E) -> T
+    ) async throws(E) -> (result: T, measurement: Test.Benchmark.Measurement) {
+        try await measure(
+            warmup: warmup.map { Cardinal(UInt(clamping: $0)) } ?? 0,
+            iterations: iterations.map { Cardinal(UInt(clamping: $0)) } ?? 10,
+            operation: operation
+        )
     }
 }

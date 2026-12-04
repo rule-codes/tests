@@ -1,3 +1,4 @@
+public import Cardinal
 public import Memory_Mapping
 public import Sample
 public import Time
@@ -9,14 +10,8 @@ extension Tests {
     /// everything an AI agent or developer needs to diagnose a performance
     /// regression without further computation.
     public struct Diagnostic: Sendable {
-        /// Test function name.
-        public let testName: Swift.String
-
-        /// Suite name, if any (dot-separated for nested suites).
-        public let suiteName: Swift.String?
-
-        /// Fully qualified name: `Module.Suite.name` or `Module.name`.
-        public let qualifiedName: Swift.String
+        /// The names of the test: its own, its suite's, and the qualified one.
+        public let name: Name
 
         /// The metric that was checked (median, p95, etc.).
         public let metric: Test.Benchmark.Metric
@@ -34,7 +29,7 @@ extension Tests {
         public let medianAbsoluteDeviation: Duration?
 
         /// Number of outliers (> 3 MAD from median). nil if empty.
-        public let outlierCount: Int?
+        public let outliers: Cardinal?
 
         /// Temporal trend analysis result.
         public let trend: Test.Benchmark.Trend
@@ -59,15 +54,13 @@ extension Tests {
         public let historyAnalysis: Tests.History.Analysis?
 
         public init(
-            testName: Swift.String,
-            suiteName: Swift.String? = nil,
-            qualifiedName: Swift.String,
+            name: Name,
             metric: Test.Benchmark.Metric,
             measurement: Test.Benchmark.Measurement,
             environment: Test.Environment,
             coefficientOfVariation: Double?,
             medianAbsoluteDeviation: Duration?,
-            outlierCount: Int?,
+            outliers: Cardinal?,
             trend: Test.Benchmark.Trend,
             threshold: Duration?,
             exceedanceFactor: Double?,
@@ -76,15 +69,13 @@ extension Tests {
             comparison: Tests.Comparison? = nil,
             historyAnalysis: Tests.History.Analysis? = nil
         ) {
-            self.testName = testName
-            self.suiteName = suiteName
-            self.qualifiedName = qualifiedName
+            self.name = name
             self.metric = metric
             self.measurement = measurement
             self.environment = environment
             self.coefficientOfVariation = coefficientOfVariation
             self.medianAbsoluteDeviation = medianAbsoluteDeviation
-            self.outlierCount = outlierCount
+            self.outliers = outliers
             self.trend = trend
             self.threshold = threshold
             self.exceedanceFactor = exceedanceFactor
@@ -94,4 +85,55 @@ extension Tests {
             self.historyAnalysis = historyAnalysis
         }
     }
+}
+
+extension Tests.Diagnostic {
+    @available(*, deprecated, message: "the names are name: .init(test:suite:qualified:), and outliers: is a Cardinal?")
+    public init(
+        testName: Swift.String,
+        suiteName: Swift.String? = nil,
+        qualifiedName: Swift.String,
+        metric: Test.Benchmark.Metric,
+        measurement: Test.Benchmark.Measurement,
+        environment: Test.Environment,
+        coefficientOfVariation: Double?,
+        medianAbsoluteDeviation: Duration?,
+        outlierCount: Int?,
+        trend: Test.Benchmark.Trend,
+        threshold: Duration?,
+        exceedanceFactor: Double?,
+        allocations: [Memory.Allocation.Statistics]?,
+        baseline: Test.Benchmark.Measurement? = nil,
+        comparison: Tests.Comparison? = nil,
+        historyAnalysis: Tests.History.Analysis? = nil
+    ) {
+        self.init(
+            name: .init(test: testName, suite: suiteName, qualified: qualifiedName),
+            metric: metric,
+            measurement: measurement,
+            environment: environment,
+            coefficientOfVariation: coefficientOfVariation,
+            medianAbsoluteDeviation: medianAbsoluteDeviation,
+            outliers: outlierCount.map { Cardinal(UInt(clamping: $0)) },
+            trend: trend,
+            threshold: threshold,
+            exceedanceFactor: exceedanceFactor,
+            allocations: allocations,
+            baseline: baseline,
+            comparison: comparison,
+            historyAnalysis: historyAnalysis
+        )
+    }
+
+    @available(*, deprecated, renamed: "name.test")
+    public var testName: Swift.String { name.test }
+
+    @available(*, deprecated, renamed: "name.suite")
+    public var suiteName: Swift.String? { name.suite }
+
+    @available(*, deprecated, renamed: "name.qualified")
+    public var qualifiedName: Swift.String { name.qualified }
+
+    @available(*, deprecated, message: "outliers is a Cardinal?")
+    public var outlierCount: Int? { outliers.map { Int(clamping: $0) } }
 }

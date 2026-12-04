@@ -17,7 +17,7 @@ extension Test.Trait {
             for trait in traits {
                 switch trait.kind {
                 case .timeLimit(let duration):
-                    storage[TimeLimit.self] = duration
+                    storage[Timeout.self] = duration
 
                 case .tag(let name):
                     var tags = storage[Tag.self]

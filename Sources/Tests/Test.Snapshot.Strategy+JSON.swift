@@ -63,6 +63,8 @@ extension Test.Snapshot.Strategy where Value: JSON.Serializable & Sendable, Form
     ///   - pretty: Whether to format with indentation. Default: `true`.
     ///   - sortKeys: Whether to sort keys alphabetically. Default: `true`.
     /// - Returns: A JSON snapshot strategy with the specified options.
+    // swift-linter:disable:next bool public parameter
+    // REASON: the flags are those of JSON.serialize(pretty:sortKeys:) on json's main; they follow json's JSON.Layout and JSON.Order when that branch lands.
     public static func json(pretty: Bool = true, sortKeys: Bool = true) -> Self {
         Test.Snapshot.Strategy(
             pathExtension: "json",
@@ -96,6 +98,8 @@ extension Test.Snapshot.Strategy where Value == JSON, Format == String {
     ///   - pretty: Whether to format with indentation.
     ///   - sortKeys: Whether to sort keys alphabetically.
     /// - Returns: A JSON snapshot strategy with the specified options.
+    // swift-linter:disable:next bool public parameter
+    // REASON: the flags are those of JSON.serialize(pretty:sortKeys:) on json's main; they follow json's JSON.Layout and JSON.Order when that branch lands.
     public static func json(pretty: Bool = true, sortKeys: Bool = true) -> Self {
         Test.Snapshot.Strategy(
             pathExtension: "json",

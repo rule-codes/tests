@@ -173,7 +173,7 @@
             let subdirectory = File.Path.Component("Configured")
             let collector = Test::Test.Expectation.Collector()
             Test::Test.Expectation.Collector.with(collector) {
-                _ = Test::Test.Snapshot.withConfiguration(.init(recording: .all, subdirectory: subdirectory)) {
+                _ = Test::Test.Snapshot.with(.init(recording: .all, subdirectory: subdirectory)) {
                     snapshot(
                         as: .data,
                         named: "bytes",

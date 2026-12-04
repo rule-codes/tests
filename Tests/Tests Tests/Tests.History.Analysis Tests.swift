@@ -16,23 +16,23 @@ extension `Tests.History.Analysis Tests` {
 
 private func _makeRecord(
     secondsSinceUnixEpoch: Int64,
-    metricValue: Duration,
+    value: Duration,
     name: Swift.String = "t",
     module: Swift.String = "M"
 ) -> Tests.History.Record {
     let id = Test::Test.ID.stub(name, module: module)
-    let measurement = Test::Test.Benchmark.Measurement(durations: [metricValue])
+    let measurement = Test::Test.Benchmark.Measurement(durations: [value])
     let environment = Test::Test.Environment.capture()
 
     return Tests.History.Record(
         timestamp: Time::Time.Instant(secondsSinceUnixEpoch: secondsSinceUnixEpoch),
         testID: id,
         metric: .median,
-        metricValue: metricValue,
+        value: value,
         measurement: measurement,
         environment: environment,
         coefficientOfVariation: nil,
-        outlierCount: nil
+        outliers: nil
     )
 }
 
@@ -50,14 +50,14 @@ extension `Tests.History.Analysis Tests`.Test.Unit {
         let records = (0..<10).map { i in
             _makeRecord(
                 secondsSinceUnixEpoch: Int64(i),
-                metricValue: .milliseconds(10 + i * 5)
+                value: .milliseconds(10 + i * 5)
             )
         }
 
         let analysis = Tests.History.Analysis.analyze(records)
         #expect(analysis != nil)
         #expect(analysis?.trend.interpretation == .increasing)
-        #expect(analysis?.recordCount == 10)
+        #expect(analysis?.records == 10)
     }
 
     @Test
@@ -65,7 +65,7 @@ extension `Tests.History.Analysis Tests`.Test.Unit {
         let records = (0..<10).map { i in
             _makeRecord(
                 secondsSinceUnixEpoch: Int64(i),
-                metricValue: .milliseconds(100 - i * 5)
+                value: .milliseconds(100 - i * 5)
             )
         }
 
@@ -77,9 +77,9 @@ extension `Tests.History.Analysis Tests`.Test.Unit {
     @Test
     func `computes overall change correctly`() {
         let records = [
-            _makeRecord(secondsSinceUnixEpoch: 1, metricValue: .milliseconds(100)),
-            _makeRecord(secondsSinceUnixEpoch: 2, metricValue: .milliseconds(110)),
-            _makeRecord(secondsSinceUnixEpoch: 3, metricValue: .milliseconds(120)),
+            _makeRecord(secondsSinceUnixEpoch: 1, value: .milliseconds(100)),
+            _makeRecord(secondsSinceUnixEpoch: 2, value: .milliseconds(110)),
+            _makeRecord(secondsSinceUnixEpoch: 3, value: .milliseconds(120)),
         ]
 
         let analysis = Tests.History.Analysis.analyze(records)
@@ -94,17 +94,17 @@ extension `Tests.History.Analysis Tests`.Test.Unit {
     @Test
     func `earliest and latest values match temporal order`() {
         let records = [
-            _makeRecord(secondsSinceUnixEpoch: 3, metricValue: .milliseconds(30)),
-            _makeRecord(secondsSinceUnixEpoch: 1, metricValue: .milliseconds(10)),
-            _makeRecord(secondsSinceUnixEpoch: 2, metricValue: .milliseconds(20)),
+            _makeRecord(secondsSinceUnixEpoch: 3, value: .milliseconds(30)),
+            _makeRecord(secondsSinceUnixEpoch: 1, value: .milliseconds(10)),
+            _makeRecord(secondsSinceUnixEpoch: 2, value: .milliseconds(20)),
         ]
 
         let analysis = Tests.History.Analysis.analyze(records)
         #expect(analysis != nil)
 
         if let analysis {
-            let earliestDiff = abs(analysis.earliestValue.inSeconds - 0.010)
-            let latestDiff = abs(analysis.latestValue.inSeconds - 0.030)
+            let earliestDiff = abs(analysis.earliest.inSeconds - 0.010)
+            let latestDiff = abs(analysis.latest.inSeconds - 0.030)
             #expect(earliestDiff < 0.001)
             #expect(latestDiff < 0.001)
         }
@@ -117,8 +117,8 @@ extension `Tests.History.Analysis Tests`.Test.`Edge Case` {
     @Test
     func `returns nil with fewer than 3 records`() {
         let records = [
-            _makeRecord(secondsSinceUnixEpoch: 1, metricValue: .milliseconds(10)),
-            _makeRecord(secondsSinceUnixEpoch: 2, metricValue: .milliseconds(20)),
+            _makeRecord(secondsSinceUnixEpoch: 1, value: .milliseconds(10)),
+            _makeRecord(secondsSinceUnixEpoch: 2, value: .milliseconds(20)),
         ]
 
         #expect(Tests.History.Analysis.analyze(records) == nil)
@@ -132,9 +132,9 @@ extension `Tests.History.Analysis Tests`.Test.`Edge Case` {
     @Test
     func `stable values produce no significant trend`() {
         let records = [
-            _makeRecord(secondsSinceUnixEpoch: 1, metricValue: .milliseconds(10)),
-            _makeRecord(secondsSinceUnixEpoch: 2, metricValue: .milliseconds(10)),
-            _makeRecord(secondsSinceUnixEpoch: 3, metricValue: .milliseconds(10)),
+            _makeRecord(secondsSinceUnixEpoch: 1, value: .milliseconds(10)),
+            _makeRecord(secondsSinceUnixEpoch: 2, value: .milliseconds(10)),
+            _makeRecord(secondsSinceUnixEpoch: 3, value: .milliseconds(10)),
         ]
 
         let analysis = Tests.History.Analysis.analyze(records)

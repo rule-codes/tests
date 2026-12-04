@@ -50,7 +50,7 @@ extension Test.Exclusion.Controller {
     ///   - operation: The operation to execute.
     /// - Returns: The result of the operation.
     /// - Throws: Rethrows any error from the operation.
-    public func withExclusiveAccess<T: Sendable, E: Swift.Error>(
+    public func exclusive<T: Sendable, E: Swift.Error>(
         group: Swift.String,
         _ operation: @Sendable () async throws(E) -> T
     ) async throws(E) -> T {
@@ -85,5 +85,15 @@ extension Test.Exclusion.Controller {
             }
             next.resume()
         }
+    }
+}
+
+extension Test.Exclusion.Controller {
+    @available(*, deprecated, renamed: "exclusive(group:_:)")
+    public func withExclusiveAccess<T: Sendable, E: Swift.Error>(
+        group: Swift.String,
+        _ operation: @Sendable () async throws(E) -> T
+    ) async throws(E) -> T {
+        try await exclusive(group: group, operation)
     }
 }

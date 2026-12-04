@@ -7,7 +7,7 @@ extension Tests.Complexity.Baseline: JSON.Serializable {
     public static func serialize(_ value: Self) -> JSON {
         var pairs: [(Swift.String, JSON)] = []
 
-        if let cls = value.bestClass {
+        if let cls = value.complexity {
             pairs.append(("bestClass", .string(cls.rawValue)))
         } else {
             pairs.append(("bestClass", .null))
@@ -16,7 +16,7 @@ extension Tests.Complexity.Baseline: JSON.Serializable {
         pairs.append(("exponent", .number(value.exponent)))
         pairs.append(("confidence", .string(value.confidence.rawValue)))
 
-        if let r2 = value.bestRSquared {
+        if let r2 = value.rSquared {
             pairs.append(("bestRSquared", .number(r2)))
         } else {
             pairs.append(("bestRSquared", .null))
@@ -56,10 +56,10 @@ extension Tests.Complexity.Baseline: JSON.Serializable {
             }
 
         return Self(
-            bestClass: bestClass,
+            complexity: bestClass,
             exponent: exponent,
             confidence: confidence,
-            bestRSquared: bestRSquared
+            rSquared: bestRSquared
         )
     }
 }

@@ -1,3 +1,4 @@
+public import Cardinal
 public import File_System
 public import Test
 
@@ -38,7 +39,7 @@ extension Test.Snapshot.Storage {
     ///   - name: Optional custom snapshot name.
     ///   - counter: Counter for unnamed snapshots in the same test.
     ///   - pathExtension: File extension for the snapshot.
-    ///   - snapshotDirectory: Custom snapshot directory. When `nil`, defaults to `.snapshots`.
+    ///   - directory: Custom snapshot directory. When `nil`, defaults to `.snapshots`.
     ///   - subdirectory: Optional subdirectory within the snapshot directory.
     /// - Returns: The computed snapshot file path.
     public static func path(
@@ -47,15 +48,15 @@ extension Test.Snapshot.Storage {
         testFilePath: Swift.String,
         function: Swift.String,
         name: Swift.String?,
-        counter: Int,
+        counter: Cardinal,
         pathExtension: Swift.String,
-        snapshotDirectory: File.Path? = nil,
+        directory: File.Path? = nil,
         subdirectory: File.Path.Component? = nil
     ) -> File.Path {
         let testPath: File.Path = File.Path(stringLiteral: testFilePath)
         let testDir = testPath.parent ?? testPath
 
-        var snapshotDir = snapshotDirectory ?? (testDir / ".snapshots")
+        var snapshotDir = directory ?? (testDir / ".snapshots")
         if let subdirectory {
             // swiftlint:disable:next shorthand_operator
             snapshotDir = snapshotDir / subdirectory
@@ -181,5 +182,31 @@ extension Test.Snapshot.Storage.Error: CustomStringConvertible {
         case .directoryCreationFailed(let path, let underlying):
             return "Failed to create snapshot directory '\(path)': \(underlying)"
         }
+    }
+}
+
+extension Test.Snapshot.Storage {
+    @available(*, deprecated, message: "counter: is a Cardinal, and snapshotDirectory: is directory:")
+    @_disfavoredOverload
+    public static func path<C: BinaryInteger>(
+        // swift-linter:disable:next raw concept
+        // REASON: the #filePath text of the test's call site, forwarded by callers that captured it; a leaf as Source.Location.filePath is, and File.Path refuses what a #filePath remapping or an empty location may hold.
+        testFilePath: Swift.String,
+        function: Swift.String,
+        name: Swift.String?,
+        counter: C,
+        pathExtension: Swift.String,
+        snapshotDirectory: File.Path? = nil,
+        subdirectory: File.Path.Component? = nil
+    ) -> File.Path {
+        path(
+            testFilePath: testFilePath,
+            function: function,
+            name: name,
+            counter: Cardinal(UInt(clamping: counter)),
+            pathExtension: pathExtension,
+            directory: snapshotDirectory,
+            subdirectory: subdirectory
+        )
     }
 }

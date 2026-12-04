@@ -1,3 +1,4 @@
+import Cardinal
 public import JSON
 import Source
 import Time
@@ -29,7 +30,7 @@ extension Tests.History.Record: JSON.Serializable {
             ("ts", .number(tsSeconds)),
             ("id", id),
             ("metric", .string("\(value.metric)")),
-            ("value_s", .number(value.metricValue.inSeconds)),
+            ("value_s", .number(value.value.inSeconds)),
             ("durations_s", .array(durations)),
             ("env", env),
         ]
@@ -37,8 +38,8 @@ extension Tests.History.Record: JSON.Serializable {
         if let cv = value.coefficientOfVariation {
             fields.append(("cv", .number(cv)))
         }
-        if let outliers = value.outlierCount {
-            fields.append(("outliers", .number(outliers)))
+        if let outliers = value.outliers {
+            fields.append(("outliers", .number(Int(clamping: outliers))))
         }
 
         return .object(fields)
@@ -138,11 +139,11 @@ extension Tests.History.Record: JSON.Serializable {
             timestamp: ts,
             testID: testID,
             metric: metric,
-            metricValue: .seconds(valueSeconds),
+            value: .seconds(valueSeconds),
             measurement: Test.Benchmark.Measurement(durations: durations),
             environment: environment,
             coefficientOfVariation: cv,
-            outlierCount: outliers
+            outliers: outliers.map { Cardinal(UInt(clamping: $0)) }
         )
     }
 }

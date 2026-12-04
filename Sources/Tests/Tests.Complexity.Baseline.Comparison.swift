@@ -31,34 +31,34 @@ extension Tests.Complexity.Baseline.Comparison {
     /// (higher growth rate) than the baseline. If either is `nil`
     /// (inconclusive), this returns `false` — inconclusiveness is
     /// reported separately.
-    public var classRegressed: Bool {
-        guard let prev = previous.bestClass,
-            let curr = current.bestClass
+    public var regressed: Bool {
+        guard let prev = previous.complexity,
+            let curr = current.complexity
         else { return false }
         return curr > prev
     }
 
     /// Whether the complexity class improved.
-    public var classImproved: Bool {
-        guard let prev = previous.bestClass,
-            let curr = current.bestClass
+    public var improved: Bool {
+        guard let prev = previous.complexity,
+            let curr = current.complexity
         else { return false }
         return curr < prev
     }
 
     /// Whether the complexity class changed at all.
-    public var classChanged: Bool {
-        previous.bestClass != current.bestClass
+    public var changed: Bool {
+        previous.complexity != current.complexity
     }
 
     /// Absolute change in the continuous exponent (current - previous).
-    public var exponentDrift: Double {
+    public var drift: Double {
         current.exponent - previous.exponent
     }
 
     /// Whether the exponent drifted by more than the given tolerance.
-    public func exponentDriftExceeds(_ tolerance: Double) -> Bool {
-        Swift.abs(exponentDrift) > tolerance
+    public func drift(exceeds tolerance: Double) -> Bool {
+        Swift.abs(drift) > tolerance
     }
 
     /// Whether the confidence level degraded.
@@ -71,6 +71,23 @@ extension Tests.Complexity.Baseline.Comparison {
     /// Returns `true` if the class regressed OR the exponent drifted
     /// upward by more than 0.3 (default tolerance).
     public var isRegression: Bool {
-        classRegressed || exponentDrift > 0.3
+        regressed || drift > 0.3
     }
+}
+
+extension Tests.Complexity.Baseline.Comparison {
+    @available(*, deprecated, renamed: "regressed")
+    public var classRegressed: Bool { regressed }
+
+    @available(*, deprecated, renamed: "improved")
+    public var classImproved: Bool { improved }
+
+    @available(*, deprecated, renamed: "changed")
+    public var classChanged: Bool { changed }
+
+    @available(*, deprecated, renamed: "drift")
+    public var exponentDrift: Double { drift }
+
+    @available(*, deprecated, renamed: "drift(exceeds:)")
+    public func exponentDriftExceeds(_ tolerance: Double) -> Bool { drift(exceeds: tolerance) }
 }

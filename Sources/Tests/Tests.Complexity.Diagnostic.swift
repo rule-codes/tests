@@ -166,8 +166,8 @@ extension Tests.Complexity.Diagnostic {
         if let comparison = baselineComparison {
             lines.append("")
             lines.append("  Baseline Comparison:")
-            let prevClass = comparison.previous.bestClass?.rawValue ?? "inconclusive"
-            let currClass = comparison.current.bestClass?.rawValue ?? "inconclusive"
+            let prevClass = comparison.previous.complexity?.rawValue ?? "inconclusive"
+            let currClass = comparison.current.complexity?.rawValue ?? "inconclusive"
             lines.append(
                 "    Previous: \(prevClass) (k=\(comparison.previous.exponent.formatted(Formatter::Formatter.Number(fractionDigits: 3))))"
             )
@@ -175,20 +175,20 @@ extension Tests.Complexity.Diagnostic {
                 "    Current:  \(currClass) (k=\(comparison.current.exponent.formatted(Formatter::Formatter.Number(fractionDigits: 3))))"
             )
 
-            if comparison.classRegressed {
+            if comparison.regressed {
                 let label = Console.Style.error.apply(
                     to: "REGRESSION — class worsened from \(prevClass) to \(currClass)",
                     capability: cap
                 )
                 lines.append("    \(label)")
-            } else if comparison.classImproved {
+            } else if comparison.improved {
                 let label = Console.Style.success.apply(
                     to: "IMPROVED — class improved from \(prevClass) to \(currClass)",
                     capability: cap
                 )
                 lines.append("    \(label)")
-            } else if comparison.exponentDriftExceeds(0.3) {
-                let drift = comparison.exponentDrift.formatted(
+            } else if comparison.drift(exceeds: 0.3) {
+                let drift = comparison.drift.formatted(
                     Formatter::Formatter.Number(fractionDigits: 3)
                 )
                 let label = Console.Style.warning.apply(
@@ -205,7 +205,7 @@ extension Tests.Complexity.Diagnostic {
     }
 
     /// Structured JSON block delimited for AI agent parsing.
-    public func jsonBlock() -> Swift.String {
+    public func json() -> Swift.String {
         let evidence = result.evidence
         var json: [Swift.String] = []
         json.append("<!-- COMPLEXITY_DIAGNOSTIC_BEGIN -->")
@@ -266,7 +266,7 @@ extension Tests.Complexity.Diagnostic {
 
         if let comparison = baselineComparison {
             json.append("  \"baseline\": {")
-            if let prevClass = comparison.previous.bestClass {
+            if let prevClass = comparison.previous.complexity {
                 json.append("    \"previous_class\": \(_jsonString(prevClass.rawValue)),")
             } else {
                 json.append("    \"previous_class\": null,")
@@ -275,9 +275,9 @@ extension Tests.Complexity.Diagnostic {
                 "    \"previous_exponent\": \(comparison.previous.exponent.formatted(Formatter::Formatter.Number(fractionDigits: 4))),"
             )
             json.append(
-                "    \"exponent_drift\": \(comparison.exponentDrift.formatted(Formatter::Formatter.Number(fractionDigits: 4))),"
+                "    \"exponent_drift\": \(comparison.drift.formatted(Formatter::Formatter.Number(fractionDigits: 4))),"
             )
-            json.append("    \"class_regressed\": \(comparison.classRegressed),")
+            json.append("    \"class_regressed\": \(comparison.regressed),")
             json.append("    \"is_regression\": \(comparison.isRegression)")
             json.append("  }")
         } else {
@@ -303,4 +303,9 @@ extension Tests.Complexity.Diagnostic {
         result += "\""
         return result
     }
+}
+
+extension Tests.Complexity.Diagnostic {
+    @available(*, deprecated, renamed: "json()")
+    public func jsonBlock() -> Swift.String { json() }
 }

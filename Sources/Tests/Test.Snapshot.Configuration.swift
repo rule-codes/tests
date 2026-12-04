@@ -18,7 +18,7 @@ extension Test.Snapshot {
     ///
     /// ```swift
     /// // Set for a scope
-    /// try Test.Snapshot.withConfiguration(.init(recording: .all)) {
+    /// try Test.Snapshot.with(.init(recording: .all)) {
     ///     try expectSnapshot(of: output, as: .lines)
     /// }
     ///
@@ -30,7 +30,7 @@ extension Test.Snapshot {
         public var recording: Recording
 
         /// Custom snapshot directory (nil = `.snapshots` relative to test file).
-        public var snapshotDirectory: File.Path?
+        public var directory: File.Path?
 
         /// Custom subdirectory name within the snapshot directory.
         ///
@@ -51,15 +51,15 @@ extension Test.Snapshot {
         ///
         /// - Parameters:
         ///   - recording: The recording mode.
-        ///   - snapshotDirectory: Custom directory for snapshots.
+        ///   - directory: Custom directory for snapshots.
         ///   - subdirectory: Custom subdirectory name (nil = test file stem).
         public init(
             recording: Recording = .missing,
-            snapshotDirectory: File.Path? = nil,
+            directory: File.Path? = nil,
             subdirectory: File.Path.Component? = nil
         ) {
             self.recording = recording
-            self.snapshotDirectory = snapshotDirectory
+            self.directory = directory
             self.subdirectory = subdirectory
         }
     }
@@ -129,7 +129,7 @@ extension Test.Snapshot {
     ///   - configuration: The configuration to use.
     ///   - operation: The operation to run.
     /// - Returns: The operation's result.
-    public static func withConfiguration<T, E: Swift.Error>(
+    public static func with<T, E: Swift.Error>(
         _ configuration: Configuration,
         operation: () throws(E) -> T
     ) throws(E) -> T {
@@ -145,7 +145,7 @@ extension Test.Snapshot {
     ///   - configuration: The configuration to use.
     ///   - operation: The async operation to run.
     /// - Returns: The operation's result.
-    public static func withConfiguration<T, E: Swift.Error>(
+    public static func with<T, E: Swift.Error>(
         _ configuration: Configuration,
         operation: () async throws(E) -> T
     ) async throws(E) -> T {
@@ -153,5 +153,41 @@ extension Test.Snapshot {
             { $0[Configuration.Key.self] = configuration },
             operation: operation
         )
+    }
+}
+
+extension Test.Snapshot.Configuration {
+    @available(*, deprecated, renamed: "init(recording:directory:subdirectory:)")
+    @_disfavoredOverload
+    public init(
+        recording: Test.Snapshot.Recording = .missing,
+        snapshotDirectory: File.Path?,
+        subdirectory: File.Path.Component? = nil
+    ) {
+        self.init(recording: recording, directory: snapshotDirectory, subdirectory: subdirectory)
+    }
+
+    @available(*, deprecated, renamed: "directory")
+    public var snapshotDirectory: File.Path? {
+        get { directory }
+        set { directory = newValue }
+    }
+}
+
+extension Test.Snapshot {
+    @available(*, deprecated, renamed: "with(_:operation:)")
+    public static func withConfiguration<T, E: Swift.Error>(
+        _ configuration: Configuration,
+        operation: () throws(E) -> T
+    ) throws(E) -> T {
+        try with(configuration, operation: operation)
+    }
+
+    @available(*, deprecated, renamed: "with(_:operation:)")
+    public static func withConfiguration<T, E: Swift.Error>(
+        _ configuration: Configuration,
+        operation: () async throws(E) -> T
+    ) async throws(E) -> T {
+        try await with(configuration, operation: operation)
     }
 }

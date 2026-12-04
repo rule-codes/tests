@@ -38,7 +38,11 @@
                 // REASON: the #filePath text of the snapshot's call site, kept for the source rewriter; a leaf as Source.Location.filePath is, and File.Path refuses what a #filePath remapping or an empty location may hold.
                 filePath: Swift.String,
                 function: Swift.String,
+                // swift-linter:disable:next int public parameter
+                // REASON: the #line and #column of the snapshot's call site, which the rewriter compares with Source.Location's Int line and column; they follow source's positions when that branch lands.
                 line: Int,
+                // swift-linter:disable:next int public parameter
+                // REASON: the #line and #column of the snapshot's call site, which the rewriter compares with Source.Location's Int line and column; they follow source's positions when that branch lands.
                 column: Int
             ) {
                 self.expected = expected

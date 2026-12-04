@@ -63,25 +63,25 @@ extension `Tests.Complexity.Baseline Tests`.Test.Construction {
         let result = Tests.Complexity.classify(evidence)
         let baseline = Tests.Complexity.Baseline(result: result)
 
-        #expect(baseline.bestClass == .linear)
+        #expect(baseline.complexity == .linear)
         #expect(abs(baseline.exponent - 1.0) < 0.2)
         #expect(baseline.confidence != .inconclusive)
-        #expect(baseline.bestRSquared != nil)
-        #expect(baseline.bestRSquared! > 0.9)
+        #expect(baseline.rSquared != nil)
+        #expect(baseline.rSquared! > 0.9)
     }
 
     @Test
     func `from inconclusive result has nil class`() {
         let evidence = `Tests.Complexity.Baseline Tests`.Test.linearEvidence()
         var policy = Tests.Complexity.Policy.default
-        policy.minimumSizePoints = 100
+        policy.minimum.points = 100
 
         let result = Tests.Complexity.classify(evidence, under: policy)
         let baseline = Tests.Complexity.Baseline(result: result)
 
-        #expect(baseline.bestClass == nil)
+        #expect(baseline.complexity == nil)
         #expect(baseline.confidence == .inconclusive)
-        #expect(baseline.bestRSquared == nil)
+        #expect(baseline.rSquared == nil)
     }
 
     @Test
@@ -90,7 +90,7 @@ extension `Tests.Complexity.Baseline Tests`.Test.Construction {
         let result = Tests.Complexity.classify(evidence)
         let baseline = Tests.Complexity.Baseline(result: result)
 
-        #expect(baseline.bestClass == .quadratic)
+        #expect(baseline.complexity == .quadratic)
         #expect(abs(baseline.exponent - 2.0) < 0.2)
     }
 }
@@ -102,16 +102,16 @@ extension `Tests.Complexity.Baseline Tests`.Test.Comparison {
     @Test
     func `class regression detected when class worsens`() {
         let previous = Tests.Complexity.Baseline(
-            bestClass: .linear,
+            complexity: .linear,
             exponent: 1.0,
             confidence: .high,
-            bestRSquared: 0.99
+            rSquared: 0.99
         )
         let current = Tests.Complexity.Baseline(
-            bestClass: .quadratic,
+            complexity: .quadratic,
             exponent: 2.0,
             confidence: .high,
-            bestRSquared: 0.99
+            rSquared: 0.99
         )
 
         let comparison = Tests.Complexity.Baseline.Comparison(
@@ -119,25 +119,25 @@ extension `Tests.Complexity.Baseline Tests`.Test.Comparison {
             current: current
         )
 
-        #expect(comparison.classRegressed)
-        #expect(!comparison.classImproved)
-        #expect(comparison.classChanged)
+        #expect(comparison.regressed)
+        #expect(!comparison.improved)
+        #expect(comparison.changed)
         #expect(comparison.isRegression)
     }
 
     @Test
     func `class improvement detected when class improves`() {
         let previous = Tests.Complexity.Baseline(
-            bestClass: .quadratic,
+            complexity: .quadratic,
             exponent: 2.0,
             confidence: .high,
-            bestRSquared: 0.99
+            rSquared: 0.99
         )
         let current = Tests.Complexity.Baseline(
-            bestClass: .linear,
+            complexity: .linear,
             exponent: 1.0,
             confidence: .high,
-            bestRSquared: 0.99
+            rSquared: 0.99
         )
 
         let comparison = Tests.Complexity.Baseline.Comparison(
@@ -145,25 +145,25 @@ extension `Tests.Complexity.Baseline Tests`.Test.Comparison {
             current: current
         )
 
-        #expect(!comparison.classRegressed)
-        #expect(comparison.classImproved)
-        #expect(comparison.classChanged)
+        #expect(!comparison.regressed)
+        #expect(comparison.improved)
+        #expect(comparison.changed)
         #expect(!comparison.isRegression)
     }
 
     @Test
     func `no change when class and exponent are stable`() {
         let previous = Tests.Complexity.Baseline(
-            bestClass: .linear,
+            complexity: .linear,
             exponent: 1.05,
             confidence: .high,
-            bestRSquared: 0.99
+            rSquared: 0.99
         )
         let current = Tests.Complexity.Baseline(
-            bestClass: .linear,
+            complexity: .linear,
             exponent: 1.08,
             confidence: .high,
-            bestRSquared: 0.99
+            rSquared: 0.99
         )
 
         let comparison = Tests.Complexity.Baseline.Comparison(
@@ -171,26 +171,26 @@ extension `Tests.Complexity.Baseline Tests`.Test.Comparison {
             current: current
         )
 
-        #expect(!comparison.classRegressed)
-        #expect(!comparison.classImproved)
-        #expect(!comparison.classChanged)
+        #expect(!comparison.regressed)
+        #expect(!comparison.improved)
+        #expect(!comparison.changed)
         #expect(!comparison.isRegression)
-        #expect(!comparison.exponentDriftExceeds(0.3))
+        #expect(!comparison.drift(exceeds: 0.3))
     }
 
     @Test
     func `exponent drift detected without class change`() {
         let previous = Tests.Complexity.Baseline(
-            bestClass: .linear,
+            complexity: .linear,
             exponent: 1.0,
             confidence: .high,
-            bestRSquared: 0.99
+            rSquared: 0.99
         )
         let current = Tests.Complexity.Baseline(
-            bestClass: .linear,
+            complexity: .linear,
             exponent: 1.5,
             confidence: .high,
-            bestRSquared: 0.99
+            rSquared: 0.99
         )
 
         let comparison = Tests.Complexity.Baseline.Comparison(
@@ -198,25 +198,25 @@ extension `Tests.Complexity.Baseline Tests`.Test.Comparison {
             current: current
         )
 
-        #expect(!comparison.classChanged)
-        #expect(comparison.exponentDrift == 0.5)
-        #expect(comparison.exponentDriftExceeds(0.3))
+        #expect(!comparison.changed)
+        #expect(comparison.drift == 0.5)
+        #expect(comparison.drift(exceeds: 0.3))
         #expect(comparison.isRegression)
     }
 
     @Test
     func `confidence degradation detected`() {
         let previous = Tests.Complexity.Baseline(
-            bestClass: .linear,
+            complexity: .linear,
             exponent: 1.0,
             confidence: .high,
-            bestRSquared: 0.99
+            rSquared: 0.99
         )
         let current = Tests.Complexity.Baseline(
-            bestClass: .linear,
+            complexity: .linear,
             exponent: 1.0,
             confidence: .low,
-            bestRSquared: 0.90
+            rSquared: 0.90
         )
 
         let comparison = Tests.Complexity.Baseline.Comparison(
@@ -230,16 +230,16 @@ extension `Tests.Complexity.Baseline Tests`.Test.Comparison {
     @Test
     func `nil class does not trigger regression`() {
         let previous = Tests.Complexity.Baseline(
-            bestClass: .linear,
+            complexity: .linear,
             exponent: 1.0,
             confidence: .high,
-            bestRSquared: 0.99
+            rSquared: 0.99
         )
         let current = Tests.Complexity.Baseline(
-            bestClass: nil,
+            complexity: nil,
             exponent: 0.5,
             confidence: .inconclusive,
-            bestRSquared: nil
+            rSquared: nil
         )
 
         let comparison = Tests.Complexity.Baseline.Comparison(
@@ -248,9 +248,9 @@ extension `Tests.Complexity.Baseline Tests`.Test.Comparison {
         )
 
         // nil class -> classRegressed is false (nil-safety)
-        #expect(!comparison.classRegressed)
-        #expect(!comparison.classImproved)
-        #expect(comparison.classChanged)
+        #expect(!comparison.regressed)
+        #expect(!comparison.improved)
+        #expect(comparison.changed)
     }
 }
 
@@ -261,38 +261,38 @@ extension `Tests.Complexity.Baseline Tests`.Test.`JSON Round Trip` {
     @Test
     func `linear baseline survives round trip`() throws {
         let original = Tests.Complexity.Baseline(
-            bestClass: .linear,
+            complexity: .linear,
             exponent: 1.05,
             confidence: .high,
-            bestRSquared: 0.9987
+            rSquared: 0.9987
         )
 
         let string = original.jsonString(pretty: true)
         let restored = try Tests.Complexity.Baseline(jsonString: string)
 
-        #expect(restored.bestClass == .linear)
+        #expect(restored.complexity == .linear)
         #expect(abs(restored.exponent - 1.05) < 0.0001)
         #expect(restored.confidence == .high)
-        #expect(restored.bestRSquared != nil)
-        #expect(abs(restored.bestRSquared! - 0.9987) < 0.0001)
+        #expect(restored.rSquared != nil)
+        #expect(abs(restored.rSquared! - 0.9987) < 0.0001)
     }
 
     @Test
     func `inconclusive baseline survives round trip`() throws {
         let original = Tests.Complexity.Baseline(
-            bestClass: nil,
+            complexity: nil,
             exponent: 0.3,
             confidence: .inconclusive,
-            bestRSquared: nil
+            rSquared: nil
         )
 
         let string = original.jsonString(pretty: true)
         let restored = try Tests.Complexity.Baseline(jsonString: string)
 
-        #expect(restored.bestClass == nil)
+        #expect(restored.complexity == nil)
         #expect(abs(restored.exponent - 0.3) < 0.0001)
         #expect(restored.confidence == .inconclusive)
-        #expect(restored.bestRSquared == nil)
+        #expect(restored.rSquared == nil)
     }
 
     @Test
@@ -304,10 +304,10 @@ extension `Tests.Complexity.Baseline Tests`.Test.`JSON Round Trip` {
             .inconclusive,
         ] {
             let original = Tests.Complexity.Baseline(
-                bestClass: .quadratic,
+                complexity: .quadratic,
                 exponent: 2.0,
                 confidence: confidence,
-                bestRSquared: 0.99
+                rSquared: 0.99
             )
 
             let string = original.jsonString(pretty: true)
@@ -321,16 +321,16 @@ extension `Tests.Complexity.Baseline Tests`.Test.`JSON Round Trip` {
     func `all complexity classes survive round trip`() throws {
         for cls in SUT.Benchmark.Complexity.Class.allCases {
             let original = Tests.Complexity.Baseline(
-                bestClass: cls,
+                complexity: cls,
                 exponent: 1.0,
                 confidence: .high,
-                bestRSquared: 0.99
+                rSquared: 0.99
             )
 
             let string = original.jsonString(pretty: true)
             let restored = try Tests.Complexity.Baseline(jsonString: string)
 
-            #expect(restored.bestClass == cls)
+            #expect(restored.complexity == cls)
         }
     }
 }

@@ -29,13 +29,14 @@ public import Test
 ///   - column: The column number (captured automatically).
 /// - Throws: `Test.Requirement.Failed` if the condition is false.
 public func require(
-    _ condition: Bool,
+    _ condition: @autoclosure () -> Bool,
     _ comment: Test.Text? = nil,
     fileID: Swift.String = #fileID,
     filePath: Swift.String = #filePath,
     line: Int = #line,
     column: Int = #column
 ) throws(Test.Requirement.Failed) {
+    let holds = condition()
     let location = Source.Location(
         fileID: fileID,
         filePath: filePath,
@@ -45,12 +46,12 @@ public func require(
 
     let expression = Test.Expression(
         id: _nextExpressionID(),
-        sourceCode: "\(condition)",
+        sourceCode: "\(holds)",
         sourceLocation: location
     )
     let expectationID = _nextExpectationID()
 
-    guard condition else {
+    guard holds else {
         let failure = Test.Expectation.Failure(
             message: "Requirement failed",
             comment: comment

@@ -83,8 +83,8 @@ extension `Complexity Classify Tests`.ConfidenceLevels {
         let defaultResult = Tests.Complexity.classify(evidence)
 
         var relaxed = Tests.Complexity.Policy.default
-        relaxed.highSeparationThreshold = 0.0001
-        relaxed.mediumSeparationThreshold = 0.00001
+        relaxed.separation.high = 0.0001
+        relaxed.separation.medium = 0.00001
 
         let relaxedResult = Tests.Complexity.classify(evidence, under: relaxed)
 
@@ -116,8 +116,8 @@ extension `Complexity Classify Tests`.`Inconclusive Reasons` {
 
         // Force the R² floor high enough to trigger.
         var policy = Tests.Complexity.Policy.default
-        policy.logLogRSquaredFloor = 0.99
-        policy.constantCVThreshold = 0
+        policy.floor.logLog = 0.99
+        policy.variation = 0
 
         let result = Tests.Complexity.classify(evidence, under: policy)
 
@@ -144,8 +144,8 @@ extension `Complexity Classify Tests`.`Inconclusive Reasons` {
 
         // Set the candidate floor very high so noisy fits don't pass.
         var policy = Tests.Complexity.Policy.default
-        policy.candidateRSquaredFloor = 0.9999
-        policy.constantCVThreshold = 0
+        policy.floor.candidate = 0.9999
+        policy.variation = 0
 
         let result = Tests.Complexity.classify(evidence, under: policy)
 
@@ -167,7 +167,7 @@ extension `Complexity Classify Tests`.`Inconclusive Reasons` {
         )
 
         var policy = Tests.Complexity.Policy.default
-        policy.constantCVThreshold = 0
+        policy.variation = 0
 
         let result = Tests.Complexity.classify(evidence, under: policy)
 
@@ -186,8 +186,8 @@ extension `Complexity Classify Tests`.`Custom Policy` {
         let evidence = `Complexity Classify Tests`.evidence { n in 1e-8 * n }
 
         var relaxed = Tests.Complexity.Policy.default
-        relaxed.highSeparationThreshold = 0.0001
-        relaxed.mediumSeparationThreshold = 0.00001
+        relaxed.separation.high = 0.0001
+        relaxed.separation.medium = 0.00001
 
         let result = Tests.Complexity.classify(evidence, under: relaxed)
 
@@ -202,8 +202,8 @@ extension `Complexity Classify Tests`.`Custom Policy` {
         let evidence = `Complexity Classify Tests`.evidence { n in 1e-12 * n * n }
 
         var strict = Tests.Complexity.Policy.default
-        strict.highSeparationThreshold = 0.5
-        strict.mediumSeparationThreshold = 0.3
+        strict.separation.high = 0.5
+        strict.separation.medium = 0.3
 
         let result = Tests.Complexity.classify(evidence, under: strict)
 
@@ -239,7 +239,7 @@ extension `Complexity Classify Tests`.`Custom Policy` {
         let evidence = `Complexity Classify Tests`.evidence { n in 1e-8 * n }
 
         var policy = Tests.Complexity.Policy.default
-        policy.candidateRSquaredFloor = 0.999
+        policy.floor.candidate = 0.999
 
         let result = Tests.Complexity.classify(evidence, under: policy)
 

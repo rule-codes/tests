@@ -20,7 +20,7 @@
     ///   - column: Source column (captured automatically).
     ///   - function: Test function name (captured automatically).
     /// - Returns: `nil` if all facets match, or an error message describing the first failure.
-    public func verifyFacetedSnapshot<Value: Sendable>(
+    public func verify<Value: Sendable>(
         of value: Value,
         as faceted: Test::Test.Snapshot.Faceted<Value>,
         named name: Swift.String? = nil,
@@ -100,7 +100,7 @@
     ///   - column: Source column (captured automatically).
     ///   - function: Test function name (captured automatically).
     /// - Returns: `nil` if all facets match, or an error message describing the first failure.
-    public func verifyFacetedSnapshot<Value: Sendable>(
+    public func verify<Value: Sendable>(
         of value: Value,
         as faceted: Test::Test.Snapshot.Faceted<Value>,
         named name: Swift.String? = nil,
@@ -159,5 +159,55 @@
         }
 
         return nil
+    }
+
+    @available(*, deprecated, renamed: "verify(of:as:named:record:matches:filePath:line:column:function:)")
+    public func verifyFacetedSnapshot<Value: Sendable>(
+        of value: Value,
+        as faceted: Test::Test.Snapshot.Faceted<Value>,
+        named name: Swift.String? = nil,
+        record recording: Test::Test.Snapshot.Recording? = nil,
+        matches: [Swift.String: () -> Swift.String] = [:],
+        filePath: Swift.String = #filePath,
+        line: Int = #line,
+        column: Int = #column,
+        function: Swift.String = #function
+    ) -> Swift.String? {
+        verify(
+            of: value,
+            as: faceted,
+            named: name,
+            record: recording,
+            matches: matches,
+            filePath: filePath,
+            line: line,
+            column: column,
+            function: function
+        )
+    }
+
+    @available(*, deprecated, renamed: "verify(of:as:named:record:matches:filePath:line:column:function:)")
+    public func verifyFacetedSnapshot<Value: Sendable>(
+        of value: Value,
+        as faceted: Test::Test.Snapshot.Faceted<Value>,
+        named name: Swift.String? = nil,
+        record recording: Test::Test.Snapshot.Recording? = nil,
+        matches: [Swift.String: () -> Swift.String] = [:],
+        filePath: Swift.String = #filePath,
+        line: Int = #line,
+        column: Int = #column,
+        function: Swift.String = #function
+    ) async -> Swift.String? {
+        await verify(
+            of: value,
+            as: faceted,
+            named: name,
+            record: recording,
+            matches: matches,
+            filePath: filePath,
+            line: line,
+            column: column,
+            function: function
+        )
     }
 #endif

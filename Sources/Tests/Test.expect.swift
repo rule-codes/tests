@@ -28,13 +28,14 @@ public import Test
 /// - Returns: The evaluated expectation.
 @discardableResult
 public func expect(
-    _ condition: Bool,
+    _ condition: @autoclosure () -> Bool,
     _ comment: Test.Text? = nil,
     fileID: Swift.String = #fileID,
     filePath: Swift.String = #filePath,
     line: Int = #line,
     column: Int = #column
 ) -> Test.Expectation {
+    let holds = condition()
     let location = Source.Location(
         fileID: fileID,
         filePath: filePath,
@@ -44,7 +45,7 @@ public func expect(
 
     let expression = Test.Expression(
         id: _nextExpressionID(),
-        sourceCode: "\(condition)",
+        sourceCode: "\(holds)",
         sourceLocation: location
     )
 
@@ -52,7 +53,7 @@ public func expect(
 
     let expectation: Test.Expectation
 
-    if condition {
+    if holds {
         expectation = Test.Expectation(
             id: expectationID,
             expression: expression,

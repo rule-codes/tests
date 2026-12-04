@@ -5,7 +5,7 @@ extension Tests.Complexity {
     /// ``Confidence/inconclusive``, at least one reason will be present.
     /// When confidence is ``Confidence/medium`` or ``Confidence/low``,
     /// reasons provide additional diagnostic context.
-    public enum InconclusiveReason: Swift.String, Sendable, Hashable, Codable {
+    public enum Reason: Swift.String, Sendable, Hashable, Codable {
         /// Too few size points for reliable estimation.
         case insufficientData
 
@@ -24,4 +24,9 @@ extension Tests.Complexity {
         /// Effective exponent disagrees with the discrete classification.
         case inconsistentSignals
     }
+}
+
+extension Tests.Complexity {
+    @available(*, deprecated, renamed: "Tests.Complexity.Reason")
+    public typealias InconclusiveReason = Reason
 }

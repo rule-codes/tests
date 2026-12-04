@@ -20,7 +20,7 @@ extension Tests.Diagnostic {
                 capability: cap
             )
             lines.append(header)
-            lines.append("  Test:     \(qualifiedName)")
+            lines.append("  Test:     \(name.qualified)")
             lines.append("  Metric:   \(metric)")
             guard let threshold else {
                 preconditionFailure("an exceedance factor implies a configured threshold")
@@ -36,7 +36,7 @@ extension Tests.Diagnostic {
                 capability: cap
             )
             lines.append(header)
-            lines.append("  Test:     \(qualifiedName)")
+            lines.append("  Test:     \(name.qualified)")
             lines.append("  Metric:   \(metric)")
             lines.append("  Value:    \(metric.extract(from: m).formatted(durationFormat))")
         }
@@ -77,7 +77,7 @@ extension Tests.Diagnostic {
         )
 
         if let mad = medianAbsoluteDeviation {
-            let outlierStr = outlierCount.map { "\($0) of \(m.durations.count)" } ?? "?"
+            let outlierStr = outliers.map { "\($0) of \(m.durations.count)" } ?? "?"
             lines.append("    MAD:    \(mad.formatted(durationFormat))   Outliers: \(outlierStr)")
         }
 
@@ -103,8 +103,8 @@ extension Tests.Diagnostic {
         if let comparison {
             lines.append("")
             lines.append("  Baseline Comparison:")
-            lines.append("    Baseline: \(comparison.baselineValue.formatted(durationFormat))")
-            lines.append("    Current:  \(comparison.currentValue.formatted(durationFormat))")
+            lines.append("    Baseline: \(comparison.values.baseline.formatted(durationFormat))")
+            lines.append("    Current:  \(comparison.values.current.formatted(durationFormat))")
             let changePercent = (comparison.change * 100.0).formatted(
                 Formatter::Formatter.Number(fractionDigits: 2)
             )
@@ -128,7 +128,7 @@ extension Tests.Diagnostic {
 
         if let history = historyAnalysis {
             lines.append("")
-            lines.append("  History (\(history.recordCount) runs):")
+            lines.append("  History (\(history.records) runs):")
             let historyZStr = history.trend.z.formatted(
                 Formatter::Formatter.Number(fractionDigits: 2)
             )
@@ -147,8 +147,8 @@ extension Tests.Diagnostic {
                 historyTrendLabel = "STABLE across runs"
             }
             lines.append("    Cross-run Z:  \(historyZStr) (\(historyTrendLabel))")
-            lines.append("    Earliest:     \(history.earliestValue.formatted(durationFormat))")
-            lines.append("    Latest:       \(history.latestValue.formatted(durationFormat))")
+            lines.append("    Earliest:     \(history.earliest.formatted(durationFormat))")
+            lines.append("    Latest:       \(history.latest.formatted(durationFormat))")
             let changePercent = (history.overallChange * 100.0).formatted(
                 Formatter::Formatter.Number(fractionDigits: 2)
             )
@@ -159,11 +159,11 @@ extension Tests.Diagnostic {
         lines.append("  Environment:")
         lines.append("    Architecture:  \(environment.architecture)")
         lines.append(
-            "    CPU Cores:     \(environment.physicalCPUCount) (physical) / \(environment.logicalCPUCount) (logical)"
+            "    CPU Cores:     \(environment.processors.physical) (physical) / \(environment.processors.logical) (logical)"
         )
         let memGB = Double(environment.memoryBytes.rawValue) / (1024.0 * 1024.0 * 1024.0)
         lines.append("    Memory:        \(Int(memGB.rounded())) GB")
-        lines.append("    Swift:         \(environment.swiftVersion)")
+        lines.append("    Swift:         \(environment.version.swift)")
         lines.append("    Optimization:  \(environment.optimization.rawValue)")
 
         var flagParts: [Swift.String] = []
@@ -177,7 +177,7 @@ extension Tests.Diagnostic {
             flagParts.append("none")
         }
         lines.append("    Feature Flags: \(flagParts.joined(separator: ", "))")
-        lines.append("    OS:            \(environment.osVersion)")
+        lines.append("    OS:            \(environment.version.system)")
 
         return lines.joined(separator: "\n")
     }
@@ -187,18 +187,18 @@ extension Tests.Diagnostic {
     /// Emits JSON between `<!-- PERFORMANCE_DIAGNOSTIC_BEGIN -->` and
     /// `<!-- PERFORMANCE_DIAGNOSTIC_END -->` markers. AI agents can extract
     /// this block via simple string search without regex.
-    public func jsonBlock() -> Swift.String {
+    public func json() -> Swift.String {
         let m = measurement
         let metricValue = metric.extract(from: m)
 
         var json: [Swift.String] = []
         json.append("<!-- PERFORMANCE_DIAGNOSTIC_BEGIN -->")
         json.append("{")
-        json.append("  \"test\": \(_jsonString(testName)),")
-        if let suiteName {
-            json.append("  \"suite\": \(_jsonString(suiteName)),")
+        json.append("  \"test\": \(_jsonString(name.test)),")
+        if let suite = name.suite {
+            json.append("  \"suite\": \(_jsonString(suite)),")
         }
-        json.append("  \"qualified_name\": \(_jsonString(qualifiedName)),")
+        json.append("  \"qualified_name\": \(_jsonString(name.qualified)),")
         json.append(
             "  \"status\": \(exceedanceFactor != nil ? "\"THRESHOLD_EXCEEDED\"" : "\"PASS\""),"
         )
@@ -232,7 +232,7 @@ extension Tests.Diagnostic {
         }
         json.append("    \"p95\": \(m.p95.inSeconds),")
         json.append("    \"p99\": \(m.p99.inSeconds),")
-        if let outliers = outlierCount {
+        if let outliers {
             json.append("    \"outliers\": \(outliers)")
         } else {
             json.append("    \"outliers\": null")
@@ -248,10 +248,10 @@ extension Tests.Diagnostic {
 
         json.append("  \"environment\": {")
         json.append("    \"arch\": \(_jsonString(environment.architecture)),")
-        json.append("    \"physical_cores\": \(environment.physicalCPUCount),")
-        json.append("    \"logical_cores\": \(environment.logicalCPUCount),")
+        json.append("    \"physical_cores\": \(environment.processors.physical),")
+        json.append("    \"logical_cores\": \(environment.processors.logical),")
         json.append("    \"memory_bytes\": \(environment.memoryBytes),")
-        json.append("    \"swift_version\": \(_jsonString(environment.swiftVersion)),")
+        json.append("    \"swift_version\": \(_jsonString(environment.version.swift)),")
         json.append("    \"optimization\": \(_jsonString(environment.optimization.rawValue)),")
         json.append("    \"feature_flags\": {")
         json.append(
@@ -259,12 +259,12 @@ extension Tests.Diagnostic {
         )
         json.append("      \"StrictMemorySafety\": \(environment.features.strictMemorySafety)")
         json.append("    },")
-        json.append("    \"os\": \(_jsonString(environment.osVersion))")
+        json.append("    \"os\": \(_jsonString(environment.version.system))")
         json.append("  },")
 
         if let comparison {
             json.append("  \"baseline\": {")
-            json.append("    \"value\": \(comparison.baselineValue.inSeconds),")
+            json.append("    \"value\": \(comparison.values.baseline.inSeconds),")
             json.append(
                 "    \"change\": \(comparison.change.formatted(Formatter::Formatter.Number(fractionDigits: 4))),"
             )
@@ -274,15 +274,15 @@ extension Tests.Diagnostic {
 
         if let history = historyAnalysis {
             json.append("  \"history\": {")
-            json.append("    \"record_count\": \(history.recordCount),")
+            json.append("    \"record_count\": \(history.records),")
             json.append(
                 "    \"mann_kendall_z\": \(history.trend.z.formatted(Formatter::Formatter.Number(fractionDigits: 2))),"
             )
             json.append(
                 "    \"interpretation\": \(_jsonString(history.trend.interpretation.rawValue)),"
             )
-            json.append("    \"earliest_s\": \(history.earliestValue.inSeconds),")
-            json.append("    \"latest_s\": \(history.latestValue.inSeconds),")
+            json.append("    \"earliest_s\": \(history.earliest.inSeconds),")
+            json.append("    \"latest_s\": \(history.latest.inSeconds),")
             json.append(
                 "    \"overall_change\": \(history.overallChange.formatted(Formatter::Formatter.Number(fractionDigits: 4)))"
             )
@@ -317,4 +317,9 @@ extension Tests.Diagnostic {
         result += "\""
         return result
     }
+}
+
+extension Tests.Diagnostic {
+    @available(*, deprecated, renamed: "json()")
+    public func jsonBlock() -> Swift.String { json() }
 }

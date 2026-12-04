@@ -1,3 +1,4 @@
+public import Cardinal
 public import Time
 
 extension Tests.History {
@@ -13,13 +14,13 @@ extension Tests.History {
         public let trend: Test.Benchmark.Trend
 
         /// Number of historical records analyzed.
-        public let recordCount: Int
+        public let records: Cardinal
 
         /// The metric value from the most recent record.
-        public let latestValue: Duration
+        public let latest: Duration
 
         /// The metric value from the earliest record.
-        public let earliestValue: Duration
+        public let earliest: Duration
 
         /// Overall change from earliest to latest as a fraction.
         ///
@@ -29,15 +30,15 @@ extension Tests.History {
 
         public init(
             trend: Test.Benchmark.Trend,
-            recordCount: Int,
-            latestValue: Duration,
-            earliestValue: Duration,
+            records: Cardinal,
+            latest: Duration,
+            earliest: Duration,
             overallChange: Double
         ) {
             self.trend = trend
-            self.recordCount = recordCount
-            self.latestValue = latestValue
-            self.earliestValue = earliestValue
+            self.records = records
+            self.latest = latest
+            self.earliest = earliest
             self.overallChange = overallChange
         }
     }
@@ -55,10 +56,10 @@ extension Tests.History.Analysis {
         guard records.count >= 3 else { return nil }
 
         let sorted = records.sorted { $0.timestamp < $1.timestamp }
-        let values = sorted.map { $0.metricValue }
+        let values = sorted.map { $0.value }
         let trend = Test.Benchmark.Trend.mannKendall(values)
 
-        guard let earliest = sorted.first?.metricValue, let latest = sorted.last?.metricValue else {
+        guard let earliest = sorted.first?.value, let latest = sorted.last?.value else {
             return nil
         }
 
@@ -71,10 +72,38 @@ extension Tests.History.Analysis {
 
         return Self(
             trend: trend,
-            recordCount: records.count,
-            latestValue: latest,
-            earliestValue: earliest,
+            records: Cardinal(UInt(records.count)),
+            latest: latest,
+            earliest: earliest,
             overallChange: overallChange
         )
     }
+}
+
+extension Tests.History.Analysis {
+    @available(*, deprecated, message: "rewrite: init(trend: $0, records: Cardinal(UInt(clamping: $1)), latest: $2, earliest: $3, overallChange: $4)")
+    public init(
+        trend: Test.Benchmark.Trend,
+        recordCount: Int,
+        latestValue: Duration,
+        earliestValue: Duration,
+        overallChange: Double
+    ) {
+        self.init(
+            trend: trend,
+            records: Cardinal(UInt(clamping: recordCount)),
+            latest: latestValue,
+            earliest: earliestValue,
+            overallChange: overallChange
+        )
+    }
+
+    @available(*, deprecated, message: "records is a Cardinal")
+    public var recordCount: Int { Int(clamping: records) }
+
+    @available(*, deprecated, renamed: "latest")
+    public var latestValue: Duration { latest }
+
+    @available(*, deprecated, renamed: "earliest")
+    public var earliestValue: Duration { earliest }
 }

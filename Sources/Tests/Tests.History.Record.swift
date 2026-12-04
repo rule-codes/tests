@@ -1,3 +1,4 @@
+public import Cardinal
 public import Sample
 public import Time
 
@@ -18,7 +19,7 @@ extension Tests.History {
         public let metric: Test.Benchmark.Metric
 
         /// The extracted metric value (convenience for trend analysis).
-        public let metricValue: Duration
+        public let value: Duration
 
         /// Full measurement with all individual durations.
         public let measurement: Test.Benchmark.Measurement
@@ -30,26 +31,57 @@ extension Tests.History {
         public let coefficientOfVariation: Double?
 
         /// Number of outliers (> 3 MAD from median).
-        public let outlierCount: Int?
+        public let outliers: Cardinal?
 
         public init(
             timestamp: Time::Time.Instant,
             testID: Test.ID,
             metric: Test.Benchmark.Metric,
-            metricValue: Duration,
+            value: Duration,
             measurement: Test.Benchmark.Measurement,
             environment: Test.Environment,
             coefficientOfVariation: Double?,
-            outlierCount: Int?
+            outliers: Cardinal?
         ) {
             self.timestamp = timestamp
             self.testID = testID
             self.metric = metric
-            self.metricValue = metricValue
+            self.value = value
             self.measurement = measurement
             self.environment = environment
             self.coefficientOfVariation = coefficientOfVariation
-            self.outlierCount = outlierCount
+            self.outliers = outliers
         }
     }
+}
+
+extension Tests.History.Record {
+    @available(*, deprecated, message: "the metric's value is value:, and outliers: is a Cardinal?")
+    public init(
+        timestamp: Time::Time.Instant,
+        testID: Test.ID,
+        metric: Test.Benchmark.Metric,
+        metricValue: Duration,
+        measurement: Test.Benchmark.Measurement,
+        environment: Test.Environment,
+        coefficientOfVariation: Double?,
+        outlierCount: Int?
+    ) {
+        self.init(
+            timestamp: timestamp,
+            testID: testID,
+            metric: metric,
+            value: metricValue,
+            measurement: measurement,
+            environment: environment,
+            coefficientOfVariation: coefficientOfVariation,
+            outliers: outlierCount.map { Cardinal(UInt(clamping: $0)) }
+        )
+    }
+
+    @available(*, deprecated, renamed: "value")
+    public var metricValue: Duration { value }
+
+    @available(*, deprecated, message: "outliers is a Cardinal?")
+    public var outlierCount: Int? { outliers.map { Int(clamping: $0) } }
 }

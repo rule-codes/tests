@@ -18,13 +18,15 @@ extension Test.Trait.Scope {
         public let id: Swift.String
 
         /// Execution priority (lower runs first, wrapping outer).
+        // swift-linter:disable:next int public parameter
+        // REASON: a sort key that any integer may be, as 50 and 300 are; it is no count and no position, and providers order by it.
         public let priority: Int
 
         /// Determines whether this provider should activate for the given traits.
         public var shouldActivate: @Sendable (Test.Trait.Collection) -> Bool
 
         /// Wraps the test execution with this provider's behavior.
-        public var provideScope:
+        public var provide:
             @Sendable (
                 Test.Plan.Entry,
                 Test.Trait.Collection,
@@ -37,12 +39,14 @@ extension Test.Trait.Scope {
         ///   - id: Unique identifier.
         ///   - priority: Execution priority (lower runs first).
         ///   - shouldActivate: Predicate for activation.
-        ///   - provideScope: The scoping closure.
+        ///   - provide: The scoping closure.
         public init(
             id: Swift.String,
+            // swift-linter:disable:next int public parameter
+            // REASON: a sort key that any integer may be, as 50 and 300 are; it is no count and no position, and providers order by it.
             priority: Int,
             shouldActivate: @escaping @Sendable (Test.Trait.Collection) -> Bool,
-            provideScope:
+            provide:
                 @escaping @Sendable (
                     Test.Plan.Entry,
                     Test.Trait.Collection,
@@ -52,7 +56,7 @@ extension Test.Trait.Scope {
             self.id = id
             self.priority = priority
             self.shouldActivate = shouldActivate
-            self.provideScope = provideScope
+            self.provide = provide
         }
     }
 }
@@ -64,7 +68,7 @@ extension Test.Trait.Scope.Provider {
             id: "snapshot",
             priority: 300,
             shouldActivate: { $0[Test.Trait.Snapshot.self] != nil },
-            provideScope: _snapshotScope
+            provide: _snapshotScope
         )
     }
 
@@ -91,7 +95,7 @@ extension Test.Trait.Scope.Provider {
             id: "timed",
             priority: 50,
             shouldActivate: { $0[Test.Trait.Timed.self] != nil },
-            provideScope: _timedScope
+            provide: _timedScope
         )
     }
 
@@ -182,7 +186,7 @@ extension Test.Trait.Scope.Provider {
 
         let cv = measurement.coefficientOfVariation
         let mad = measurement.medianAbsoluteDeviation
-        let outliers = measurement.outlierCount()
+        let outliers = measurement.outlierCount().map { Cardinal(UInt(clamping: $0)) }
         let trend = Test.Benchmark.Trend.mannKendall(measurement.durations)
 
         let metricValue = config.evaluation.metric.extract(from: measurement)
@@ -201,11 +205,11 @@ extension Test.Trait.Scope.Provider {
                 timestamp: Kernel.Time.realtime(),
                 testID: entry.id,
                 metric: config.evaluation.metric,
-                metricValue: metricValue,
+                value: metricValue,
                 measurement: measurement,
                 environment: environment,
                 coefficientOfVariation: cv,
-                outlierCount: outliers
+                outliers: outliers
             )
 
             do throws(Either<Kernel.Thread.Pool.Error, Tests.History.Storage.Error>) {
@@ -227,15 +231,17 @@ extension Test.Trait.Scope.Provider {
         }
 
         let diagnostic = Tests.Diagnostic(
-            testName: entry.id.name,
-            suiteName: entry.id.suite,
-            qualifiedName: entry.id.fullyQualifiedName,
+            name: .init(
+                test: entry.id.name,
+                suite: entry.id.suite,
+                qualified: entry.id.fullyQualifiedName
+            ),
             metric: config.evaluation.metric,
             measurement: measurement,
             environment: environment,
             coefficientOfVariation: cv,
             medianAbsoluteDeviation: mad,
-            outlierCount: outliers,
+            outliers: outliers,
             trend: trend,
             threshold: config.evaluation.threshold,
             exceedanceFactor: factor,
@@ -265,12 +271,43 @@ extension Test.Trait.Scope.Provider {
                 .regressionDetected(
                     test: entry.id.name,
                     metric: config.evaluation.metric,
-                    baseline: comparison.baselineValue,
-                    current: comparison.currentValue,
+                    baseline: comparison.values.baseline,
+                    current: comparison.values.current,
                     regression: comparison.change,
                     tolerance: tolerance
                 )
             )
         }
+    }
+}
+
+extension Test.Trait.Scope.Provider {
+    @available(*, deprecated, renamed: "init(id:priority:shouldActivate:provide:)")
+    public init(
+        id: Swift.String,
+        // swift-linter:disable:next int public parameter
+        // REASON: a sort key that any integer may be, as 50 and 300 are; it is no count and no position, and providers order by it.
+        priority: Int,
+        shouldActivate: @escaping @Sendable (Test.Trait.Collection) -> Bool,
+        provideScope:
+            @escaping @Sendable (
+                Test.Plan.Entry,
+                Test.Trait.Collection,
+                @Sendable () async throws(Error) -> Void
+            ) async throws(Error) -> Void
+    ) {
+        self.init(id: id, priority: priority, shouldActivate: shouldActivate, provide: provideScope)
+    }
+
+    @available(*, deprecated, renamed: "provide")
+    public var provideScope:
+        @Sendable (
+            Test.Plan.Entry,
+            Test.Trait.Collection,
+            @Sendable () async throws(Error) -> Void
+        ) async throws(Error) -> Void
+    {
+        get { provide }
+        set { provide = newValue }
     }
 }
