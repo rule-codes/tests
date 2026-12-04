@@ -1,10 +1,10 @@
 import Buffer
 import Buffer_Linear
+import Buffer_Shared
 import Hash_Indexed_Primitive
 import Hash_Table_Primitive
 import Memory
 import Memory_Allocator
-import Buffer_Shared
 import Set
 import Set_Ordered
 import Storage
@@ -19,10 +19,12 @@ extension Test.Exclusion {
         /// Tracks which groups are currently running.
         private var runningGroups:
             __SetOrdered<
-                Buffer<Hash.Indexed<
+                Buffer<
+                    Hash.Indexed<
                         Buffer<Storage<Memory.Allocator<Memory.Heap>>.Contiguous<Swift.String>>
                             .Linear
-                    >>.Shared
+                    >
+                >.Shared
             > =
                 .init()
 

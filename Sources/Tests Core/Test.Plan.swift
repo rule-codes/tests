@@ -1,12 +1,12 @@
 import Buffer
 import Buffer_Linear
 import Buffer_Ring
+import Buffer_Shared
 import Hash_Indexed_Primitive
 import Memory
 import Memory_Allocator
 import Memory_Allocator_Pool
 import Memory_Pool
-import Buffer_Shared
 import Set
 public import Set_Ordered
 import Storage

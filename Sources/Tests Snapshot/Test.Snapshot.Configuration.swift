@@ -1,8 +1,8 @@
 public import Dependency
 public import File_System
+internal import ISO_9899_String
 internal import Kernel
 import Standard_Library_Extensions
-internal import ISO_9899_String
 public import Test
 
 extension Test.Snapshot {
