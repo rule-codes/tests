@@ -45,15 +45,15 @@ extension Test.Snapshot.Diffing where Format == Swift.String {
                     return Self.lines.diff(old, new)
                 }
 
-                let oldTree: __Tree<TreeStorage.Keyed<IETF.RFC.`8259`.Value, Swift.String>>
-                let newTree: __Tree<TreeStorage.Keyed<IETF.RFC.`8259`.Value, Swift.String>>
-                do throws(__Tree<TreeStorage.Keyed<IETF.RFC.`8259`.Value, Swift.String>>.Error) {
+                let oldTree: __Tree<__TreeColumn.Keyed<IETF.RFC.`8259`.Value, Swift.String>>
+                let newTree: __Tree<__TreeColumn.Keyed<IETF.RFC.`8259`.Value, Swift.String>>
+                do throws(__Tree<__TreeColumn.Keyed<IETF.RFC.`8259`.Value, Swift.String>>.Error) {
                     oldTree = try _jsonToKeyedTree(oldValue)
                     newTree = try _jsonToKeyedTree(newValue)
                 } catch {
                     return Self.lines.diff(old, new)
                 }
-                let treeDiff = __Tree<TreeStorage.Keyed<IETF.RFC.`8259`.Value, Swift.String>>.diff(
+                let treeDiff = __Tree<__TreeColumn.Keyed<IETF.RFC.`8259`.Value, Swift.String>>.diff(
                     from: oldTree,
                     to: newTree
                 )

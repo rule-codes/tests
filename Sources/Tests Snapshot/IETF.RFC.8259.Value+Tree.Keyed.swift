@@ -15,19 +15,19 @@ internal import Tree_Keyed
 ///   member, so a duplicate key maps to `.keyOccupied` at its parent node.
 func _jsonToKeyedTree(
     _ value: IETF.RFC.`8259`.Value
-) throws(__Tree<TreeStorage.Keyed<IETF.RFC.`8259`.Value, Swift.String>>.Error) -> __Tree<
-    TreeStorage.Keyed<IETF.RFC.`8259`.Value, Swift.String>
+) throws(__Tree<__TreeColumn.Keyed<IETF.RFC.`8259`.Value, Swift.String>>.Error) -> __Tree<
+    __TreeColumn.Keyed<IETF.RFC.`8259`.Value, Swift.String>
 > {
-    var tree = __Tree<TreeStorage.Keyed<IETF.RFC.`8259`.Value, Swift.String>>()
+    var tree = __Tree<__TreeColumn.Keyed<IETF.RFC.`8259`.Value, Swift.String>>()
 
     let rootPos = try tree.insert(
         _jsonLocalValue(value),
-        at: __Tree<TreeStorage.Keyed<IETF.RFC.`8259`.Value, Swift.String>>.Insert.Position.root
+        at: __Tree<__TreeColumn.Keyed<IETF.RFC.`8259`.Value, Swift.String>>.Insert.Position.root
     )
 
     var pending:
         [(
-            parent: __Tree<TreeStorage.Keyed<IETF.RFC.`8259`.Value, Swift.String>>.Position,
+            parent: __Tree<__TreeColumn.Keyed<IETF.RFC.`8259`.Value, Swift.String>>.Position,
             key: Swift.String,
             value: IETF.RFC.`8259`.Value
         )] = []
@@ -56,10 +56,10 @@ private func _jsonLocalValue(_ value: IETF.RFC.`8259`.Value) -> IETF.RFC.`8259`.
 /// Appends child entries for containers onto the pending stack.
 private func _jsonAppendChildren(
     of value: IETF.RFC.`8259`.Value,
-    parent: __Tree<TreeStorage.Keyed<IETF.RFC.`8259`.Value, Swift.String>>.Position,
+    parent: __Tree<__TreeColumn.Keyed<IETF.RFC.`8259`.Value, Swift.String>>.Position,
     to pending:
         inout [(
-            parent: __Tree<TreeStorage.Keyed<IETF.RFC.`8259`.Value, Swift.String>>.Position,
+            parent: __Tree<__TreeColumn.Keyed<IETF.RFC.`8259`.Value, Swift.String>>.Position,
             key: Swift.String,
             value: IETF.RFC.`8259`.Value
         )]
