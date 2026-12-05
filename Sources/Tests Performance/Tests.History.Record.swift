@@ -18,7 +18,7 @@ extension Tests.History {
         public let metric: Test.Benchmark.Metric
 
         /// The extracted metric value (convenience for trend analysis).
-        public let metricValue: Duration
+        public let metricValue: Swift.Duration
 
         /// Full measurement with all individual durations.
         public let measurement: Test.Benchmark.Measurement
@@ -36,7 +36,7 @@ extension Tests.History {
             timestamp: Time::Time.Instant,
             testID: Test.ID,
             metric: Test.Benchmark.Metric,
-            metricValue: Duration,
+            metricValue: Swift.Duration,
             measurement: Test.Benchmark.Measurement,
             environment: Test.Environment,
             coefficientOfVariation: Double?,

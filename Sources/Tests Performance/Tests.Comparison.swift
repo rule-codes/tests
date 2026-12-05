@@ -26,11 +26,11 @@ extension Tests {
 }
 
 extension Tests.Comparison {
-    public var currentValue: Duration {
+    public var currentValue: Swift.Duration {
         metric.extract(from: current)
     }
 
-    public var baselineValue: Duration {
+    public var baselineValue: Swift.Duration {
         metric.extract(from: baseline)
     }
 

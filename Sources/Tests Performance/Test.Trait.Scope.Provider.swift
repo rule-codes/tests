@@ -30,7 +30,7 @@ extension Test.Trait.Scope.Provider {
             try await operation()
         }
 
-        var durations: [Duration] = []
+        var durations: [Swift.Duration] = []
         durations.reserveCapacity(config.iteration.count)
         var allocationStats: [Memory.Allocation.Statistics]? =
             config.evaluation.trackAllocations ? [] : nil
@@ -110,7 +110,7 @@ extension Test.Trait.Scope.Provider {
         let exceeded = config.evaluation.threshold.map { metricValue > $0 } ?? false
         let factor: Double? =
             if let threshold = config.evaluation.threshold, exceeded {
-                metricValue.inSeconds / threshold.inSeconds
+                metricValue.in.seconds / threshold.in.seconds
             } else {
                 nil
             }

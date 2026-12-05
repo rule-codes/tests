@@ -37,8 +37,8 @@ extension `Tests.Complexity Tests`.Test {
         coefficient c: Double = 1e-8,
         sizes: [Int] = defaultSizes
     ) -> SUT.Benchmark.Complexity.Evidence {
-        let points: [(size: Int, metric: Duration)] = sizes.map { n in
-            (size: n, metric: Duration.seconds(c * Double(n)))
+        let points: [(size: Int, metric: Swift.Duration)] = sizes.map { n in
+            (size: n, metric: Swift.Duration.seconds(c * Double(n)))
         }
         return SUT.Benchmark.Complexity.evidence(
             from: points,
@@ -51,9 +51,9 @@ extension `Tests.Complexity Tests`.Test {
         coefficient c: Double = 1e-12,
         sizes: [Int] = defaultSizes
     ) -> SUT.Benchmark.Complexity.Evidence {
-        let points: [(size: Int, metric: Duration)] = sizes.map { n in
+        let points: [(size: Int, metric: Swift.Duration)] = sizes.map { n in
             let nD = Double(n)
-            return (size: n, metric: Duration.seconds(c * nD * nD))
+            return (size: n, metric: Swift.Duration.seconds(c * nD * nD))
         }
         return SUT.Benchmark.Complexity.evidence(
             from: points,
@@ -66,9 +66,9 @@ extension `Tests.Complexity Tests`.Test {
         coefficient c: Double = 1e-17,
         sizes: [Int] = defaultSizes
     ) -> SUT.Benchmark.Complexity.Evidence {
-        let points: [(size: Int, metric: Duration)] = sizes.map { n in
+        let points: [(size: Int, metric: Swift.Duration)] = sizes.map { n in
             let nD = Double(n)
-            return (size: n, metric: Duration.seconds(c * nD * nD * nD))
+            return (size: n, metric: Swift.Duration.seconds(c * nD * nD * nD))
         }
         return SUT.Benchmark.Complexity.evidence(
             from: points,
@@ -232,8 +232,8 @@ extension `Tests.Complexity Tests`.Test.`Edge Case` {
             100, 300, 1_000, 3_000, 10_000,
             30_000, 100_000, 300_000, 1_000_000, 3_000_000,
         ]
-        let points: [(size: Int, metric: Duration)] = sizes.map { n in
-            (size: n, metric: Duration.milliseconds(50))
+        let points: [(size: Int, metric: Swift.Duration)] = sizes.map { n in
+            (size: n, metric: Swift.Duration.milliseconds(50))
         }
 
         let evidence = SUT.Benchmark.Complexity.evidence(
@@ -254,10 +254,10 @@ extension `Tests.Complexity Tests`.Test.`Edge Case` {
             30_000, 100_000, 300_000, 1_000_000, 3_000_000,
         ]
         // Deterministic slight variation per size.
-        let durations: [Duration] = [49, 51, 48, 52, 50, 49, 51, 48, 52, 50]
-            .map { Duration.milliseconds($0) }
+        let durations: [Swift.Duration] = [49, 51, 48, 52, 50, 49, 51, 48, 52, 50]
+            .map { Swift.Duration.milliseconds($0) }
 
-        let points: [(size: Int, metric: Duration)] = zip(sizes, durations)
+        let points: [(size: Int, metric: Swift.Duration)] = zip(sizes, durations)
             .map { (size: $0, metric: $1) }
 
         let evidence = SUT.Benchmark.Complexity.evidence(
@@ -276,8 +276,8 @@ extension `Tests.Complexity Tests`.Test.`Edge Case` {
             100, 300, 1_000, 3_000, 10_000,
             30_000, 100_000, 300_000, 1_000_000, 3_000_000,
         ]
-        let points: [(size: Int, metric: Duration)] = sizes.map { n in
-            (size: n, metric: Duration.milliseconds(50))
+        let points: [(size: Int, metric: Swift.Duration)] = sizes.map { n in
+            (size: n, metric: Swift.Duration.milliseconds(50))
         }
 
         let evidence = SUT.Benchmark.Complexity.evidence(

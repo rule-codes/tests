@@ -29,8 +29,8 @@ extension `Tests.Complexity.Diagnostic Tests`.Test {
     ]
 
     fileprivate static func linearDiagnostic() -> Tests.Complexity.Diagnostic {
-        let points: [(size: Int, metric: Duration)] = defaultSizes.map { n in
-            (size: n, metric: Duration.seconds(1e-8 * Double(n)))
+        let points: [(size: Int, metric: Swift.Duration)] = defaultSizes.map { n in
+            (size: n, metric: Swift.Duration.seconds(1e-8 * Double(n)))
         }
         let evidence = SUT.Benchmark.Complexity.evidence(
             from: points,
@@ -47,7 +47,7 @@ extension `Tests.Complexity.Diagnostic Tests`.Test {
     }
 
     fileprivate static func inconclusiveDiagnostic() -> Tests.Complexity.Diagnostic {
-        let points: [(size: Int, metric: Duration)] = [
+        let points: [(size: Int, metric: Swift.Duration)] = [
             (size: 100, metric: .milliseconds(1)),
             (size: 200, metric: .milliseconds(1)),
         ]

@@ -205,9 +205,9 @@ extension Tests.Diagnostic {
         json.append("  \"metric\": \(_jsonString("\(metric)")),")
 
         if let t = threshold {
-            json.append("  \"threshold\": \(t.inSeconds),")
+            json.append("  \"threshold\": \(t.in.seconds),")
         }
-        json.append("  \"actual\": \(metricValue.inSeconds),")
+        json.append("  \"actual\": \(metricValue.in.seconds),")
 
         if let factor = exceedanceFactor {
             json.append(
@@ -217,21 +217,21 @@ extension Tests.Diagnostic {
 
         json.append("  \"distribution\": {")
         json.append("    \"count\": \(m.durations.count),")
-        json.append("    \"min\": \(m.min.inSeconds),")
-        json.append("    \"median\": \(m.median.inSeconds),")
-        json.append("    \"mean\": \(m.mean.inSeconds),")
-        json.append("    \"max\": \(m.max.inSeconds),")
-        json.append("    \"stddev\": \(m.standardDeviation.inSeconds),")
+        json.append("    \"min\": \(m.min.in.seconds),")
+        json.append("    \"median\": \(m.median.in.seconds),")
+        json.append("    \"mean\": \(m.mean.in.seconds),")
+        json.append("    \"max\": \(m.max.in.seconds),")
+        json.append("    \"stddev\": \(m.standardDeviation.in.seconds),")
         if let cv = coefficientOfVariation {
             json.append(
                 "    \"cv\": \(cv.formatted(Formatter::Formatter.Number(fractionDigits: 2))),"
             )
         }
         if let mad = medianAbsoluteDeviation {
-            json.append("    \"mad\": \(mad.inSeconds),")
+            json.append("    \"mad\": \(mad.in.seconds),")
         }
-        json.append("    \"p95\": \(m.p95.inSeconds),")
-        json.append("    \"p99\": \(m.p99.inSeconds),")
+        json.append("    \"p95\": \(m.p95.in.seconds),")
+        json.append("    \"p99\": \(m.p99.in.seconds),")
         if let outliers = outlierCount {
             json.append("    \"outliers\": \(outliers)")
         } else {
@@ -264,7 +264,7 @@ extension Tests.Diagnostic {
 
         if let comparison {
             json.append("  \"baseline\": {")
-            json.append("    \"value\": \(comparison.baselineValue.inSeconds),")
+            json.append("    \"value\": \(comparison.baselineValue.in.seconds),")
             json.append(
                 "    \"change\": \(comparison.change.formatted(Formatter::Formatter.Number(fractionDigits: 4))),"
             )
@@ -281,8 +281,8 @@ extension Tests.Diagnostic {
             json.append(
                 "    \"interpretation\": \(_jsonString(history.trend.interpretation.rawValue)),"
             )
-            json.append("    \"earliest_s\": \(history.earliestValue.inSeconds),")
-            json.append("    \"latest_s\": \(history.latestValue.inSeconds),")
+            json.append("    \"earliest_s\": \(history.earliestValue.in.seconds),")
+            json.append("    \"latest_s\": \(history.latestValue.in.seconds),")
             json.append(
                 "    \"overall_change\": \(history.overallChange.formatted(Formatter::Formatter.Number(fractionDigits: 4)))"
             )
@@ -290,7 +290,7 @@ extension Tests.Diagnostic {
         }
 
         let durationsStr = m.durations.map {
-            "\($0.inSeconds.formatted(Formatter::Formatter.Number(fractionDigits: 6)))"
+            "\($0.in.seconds.formatted(Formatter::Formatter.Number(fractionDigits: 6)))"
         }
         .joined(separator: ", ")
         json.append("  \"durations_seconds\": [\(durationsStr)]")

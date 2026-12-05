@@ -237,7 +237,7 @@ extension Tests.History.Storage {
         let path = path
         let run:
             (
-                Duration?, sending @escaping () -> [Tests.History.Record]
+                Swift.Duration?, sending @escaping () -> [Tests.History.Record]
             ) async throws(Kernel.Thread.Pool.Error) -> sending [Tests.History.Record] = Kernel
                 .Thread.Pool.shared.run
         return try await run(nil) {
@@ -262,7 +262,7 @@ extension Tests.History.Storage {
         let filePath = path(root: root, testID: testID, fingerprint: fingerprint)
         let run:
             (
-                Duration?, sending @escaping () -> [Tests.History.Record]
+                Swift.Duration?, sending @escaping () -> [Tests.History.Record]
             ) async throws(Kernel.Thread.Pool.Error) -> sending [Tests.History.Record] = Kernel
                 .Thread.Pool.shared.run
         return try await run(nil) {

@@ -16,7 +16,7 @@ extension `Tests.History.Analysis Tests` {
 
 private func _makeRecord(
     secondsSinceUnixEpoch: Int64,
-    metricValue: Duration,
+    metricValue: Swift.Duration,
     name: Swift.String = "t",
     module: Swift.String = "M"
 ) -> Tests.History.Record {
@@ -103,8 +103,8 @@ extension `Tests.History.Analysis Tests`.Test.Unit {
         #expect(analysis != nil)
 
         if let analysis {
-            let earliestDiff = abs(analysis.earliestValue.inSeconds - 0.010)
-            let latestDiff = abs(analysis.latestValue.inSeconds - 0.030)
+            let earliestDiff = abs(analysis.earliestValue.in.seconds - 0.010)
+            let latestDiff = abs(analysis.latestValue.in.seconds - 0.030)
             #expect(earliestDiff < 0.001)
             #expect(latestDiff < 0.001)
         }

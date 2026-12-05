@@ -98,7 +98,7 @@ extension Tests.Complexity {
 
 extension Tests.Complexity {
     private static func _finalize(
-        points: [(size: Int, metric: Duration)],
+        points: [(size: Int, metric: Swift.Duration)],
         metric: Sample.Metric,
         policy: Policy,
         baselineKey: Swift.String?,
@@ -135,8 +135,8 @@ extension Tests.Complexity {
         iterations: Int,
         metric: Sample.Metric,
         operation: (Int) throws(E) -> Void
-    ) throws(E) -> [(size: Int, metric: Duration)] {
-        var points: [(size: Int, metric: Duration)] = []
+    ) throws(E) -> [(size: Int, metric: Swift.Duration)] {
+        var points: [(size: Int, metric: Swift.Duration)] = []
         points.reserveCapacity(sizes.count)
 
         for size in sizes.sorted() {
@@ -144,7 +144,7 @@ extension Tests.Complexity {
                 try operation(size)
             }
 
-            var durations: [Duration] = []
+            var durations: [Swift.Duration] = []
             durations.reserveCapacity(iterations)
             for _ in 0..<iterations {
                 let start = Clock::Clock.Continuous.now
@@ -166,8 +166,8 @@ extension Tests.Complexity {
         iterations: Int,
         metric: Sample.Metric,
         operation: (Int) async throws(E) -> Void
-    ) async throws(E) -> [(size: Int, metric: Duration)] {
-        var points: [(size: Int, metric: Duration)] = []
+    ) async throws(E) -> [(size: Int, metric: Swift.Duration)] {
+        var points: [(size: Int, metric: Swift.Duration)] = []
         points.reserveCapacity(sizes.count)
 
         for size in sizes.sorted() {
@@ -175,7 +175,7 @@ extension Tests.Complexity {
                 try await operation(size)
             }
 
-            var durations: [Duration] = []
+            var durations: [Swift.Duration] = []
             durations.reserveCapacity(iterations)
             for _ in 0..<iterations {
                 let start = Clock::Clock.Continuous.now

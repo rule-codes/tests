@@ -138,7 +138,7 @@ extension Tests.Complexity.Baseline {
         let path = path
         let run:
             (
-                Duration?, sending @escaping () -> Tests.Complexity.Baseline?
+                Swift.Duration?, sending @escaping () -> Tests.Complexity.Baseline?
             ) async throws(Kernel.Thread.Pool.Error) -> sending Tests.Complexity.Baseline? = Kernel
                 .Thread.Pool.shared.run
         return try await run(nil) {

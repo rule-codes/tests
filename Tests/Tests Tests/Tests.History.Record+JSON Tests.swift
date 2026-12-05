@@ -79,7 +79,7 @@ extension `Tests.History.Record Tests`.Test.Unit {
         let json = Tests.History.Record.serialize(original)
         let roundtripped = try Tests.History.Record.deserialize(json)
 
-        let diff = abs(roundtripped.metricValue.inSeconds - 0.050)
+        let diff = abs(roundtripped.metricValue.in.seconds - 0.050)
         #expect(diff < 0.000001)
     }
 

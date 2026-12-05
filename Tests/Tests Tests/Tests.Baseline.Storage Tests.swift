@@ -83,7 +83,7 @@ extension `Tests.Baseline.Storage Tests`.Test.Unit {
             if let loaded {
                 #expect(loaded.durations.count == 3)
                 for (original, roundtripped) in zip(measurement.durations, loaded.durations) {
-                    let diff = abs(original.inSeconds - roundtripped.inSeconds)
+                    let diff = abs(original.in.seconds - roundtripped.in.seconds)
                     #expect(diff < 0.000001)
                 }
             }

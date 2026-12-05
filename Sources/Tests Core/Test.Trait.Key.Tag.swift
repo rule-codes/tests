@@ -1,10 +1,9 @@
 public import Buffer
 public import Buffer_Linear
-public import Hash_Indexed_Primitive
-public import Hash_Table_Primitive
+public import Hash_Table_Indexed
+public import Hash_Table
 public import Memory
-public import Memory_Allocator
-public import Buffer_Shared
+public import Buffer_Sharing
 import Set
 public import Set_Ordered
 public import Storage

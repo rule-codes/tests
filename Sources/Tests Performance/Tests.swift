@@ -11,7 +11,7 @@ extension Tests {
     /// ```
     @discardableResult
     public static func expect<T>(
-        lessThan threshold: Duration,
+        lessThan threshold: Swift.Duration,
         warmup: Int = 0,
         iterations: Int = 10,
         metric: Test.Benchmark.Metric = .median,
@@ -45,7 +45,7 @@ extension Tests {
     /// If benchmarking a throwing operation, handle errors inside the closure.
     @discardableResult
     public static func expect<T>(
-        lessThan threshold: Duration,
+        lessThan threshold: Swift.Duration,
         warmup: Int = 0,
         iterations: Int = 10,
         metric: Test.Benchmark.Metric = .median,

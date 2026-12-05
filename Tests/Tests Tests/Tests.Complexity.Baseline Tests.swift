@@ -32,8 +32,8 @@ extension `Tests.Complexity.Baseline Tests`.Test {
     ]
 
     fileprivate static func linearEvidence() -> SUT.Benchmark.Complexity.Evidence {
-        let points: [(size: Int, metric: Duration)] = defaultSizes.map { n in
-            (size: n, metric: Duration.seconds(1e-8 * Double(n)))
+        let points: [(size: Int, metric: Swift.Duration)] = defaultSizes.map { n in
+            (size: n, metric: Swift.Duration.seconds(1e-8 * Double(n)))
         }
         return SUT.Benchmark.Complexity.evidence(
             from: points,
@@ -42,9 +42,9 @@ extension `Tests.Complexity.Baseline Tests`.Test {
     }
 
     fileprivate static func quadraticEvidence() -> SUT.Benchmark.Complexity.Evidence {
-        let points: [(size: Int, metric: Duration)] = defaultSizes.map { n in
+        let points: [(size: Int, metric: Swift.Duration)] = defaultSizes.map { n in
             let nD = Double(n)
-            return (size: n, metric: Duration.seconds(1e-12 * nD * nD))
+            return (size: n, metric: Swift.Duration.seconds(1e-12 * nD * nD))
         }
         return SUT.Benchmark.Complexity.evidence(
             from: points,

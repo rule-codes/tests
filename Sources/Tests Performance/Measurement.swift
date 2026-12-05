@@ -17,7 +17,7 @@ extension Tests {
             _ = operation()
         }
 
-        var durations: [Duration] = []
+        var durations: [Swift.Duration] = []
         durations.reserveCapacity(iterations)
         var lastResult: T?
 
@@ -44,7 +44,7 @@ extension Tests {
             _ = try await operation()
         }
 
-        var durations: [Duration] = []
+        var durations: [Swift.Duration] = []
         durations.reserveCapacity(iterations)
         var lastResult: T?
 
@@ -66,7 +66,7 @@ extension Tests {
     /// prefers this synchronous, non-throwing candidate for a plain closure
     /// literal and falls through to the async one only when the body needs it.
     @discardableResult
-    public static func time<T>(operation: () -> T) -> (result: T, duration: Duration) {
+    public static func time<T>(operation: () -> T) -> (result: T, duration: Swift.Duration) {
         let start = Clock::Clock.Continuous.now
         let result = operation()
         return (result, Clock::Clock.Continuous.now.offset - start.offset)
@@ -76,7 +76,7 @@ extension Tests {
     @discardableResult
     public static func time<T, E: Swift.Error>(
         operation: () async throws(E) -> T
-    ) async throws(E) -> (result: T, duration: Duration) {
+    ) async throws(E) -> (result: T, duration: Swift.Duration) {
         let start = Clock::Clock.Continuous.now
         let result = try await operation()
         return (result, Clock::Clock.Continuous.now.offset - start.offset)

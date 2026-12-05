@@ -1,10 +1,9 @@
 import Buffer
 import Buffer_Linear
-import Hash_Indexed_Primitive
-import Hash_Table_Primitive
+import Hash_Table_Indexed
+import Hash_Table
 import Memory
-import Memory_Allocator
-import Buffer_Shared
+import Buffer_Sharing
 import Set
 import Set_Ordered
 import Storage

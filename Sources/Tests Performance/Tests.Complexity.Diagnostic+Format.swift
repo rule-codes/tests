@@ -207,7 +207,7 @@ extension Tests.Complexity.Diagnostic {
         for (i, p) in points.enumerated() {
             let comma = i < points.count - 1 ? "," : ""
             json.append(
-                "    {\"size\": \(p.size), \"seconds\": \(p.metric.inSeconds.formatted(Formatter::Formatter.Number(fractionDigits: 6)))}\(comma)"
+                "    {\"size\": \(p.size), \"seconds\": \(p.metric.in.seconds.formatted(Formatter::Formatter.Number(fractionDigits: 6)))}\(comma)"
             )
         }
         json.append("  ],")

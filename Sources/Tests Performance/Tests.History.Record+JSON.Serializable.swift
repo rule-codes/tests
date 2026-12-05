@@ -17,19 +17,19 @@ extension Tests.History.Record: JSON.Serializable {
         ])
 
         let durations: [JSON] = value.measurement.durations.map {
-            .number($0.inSeconds)
+            .number($0.in.seconds)
         }
 
         let env = Test.Environment.serialize(value.environment)
 
         let tsSeconds =
-            Double(value.timestamp.secondsSinceUnixEpoch)
-            + Double(value.timestamp.nanosecondFraction) / 1_000_000_000
+            Double(value.timestamp.seconds)
+            + Double(value.timestamp.nanoseconds) / 1_000_000_000
         var fields: [(Swift.String, JSON)] = [
             ("ts", .number(tsSeconds)),
             ("id", id),
             ("metric", .string("\(value.metric)")),
-            ("value_s", .number(value.metricValue.inSeconds)),
+            ("value_s", .number(value.metricValue.in.seconds)),
             ("durations_s", .array(durations)),
             ("env", env),
         ]
@@ -107,7 +107,7 @@ extension Tests.History.Record: JSON.Serializable {
         guard let durationsArray = json.durations_s.array else {
             throw .missingKey("durations_s")
         }
-        var durations: [Duration] = []
+        var durations: [Swift.Duration] = []
         durations.reserveCapacity(durationsArray.count)
         for element in durationsArray {
             let seconds: Double

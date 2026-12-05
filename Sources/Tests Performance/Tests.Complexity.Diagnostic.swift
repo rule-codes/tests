@@ -17,7 +17,7 @@ extension Tests.Complexity {
         public let result: Tests.Complexity.Result
 
         /// Per-size-point measurements as (size, duration) pairs.
-        public let points: [(size: Int, metric: Duration)]
+        public let points: [(size: Int, metric: Swift.Duration)]
 
         /// The metric used for extraction.
         public let metric: Sample.Metric
@@ -30,7 +30,7 @@ extension Tests.Complexity {
 
         public init(
             result: Tests.Complexity.Result,
-            points: [(size: Int, metric: Duration)],
+            points: [(size: Int, metric: Swift.Duration)],
             metric: Sample.Metric,
             policy: Policy,
             baselineComparison: Baseline.Comparison? = nil

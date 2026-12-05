@@ -16,10 +16,10 @@ extension Tests.History {
         public let recordCount: Int
 
         /// The metric value from the most recent record.
-        public let latestValue: Duration
+        public let latestValue: Swift.Duration
 
         /// The metric value from the earliest record.
-        public let earliestValue: Duration
+        public let earliestValue: Swift.Duration
 
         /// Overall change from earliest to latest as a fraction.
         ///
@@ -30,8 +30,8 @@ extension Tests.History {
         public init(
             trend: Test.Benchmark.Trend,
             recordCount: Int,
-            latestValue: Duration,
-            earliestValue: Duration,
+            latestValue: Swift.Duration,
+            earliestValue: Swift.Duration,
             overallChange: Double
         ) {
             self.trend = trend
@@ -64,7 +64,7 @@ extension Tests.History.Analysis {
 
         let overallChange: Double
         if earliest > .zero {
-            overallChange = (latest.inSeconds - earliest.inSeconds) / earliest.inSeconds
+            overallChange = (latest.in.seconds - earliest.in.seconds) / earliest.in.seconds
         } else {
             overallChange = 0.0
         }

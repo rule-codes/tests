@@ -25,7 +25,7 @@ extension Test::Test.Benchmark.Measurement.Test.Unit {
 
     @Test
     func `percentiles at known indices`() {
-        let durations = (0..<100).map { Duration.milliseconds($0) }
+        let durations = (0..<100).map { Swift.Duration.milliseconds($0) }
         let measurement = Test::Test.Benchmark.Measurement(durations: durations)
 
         #expect(measurement.p75 == .milliseconds(75))

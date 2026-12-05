@@ -20,7 +20,7 @@ extension Test::Test.Benchmark.Measurement.Test.JSON {
 
         #expect(roundtripped.durations.count == original.durations.count)
         for (a, b) in zip(original.durations, roundtripped.durations) {
-            #expect(abs(a.inSeconds - b.inSeconds) < 0.000001)
+            #expect(abs(a.in.seconds - b.in.seconds) < 0.000001)
         }
     }
 
@@ -33,7 +33,7 @@ extension Test::Test.Benchmark.Measurement.Test.JSON {
 
         #expect(roundtripped.durations.count == 5)
         for (a, b) in zip(original.durations, roundtripped.durations) {
-            #expect(abs(a.inSeconds - b.inSeconds) < 0.000001)
+            #expect(abs(a.in.seconds - b.in.seconds) < 0.000001)
         }
     }
 
@@ -55,7 +55,7 @@ extension Test::Test.Benchmark.Measurement.Test.JSON {
         let roundtripped = try Test::Test.Benchmark.Measurement.deserialize(json)
 
         #expect(roundtripped.durations.count == 1)
-        #expect(abs(roundtripped.durations[0].inSeconds - 42.0) < 0.000001)
+        #expect(abs(roundtripped.durations[0].in.seconds - 42.0) < 0.000001)
     }
 
     @Test

@@ -457,7 +457,7 @@ extension Test.Runner {
     }
 
     /// Computes elapsed duration since start.
-    private func elapsed(since start: Clock::Clock.Continuous.Instant) -> Duration {
+    private func elapsed(since start: Clock::Clock.Continuous.Instant) -> Swift.Duration {
         Clock::Clock.Continuous.now.offset - start.offset
     }
 
@@ -550,9 +550,9 @@ extension Test.Runner {
     }
 
     /// Serializes the run summary as a JSON record.
-    private static func summaryJSON(_ counters: Counters, elapsed: Duration) -> JSON {
+    private static func summaryJSON(_ counters: Counters, elapsed: Swift.Duration) -> JSON {
         .object([
-            ("duration_seconds", .number(elapsed.inSeconds)),
+            ("duration_seconds", .number(elapsed.in.seconds)),
             (
                 "counts",
                 .object([

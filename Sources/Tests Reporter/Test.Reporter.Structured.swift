@@ -96,7 +96,7 @@ extension Test.Reporter {
                     fields.append(("result", .string("\(result)")))
                 }
                 if let elapsed = event.elapsed {
-                    fields.append(("elapsed_seconds", .number(elapsed.inSeconds)))
+                    fields.append(("elapsed_seconds", .number(elapsed.in.seconds)))
                 }
                 return envelope("testEnded", payload: .object(fields))
 
@@ -156,7 +156,7 @@ extension Test.Reporter {
             case .runEnded:
                 var fields: [(Swift.String, JSON)] = []
                 if let elapsed = event.elapsed {
-                    fields.append(("elapsed_seconds", .number(elapsed.inSeconds)))
+                    fields.append(("elapsed_seconds", .number(elapsed.in.seconds)))
                 }
                 return envelope("runEnded", payload: .object(fields))
 

@@ -4,7 +4,7 @@ extension Test.Trait.Collection.Modifier {
     /// Sets a time limit for test execution.
     ///
     /// - Parameter duration: The maximum duration for the test.
-    public static func timeLimit(_ duration: Duration) -> Self {
+    public static func timeLimit(_ duration: Swift.Duration) -> Self {
         Self { $0[Test.Trait.TimeLimit.self] = duration }
     }
 
@@ -75,7 +75,7 @@ extension Test.Trait.Collection.Modifier {
     public static func timed(
         iterations: Int = 10,
         warmup: Int = 0,
-        threshold: Duration? = nil,
+        threshold: Swift.Duration? = nil,
         metric: Test.Benchmark.Metric = .median,
         trackAllocations: Bool = false,
         baselineTolerance: Double? = nil

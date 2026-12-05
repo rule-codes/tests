@@ -41,7 +41,7 @@ extension Test.Benchmark {
         iterations: Int = 10,
         warmup: Int = 0,
         name: Swift.String? = nil,
-        threshold: Duration? = nil,
+        threshold: Swift.Duration? = nil,
         metric: Metric = .median,
         _ body: () throws(E) -> Void
     ) throws(E) -> Measurement {
@@ -49,7 +49,7 @@ extension Test.Benchmark {
             try body()
         }
 
-        var durations: [Duration] = []
+        var durations: [Swift.Duration] = []
         durations.reserveCapacity(iterations)
 
         for _ in 0..<iterations {
@@ -85,7 +85,7 @@ extension Test.Benchmark {
         iterations: Int = 10,
         warmup: Int = 0,
         name: Swift.String? = nil,
-        threshold: Duration? = nil,
+        threshold: Swift.Duration? = nil,
         metric: Metric = .median,
         _ body: () async throws(E) -> Void
     ) async throws(E) -> Measurement {
@@ -93,7 +93,7 @@ extension Test.Benchmark {
             try await body()
         }
 
-        var durations: [Duration] = []
+        var durations: [Swift.Duration] = []
         durations.reserveCapacity(iterations)
 
         for _ in 0..<iterations {

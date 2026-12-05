@@ -14,7 +14,7 @@ extension Test::Test.Benchmark.Measurement {
 extension Test::Test.Benchmark.Measurement.Test.Unit {
     @Test
     func `init stores durations`() {
-        let durations: [Duration] = [.milliseconds(10), .milliseconds(20), .milliseconds(30)]
+        let durations: [Swift.Duration] = [.milliseconds(10), .milliseconds(20), .milliseconds(30)]
         let measurement = Test::Test.Benchmark.Measurement(durations: durations)
         #expect(measurement.durations.count == 3)
     }
@@ -61,7 +61,7 @@ extension Test::Test.Benchmark.Measurement.Test.Unit {
 
     @Test
     func `percentile with 100 values`() {
-        let durations = (0..<100).map { Duration.milliseconds($0) }
+        let durations = (0..<100).map { Swift.Duration.milliseconds($0) }
         let measurement = Test::Test.Benchmark.Measurement(durations: durations)
 
         // percentile(p) = sorted[Int(count * p)] clamped

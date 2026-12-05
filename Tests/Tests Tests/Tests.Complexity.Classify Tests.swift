@@ -35,9 +35,9 @@ extension `Complexity Classify Tests` {
     fileprivate static func evidence(
         _ transform: (Double) -> Double
     ) -> SUT.Benchmark.Complexity.Evidence {
-        let points: [(size: Int, metric: Duration)] = defaultSizes.map { n in
+        let points: [(size: Int, metric: Swift.Duration)] = defaultSizes.map { n in
             let seconds = transform(Double(n))
-            return (size: n, metric: Duration.seconds(seconds))
+            return (size: n, metric: Swift.Duration.seconds(seconds))
         }
         return SUT.Benchmark.Complexity.evidence(from: points, classes: classes)
     }
@@ -104,10 +104,10 @@ extension `Complexity Classify Tests`.`Inconclusive Reasons` {
         // Use sizes where some are constant and some grow,
         // creating a bad log-log R².
         let sizes = `Complexity Classify Tests`.defaultSizes
-        let points: [(size: Int, metric: Duration)] = sizes.enumerated().map { i, n in
+        let points: [(size: Int, metric: Swift.Duration)] = sizes.enumerated().map { i, n in
             // Alternating between constant and growing durations.
             let seconds = i % 2 == 0 ? 0.001 : 1e-8 * Double(n)
-            return (size: n, metric: Duration.seconds(seconds))
+            return (size: n, metric: Swift.Duration.seconds(seconds))
         }
         let evidence = SUT.Benchmark.Complexity.evidence(
             from: points,
@@ -131,11 +131,11 @@ extension `Complexity Classify Tests`.`Inconclusive Reasons` {
         // Use alternating growth rates to create poor discrete fits
         // while keeping a monotonic trend.
         let sizes = `Complexity Classify Tests`.defaultSizes
-        let points: [(size: Int, metric: Duration)] = sizes.enumerated().map { i, n in
+        let points: [(size: Int, metric: Swift.Duration)] = sizes.enumerated().map { i, n in
             let base = 1e-8 * Double(n)
             // Add oscillation: even indices get 3× longer.
             let seconds = i % 2 == 0 ? base * 3.0 : base
-            return (size: n, metric: Duration.seconds(seconds))
+            return (size: n, metric: Swift.Duration.seconds(seconds))
         }
         let evidence = SUT.Benchmark.Complexity.evidence(
             from: points,
@@ -157,7 +157,7 @@ extension `Complexity Classify Tests`.`Inconclusive Reasons` {
     @Test
     func `multiple gates can fire simultaneously`() {
         // Only 2 points with narrow scale range.
-        let points: [(size: Int, metric: Duration)] = [
+        let points: [(size: Int, metric: Swift.Duration)] = [
             (size: 100, metric: .milliseconds(1)),
             (size: 110, metric: .milliseconds(2)),
         ]
@@ -217,8 +217,8 @@ extension `Complexity Classify Tests`.`Custom Policy` {
         // When Evidence is built with only constant and cubic,
         // linear data can't match linear.
         let sizes = `Complexity Classify Tests`.defaultSizes
-        let points: [(size: Int, metric: Duration)] = sizes.map { n in
-            (size: n, metric: Duration.seconds(1e-8 * Double(n)))
+        let points: [(size: Int, metric: Swift.Duration)] = sizes.map { n in
+            (size: n, metric: Swift.Duration.seconds(1e-8 * Double(n)))
         }
         // Build evidence with restricted classes (at L1 level).
         let evidence = SUT.Benchmark.Complexity.evidence(

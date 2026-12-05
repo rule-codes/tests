@@ -47,9 +47,9 @@ extension `Tests.Complexity Tests`.Test.Calibration {
     fileprivate static func evidence(
         _ transform: (Double) -> Double
     ) -> SUT.Benchmark.Complexity.Evidence {
-        let points: [(size: Int, metric: Duration)] = sizes.map { n in
+        let points: [(size: Int, metric: Swift.Duration)] = sizes.map { n in
             let seconds = transform(Double(n))
-            return (size: n, metric: Duration.seconds(seconds))
+            return (size: n, metric: Swift.Duration.seconds(seconds))
         }
         return SUT.Benchmark.Complexity.evidence(from: points, classes: classes)
     }
@@ -89,9 +89,9 @@ extension `Tests.Complexity Tests`.Test.Calibration.`Power Law` {
     func `O(sqrt n) with squareRoot in candidates classifies correctly`() {
         // Evidence must be constructed with squareRoot in the candidate set.
         let classesWithSqrt = `Tests.Complexity Tests`.Test.Calibration.classes + [.squareRoot]
-        let points: [(size: Int, metric: Duration)] = `Tests.Complexity Tests`.Test.Calibration.sizes.map {
+        let points: [(size: Int, metric: Swift.Duration)] = `Tests.Complexity Tests`.Test.Calibration.sizes.map {
             n in
-            (size: n, metric: Duration.seconds(1e-6 * Double(n).squareRoot()))
+            (size: n, metric: Swift.Duration.seconds(1e-6 * Double(n).squareRoot()))
         }
         let evidence = SUT.Benchmark.Complexity.evidence(
             from: points,

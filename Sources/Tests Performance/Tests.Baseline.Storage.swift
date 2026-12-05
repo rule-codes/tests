@@ -98,7 +98,7 @@ extension Tests.Baseline.Storage {
         let path = path
         let run:
             (
-                Duration?, sending @escaping () -> Test.Benchmark.Measurement?
+                Swift.Duration?, sending @escaping () -> Test.Benchmark.Measurement?
             ) async throws(Kernel.Thread.Pool.Error) -> sending Test.Benchmark.Measurement? = Kernel
                 .Thread.Pool.shared.run
         return try await run(nil) {

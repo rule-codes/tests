@@ -17,7 +17,7 @@ extension `Tests.Diagnostic Tests`.Test.Format {
     private static func makeDiagnostic(
         exceeded: Bool = true
     ) -> Tests.Diagnostic {
-        let durations: [Duration] = (0..<10).map { .seconds(10 + $0) }
+        let durations: [Swift.Duration] = (0..<10).map { .seconds(10 + $0) }
         let measurement = Test::Test.Benchmark.Measurement(durations: durations)
         let environment = Test::Test.Environment.capture()
 

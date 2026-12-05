@@ -31,7 +31,7 @@ extension Tests {
         public let coefficientOfVariation: Double?
 
         /// Median Absolute Deviation. nil if empty.
-        public let medianAbsoluteDeviation: Duration?
+        public let medianAbsoluteDeviation: Swift.Duration?
 
         /// Number of outliers (> 3 MAD from median). nil if empty.
         public let outlierCount: Int?
@@ -40,7 +40,7 @@ extension Tests {
         public let trend: Test.Benchmark.Trend
 
         /// Configured threshold, or nil if no threshold was set.
-        public let threshold: Duration?
+        public let threshold: Swift.Duration?
 
         /// How much the actual value exceeds the threshold (actual / threshold).
         /// nil if no threshold was configured or threshold was not exceeded.
@@ -66,10 +66,10 @@ extension Tests {
             measurement: Test.Benchmark.Measurement,
             environment: Test.Environment,
             coefficientOfVariation: Double?,
-            medianAbsoluteDeviation: Duration?,
+            medianAbsoluteDeviation: Swift.Duration?,
             outlierCount: Int?,
             trend: Test.Benchmark.Trend,
-            threshold: Duration?,
+            threshold: Swift.Duration?,
             exceedanceFactor: Double?,
             allocations: [Memory.Allocation.Statistics]?,
             baseline: Test.Benchmark.Measurement? = nil,

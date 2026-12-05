@@ -9,7 +9,7 @@ extension Test.Benchmark.Measurement: JSON.Serializable {
     /// { "durations_seconds": [0.001234, 0.001189, ...] }
     /// ```
     public static func serialize(_ value: Self) -> JSON {
-        let durations: [JSON] = value.durations.map { JSON.number($0.inSeconds) }
+        let durations: [JSON] = value.durations.map { JSON.number($0.in.seconds) }
         return .object([
             ("durations_seconds", .array(durations))
         ])
@@ -24,7 +24,7 @@ extension Test.Benchmark.Measurement: JSON.Serializable {
             throw .missingKey("durations_seconds")
         }
 
-        var durations: [Duration] = []
+        var durations: [Swift.Duration] = []
         durations.reserveCapacity(array.count)
 
         for element in array {
