@@ -30,7 +30,7 @@ extension Tests {
                p95:        \(measurement.p95.formatted(durationFormat))
                p99:        \(measurement.p99.formatted(durationFormat))
                Max:        \(measurement.max.formatted(durationFormat))
-               StdDev:     \(measurement.standardDeviation.formatted(durationFormat))
+               StdDev:     \(measurement.deviation.standard.formatted(durationFormat))
             """
 
         if let allocations, !allocations.isEmpty {

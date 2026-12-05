@@ -150,7 +150,7 @@ extension Test.Trait.Collection.Modifier {
     ) -> Self {
         Self {
             $0[Test.Trait.Timed.self] = .init(
-                iteration: .init(count: Int(clamping: iterations), warmup: Int(clamping: warmup)),
+                iteration: .init(count: iterations, warmup: warmup),
                 evaluation: .init(
                     threshold: threshold,
                     metric: metric,

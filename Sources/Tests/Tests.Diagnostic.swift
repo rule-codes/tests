@@ -1,7 +1,7 @@
 public import Cardinal
 public import Memory_Mapping
 public import Sample
-public import Time
+import Time
 
 extension Tests {
     /// Structured performance diagnostic aggregating all enrichment data.

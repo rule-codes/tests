@@ -93,6 +93,6 @@ extension Test::Test.ID {
 
 extension Source.Location {
     public static func stub(line: Int = 1, column: Int = 1) -> Self {
-        .init(fileID: "TestModule/Stub.swift", line: line, column: column)
+        .init(fileID: "TestModule/Stub.swift", line: Text.Line.Number(UInt(line)), column: Text.Line.Column(_unchecked: Cardinal(UInt(column))))
     }
 }

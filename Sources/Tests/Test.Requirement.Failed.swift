@@ -25,6 +25,6 @@ extension Test.Requirement {
 
 extension Test.Requirement.Failed: CustomStringConvertible {
     public var description: Swift.String {
-        "\(message.plainText) at \(sourceLocation)"
+        "\(message.plain) at \(sourceLocation)"
     }
 }

@@ -36,16 +36,11 @@ public func expect(
     column: Int = #column
 ) -> Test.Expectation {
     let holds = condition()
-    let location = Source.Location(
-        fileID: fileID,
-        filePath: filePath,
-        line: line,
-        column: column
-    )
+    let location = Source.Location.init(fileID: fileID, filePath: filePath, line: Text.Line.Number(UInt(line)), column: Text.Line.Column(_unchecked: Cardinal(UInt(column))))
 
     let expression = Test.Expression(
         id: _nextExpressionID(),
-        sourceCode: "\(holds)",
+        code: "\(holds)",
         sourceLocation: location
     )
 
@@ -103,16 +98,11 @@ public func expect<T: Equatable>(
     line: Int = #line,
     column: Int = #column
 ) -> Test.Expectation {
-    let location = Source.Location(
-        fileID: fileID,
-        filePath: filePath,
-        line: line,
-        column: column
-    )
+    let location = Source.Location.init(fileID: fileID, filePath: filePath, line: Text.Line.Number(UInt(line)), column: Text.Line.Column(_unchecked: Cardinal(UInt(column))))
 
     let expression = Test.Expression(
         id: _nextExpressionID(),
-        sourceCode: "lhs == rhs",
+        code: "lhs == rhs",
         sourceLocation: location,
         values: [
             .init(capturing: lhs, label: "lhs"),

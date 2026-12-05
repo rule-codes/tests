@@ -64,9 +64,9 @@ extension Test.Snapshot.Storage {
 
         guard let name else {
             let cleanFunction = functionName(function)
-            return snapshotDir / File.Path.Component(stringLiteral: "\(cleanFunction).\(counter).\(pathExtension)")
+            return snapshotDir / File.Path.Component(unchecked: "\(cleanFunction).\(counter).\(pathExtension)")
         }
-        return snapshotDir / File.Path.Component(stringLiteral: "\(name).\(pathExtension)")
+        return snapshotDir / File.Path.Component(unchecked: "\(name).\(pathExtension)")
     }
 
     /// Extracts the function name without parentheses and parameters.

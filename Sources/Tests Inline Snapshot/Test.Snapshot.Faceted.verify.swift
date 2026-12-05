@@ -33,7 +33,7 @@
     ) -> Swift.String? {
         let mode = Test::Test.Snapshot.Configuration.resolve(recording: recording)
 
-        guard let syncSnapshot = faceted.primary.syncSnapshot else {
+        guard let syncSnapshot = faceted.primary.synchronous else {
             return "[primary] Strategy does not support synchronous capture."
         }
         let primaryActual = syncSnapshot(value)
@@ -51,7 +51,7 @@
         }
 
         for (facetName, facetStrategy) in faceted.facets {
-            guard let syncFacet = facetStrategy.syncSnapshot else {
+            guard let syncFacet = facetStrategy.synchronous else {
                 return "[\(facetName)] Strategy does not support synchronous capture."
             }
             let facetActual = syncFacet(value)

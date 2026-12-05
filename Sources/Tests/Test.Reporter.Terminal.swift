@@ -44,15 +44,15 @@ extension Test.Reporter {
 
         func send(_ event: Test.Event) async {
             switch event.kind {
-            case .runStarted:
+            case .run.started:
                 print("Test run started")
 
-            case .testStarted:
+            case .test.started:
                 if let id = event.id {
                     print("  ▶ \(id.fullyQualifiedName)")
                 }
 
-            case .testEnded:
+            case .test.ended:
                 if let id = event.id {
                     let symbol: Swift.String
                     let style: Console.Style
@@ -86,7 +86,7 @@ extension Test.Reporter {
                     print(message)
                 }
 
-            case .testSkipped:
+            case .test.skipped:
                 _counts.withLock { $0.skipped += 1 }
                 if let id = event.id {
                     var message = "  \(dimmed("○")) \(id.name)\(dimmed(" (skipped)"))"
@@ -110,11 +110,11 @@ extension Test.Reporter {
             case .expectationChecked:
                 if let expectation = event.expectation, expectation.isFailing {
                     print(
-                        "    \(Console.Style.error.apply(to: "✗", capability: capability)) \(expectation.expression.sourceCode)"
+                        "    \(Console.Style.error.apply(to: "✗", capability: capability)) \(expectation.expression.code)"
                     )
 
                     let loc = expectation.expression.sourceLocation
-                    print("      \(dimmed("at \(loc.fileID):\(loc.line):\(loc.column)"))")
+                    print("      \(dimmed("at \(loc.file.id):\(loc.line):\(loc.column)"))")
 
                     if let failure = expectation.failure {
                         indented(render(failure.message), indent: "      ")
@@ -128,8 +128,8 @@ extension Test.Reporter {
                                 to: "actual",
                                 capability: capability
                             )
-                            print("      \(expectedLabel): \(expected.stringValue)")
-                            print("      \(actualLabel):   \(actual.stringValue)")
+                            print("      \(expectedLabel): \(expected.string)")
+                            print("      \(actualLabel):   \(actual.string)")
                         }
 
                         if let difference = failure.difference {
@@ -143,7 +143,7 @@ extension Test.Reporter {
                     }
                 }
 
-            case .runEnded:
+            case .run.ended:
                 let counts = _counts.withLock { $0 }
                 print("")
                 print("Test run complete:")
@@ -173,7 +173,7 @@ extension Test.Reporter {
                     )
                 }
 
-            case .planCreated, .caseStarted, .caseEnded:
+            case .planCreated, .case.started, .case.ended:
                 break
 
             default:

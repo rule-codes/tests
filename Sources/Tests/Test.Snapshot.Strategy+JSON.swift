@@ -52,7 +52,7 @@ extension Test.Snapshot.Strategy where Value: JSON.Serializable & Sendable, Form
             pathExtension: "json",
             diffing: Test.Snapshot.Diffing.lines,
             snapshot: { value in
-                value.jsonString(pretty: true, sortKeys: true)
+                value.json.serialize(layout: .indented, keys: .sorted)
             }
         )
     }
@@ -70,7 +70,7 @@ extension Test.Snapshot.Strategy where Value: JSON.Serializable & Sendable, Form
             pathExtension: "json",
             diffing: Test.Snapshot.Diffing.lines,
             snapshot: { value in
-                value.jsonString(pretty: pretty, sortKeys: sortKeys)
+                value.json.serialize(layout: pretty ? .indented : .compacted, keys: sortKeys ? .sorted : .preserved)
             }
         )
     }
@@ -87,7 +87,7 @@ extension Test.Snapshot.Strategy where Value == JSON, Format == String {
             pathExtension: "json",
             diffing: Test.Snapshot.Diffing.lines,
             snapshot: { json in
-                json.serialize(pretty: true, sortKeys: true)
+                json.serialize(layout: .indented, keys: .sorted)
             }
         )
     }
@@ -105,7 +105,7 @@ extension Test.Snapshot.Strategy where Value == JSON, Format == String {
             pathExtension: "json",
             diffing: Test.Snapshot.Diffing.lines,
             snapshot: { json in
-                json.serialize(pretty: pretty, sortKeys: sortKeys)
+                json.serialize(layout: pretty ? .indented : .compacted, keys: sortKeys ? .sorted : .preserved)
             }
         )
     }

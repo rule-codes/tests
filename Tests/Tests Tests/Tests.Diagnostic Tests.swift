@@ -27,9 +27,9 @@ extension `Tests.Diagnostic Tests`.Test.Format {
             measurement: measurement,
             environment: environment,
             coefficientOfVariation: measurement.coefficientOfVariation,
-            medianAbsoluteDeviation: measurement.medianAbsoluteDeviation,
-            outliers: measurement.outlierCount().map { Cardinal(UInt(clamping: $0)) },
-            trend: Test::Test.Benchmark.Trend.mannKendall(durations),
+            medianAbsoluteDeviation: measurement.deviation.medianAbsolute,
+            outliers: measurement.outliers(),
+            trend: Test::Test.Benchmark.Trend.init(mannKendall: durations),
             threshold: exceeded ? .seconds(5) : nil,
             exceedanceFactor: exceeded ? 3.0 : nil,
             allocations: nil

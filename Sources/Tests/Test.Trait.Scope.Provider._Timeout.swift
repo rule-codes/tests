@@ -74,7 +74,7 @@ extension Test.Trait.Scope.Provider {
     /// sentinel and catch it at the task group boundary, converting to the
     /// typed `.timeLimitExceeded` case.
     private struct _Timeout: Swift.Error {
-        let limit: Duration
+        let limit: Swift.Duration
     }
 
     // WHY: addTask requires `@escaping`; @Sendable closure parameters are
@@ -89,7 +89,7 @@ extension Test.Trait.Scope.Provider {
     ///   our typed `Error` enum.
     @Sendable
     private static func _withTimeout(
-        _ timeout: Duration,
+        _ timeout: Swift.Duration,
         operation: @escaping @Sendable () async throws(Error) -> Void
     ) async throws(Error) {
         do {

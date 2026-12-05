@@ -5,8 +5,8 @@
         /// Formats this diff result with a prefix message.
         func message(prefix: Swift.String) -> Swift.String {
             var result = prefix + "\n" + summary
-            if let unifiedDiff {
-                result += "\n\n\(unifiedDiff)"
+            if let unified {
+                result += "\n\n\(unified)"
             }
             return result
         }

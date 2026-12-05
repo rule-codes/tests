@@ -29,16 +29,16 @@ extension Tests.History.Storage {
         testID: Test.ID,
         fingerprint: Swift.String
     ) -> File.Path {
-        var result = root / File.Path.Component(stringLiteral: "\(testID.module)")
+        var result = root / File.Path.Component(unchecked: "\(testID.module)")
 
         if let suite = testID.suite {
             for component in suite.split(separator: ".") {
                 // swiftlint:disable:next shorthand_operator
-                result = result / File.Path.Component(stringLiteral: "\(component)")
+                result = result / File.Path.Component(unchecked: "\(component)")
             }
         }
 
-        return result / File.Path.Component(stringLiteral: "\(testID.name)") / File.Path.Component(stringLiteral: "\(fingerprint).jsonl")
+        return result / File.Path.Component(unchecked: "\(testID.name)") / File.Path.Component(unchecked: "\(fingerprint).jsonl")
     }
 
 }
@@ -96,7 +96,7 @@ extension Tests.History.Storage {
         }
 
         let json = Tests.History.Record.serialize(record)
-        let bytes = json.serialize(pretty: false, as: [UInt8].self)
+        let bytes = json.serialize(layout: .compacted, as: [UInt8].self)
         let line = Swift.String(decoding: bytes, as: UTF8.self) + "\n"
 
         do throws(File.System.Write.Append.Error) {
@@ -140,7 +140,7 @@ extension Tests.History.Storage {
         var lines: [Swift.String] = []
         for record in kept {
             let json = Tests.History.Record.serialize(record)
-            let bytes = json.serialize(pretty: false, as: [UInt8].self)
+            let bytes = json.serialize(layout: .compacted, as: [UInt8].self)
             lines.append(Swift.String(decoding: bytes, as: UTF8.self))
         }
         let content = lines.joined(separator: "\n") + "\n"

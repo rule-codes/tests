@@ -59,12 +59,7 @@ extension Test.Reporter {
 
             do {
                 let descriptor = try Path.scope(_path) { pathView in
-                    try Kernel.File.Open.open(
-                        path: pathView,
-                        mode: .write,
-                        options: [.create, .truncate],
-                        permissions: .standard
-                    )
+                    try Kernel.File.Open.open(path: pathView, mode: .write, permissions: .standard, options: [.create, .truncate])
                 }
                 var remaining = lines[...]
                 while !remaining.isEmpty {
@@ -79,10 +74,10 @@ extension Test.Reporter {
 
         private static func record(for event: Test.Event) -> JSON? {
             switch event.kind {
-            case .runStarted:
+            case .run.started:
                 return envelope("runStarted")
 
-            case .testStarted:
+            case .test.started:
                 return envelope(
                     "testStarted",
                     payload: .object(
@@ -90,7 +85,7 @@ extension Test.Reporter {
                     )
                 )
 
-            case .testEnded:
+            case .test.ended:
                 var fields = testFields(event)
                 if let result = event.result {
                     fields.append(("result", .string("\(result)")))
@@ -100,10 +95,10 @@ extension Test.Reporter {
                 }
                 return envelope("testEnded", payload: .object(fields))
 
-            case .testSkipped:
+            case .test.skipped:
                 var fields = testFields(event)
                 if let reason = event.reason {
-                    fields.append(("reason", .string(reason.plainText)))
+                    fields.append(("reason", .string(reason.plain)))
                 }
                 return envelope("testSkipped", payload: .object(fields))
 
@@ -112,25 +107,25 @@ extension Test.Reporter {
                     return nil
                 }
                 var fields = testFields(event)
-                fields.append(("expression", .string(expectation.expression.sourceCode)))
+                fields.append(("expression", .string(expectation.expression.code)))
                 let loc = expectation.expression.sourceLocation
                 fields.append(
                     (
                         "source_location",
                         .object([
-                            ("fileID", .string(loc.fileID)),
+                            ("fileID", .string(loc.file.id)),
                             ("line", .number(Swift.Int(loc.line.underlying))),
                             ("column", .number(Swift.Int(loc.column.underlying.rawValue))),
                         ])
                     )
                 )
                 if let failure = expectation.failure {
-                    fields.append(("message", .string(failure.message.plainText)))
+                    fields.append(("message", .string(failure.message.plain)))
                     if let expected = failure.expected {
-                        fields.append(("expected", .string(expected.stringValue)))
+                        fields.append(("expected", .string(expected.string)))
                     }
                     if let actual = failure.actual {
-                        fields.append(("actual", .string(actual.stringValue)))
+                        fields.append(("actual", .string(actual.string)))
                     }
                 }
                 return envelope("expectationFailed", payload: .object(fields))
@@ -144,7 +139,7 @@ extension Test.Reporter {
                         (
                             "source_location",
                             .object([
-                                ("fileID", .string(loc.fileID)),
+                                ("fileID", .string(loc.file.id)),
                                 ("line", .number(Swift.Int(loc.line.underlying))),
                                 ("column", .number(Swift.Int(loc.column.underlying.rawValue))),
                             ])
@@ -153,7 +148,7 @@ extension Test.Reporter {
                 }
                 return envelope("issueRecorded", payload: .object(fields))
 
-            case .runEnded:
+            case .run.ended:
                 var fields: [(Swift.String, JSON)] = []
                 if let elapsed = event.elapsed {
                     fields.append(("elapsed_seconds", .number(elapsed.in.seconds)))

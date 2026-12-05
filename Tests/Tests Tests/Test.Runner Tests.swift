@@ -93,7 +93,7 @@ extension Test::Test.Runner.Test.Expectations {
             id: .stub("snapshotScope"),
             modifiers: [
                 .snapshots(
-                    configuration: .init(recording: .all, subdirectory: File.Path.Component("Sub"))
+                    configuration: .init(recording: .all, subdirectory: File.Path.Component(unchecked: "Sub"))
                 )
             ]
         ) {

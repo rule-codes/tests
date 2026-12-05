@@ -47,7 +47,7 @@ extension Test.Reporter {
 
         func finish() async {
             let events = _events.withLock { $0 }
-            let bytes = Array((Test.Reporter.jsonDocument(for: events).serialize(pretty: true) + "\n").utf8)
+            let bytes = Array((Test.Reporter.jsonDocument(for: events).serialize(layout: .indented) + "\n").utf8)
 
             if let path = outputPath {
                 write(to: path, bytes: bytes)
@@ -59,12 +59,7 @@ extension Test.Reporter {
         private func write(to path: Swift.String, bytes: [UInt8]) {
             do {
                 let descriptor = try Path.scope(path) { pathView in
-                    try Kernel.File.Open.open(
-                        path: pathView,
-                        mode: .write,
-                        options: [.create, .truncate],
-                        permissions: .standard
-                    )
+                    try Kernel.File.Open.open(path: pathView, mode: .write, permissions: .standard, options: [.create, .truncate])
                 }
                 var remaining = bytes[...]
                 while !remaining.isEmpty {

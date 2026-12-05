@@ -4,10 +4,10 @@ extension Test.Trait {
 }
 
 extension Test.Trait.Timeout: Witness.Key {
-    public typealias Value = Duration?
+    public typealias Value = Swift.Duration?
 
     @inlinable
-    public static var liveValue: Duration? { nil }
+    public static var liveValue: Swift.Duration? { nil }
 }
 
 extension Test.Trait {

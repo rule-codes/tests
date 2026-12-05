@@ -1,5 +1,5 @@
 public import Cardinal
-public import Time
+import Time
 
 extension Tests.History {
     /// Cross-run trend analysis computed from historical records.
@@ -57,7 +57,7 @@ extension Tests.History.Analysis {
 
         let sorted = records.sorted { $0.timestamp < $1.timestamp }
         let values = sorted.map { $0.value }
-        let trend = Test.Benchmark.Trend.mannKendall(values)
+        let trend = Test.Benchmark.Trend.init(mannKendall: values)
 
         guard let earliest = sorted.first?.value, let latest = sorted.last?.value else {
             return nil

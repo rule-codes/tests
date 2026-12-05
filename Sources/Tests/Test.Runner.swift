@@ -1,6 +1,6 @@
 import Dependency
 import JSON
-import Kernel_Clock
+import Kernel
 import Standard_Library_Extensions
 import Tree_Keyed
 
@@ -82,7 +82,7 @@ extension Test.Runner {
 
         let startTime = Clock::Clock.Continuous.now
 
-        await sender.send(Test.Event(kind: .runStarted, elapsed: .zero))
+        await sender.send(Test.Event(kind: .run.started, elapsed: .zero))
         await sender.send(Test.Event(kind: .planCreated, elapsed: elapsed(since: startTime)))
 
         await sender.send(
@@ -106,7 +106,7 @@ extension Test.Runner {
                 Counters()
             }
 
-        await sender.send(Test.Event(kind: .runEnded, elapsed: elapsed(since: startTime)))
+        await sender.send(Test.Event(kind: .run.ended, elapsed: elapsed(since: startTime)))
 
         let diagnostics = Tests.Diagnostic.Collector.shared.drain()
         for diagnostic in diagnostics {
@@ -186,7 +186,7 @@ extension Test.Runner {
                 await sender.send(
                     Test.Event(
                         id: node.id,
-                        kind: .testSkipped,
+                        kind: .test.skipped,
                         elapsed: elapsed(since: startTime),
                         reason: reason(disabled: traits)
                     )
@@ -198,7 +198,7 @@ extension Test.Runner {
                 await sender.send(
                     Test.Event(
                         id: node.id,
-                        kind: .testStarted,
+                        kind: .test.started,
                         elapsed: elapsed(since: startTime)
                     )
                 )
@@ -215,7 +215,7 @@ extension Test.Runner {
                 await sender.send(
                     Test.Event(
                         id: node.id,
-                        kind: .testEnded,
+                        kind: .test.ended,
                         elapsed: elapsed(since: startTime),
                         result: counters.failed > 0 ? .failed : .passed
                     )
@@ -352,7 +352,7 @@ extension Test.Runner {
         await sender.send(
             Test.Event(
                 id: node.id,
-                kind: .testStarted,
+                kind: .test.started,
                 elapsed: elapsed(since: startTime)
             )
         )
@@ -440,7 +440,7 @@ extension Test.Runner {
         await sender.send(
             Test.Event(
                 id: node.id,
-                kind: .testEnded,
+                kind: .test.ended,
                 elapsed: elapsed(since: startTime),
                 result: testResult
             )

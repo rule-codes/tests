@@ -25,7 +25,7 @@
                 directory: directory,
                 subdirectory: subdirectory
             )
-            let actualBytes = strategy.diffing.toBytes(actual)
+            let actualBytes = strategy.diffing.serialize(actual)
             let referenceBytes = reference(at: snapshotPath)
             let pathString = Swift.String("\(snapshotPath)")
 
@@ -41,7 +41,7 @@
             func compare(_ reference: [Byte]) -> Swift.String? {
                 if reference == actualBytes { return nil }
 
-                guard let referenceFormat = strategy.diffing.fromBytes(reference) else {
+                guard let referenceFormat = strategy.diffing.parse(reference) else {
                     return "Failed to deserialize reference snapshot at: \(pathString)"
                 }
 

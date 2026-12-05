@@ -79,7 +79,7 @@ extension Tests.Complexity.Baseline {
         key: Swift.String
     ) -> File.Path {
         let baseRoot = root ?? Tests.Baseline.Storage.root()
-        return baseRoot / "complexity" / File.Path.Component(stringLiteral: "\(key).json")
+        return baseRoot / "complexity" / File.Path.Component(unchecked: "\(key).json")
     }
 
     /// Loads a stored complexity baseline, or `nil` if none exists.
@@ -115,7 +115,7 @@ extension Tests.Complexity.Baseline {
             }
         }
 
-        let content = jsonString(pretty: true)
+        let content = json.serialize(layout: .indented)
         do throws(File.System.Write.Atomic.Error) {
             try File(path).write.atomic(content)
         } catch {

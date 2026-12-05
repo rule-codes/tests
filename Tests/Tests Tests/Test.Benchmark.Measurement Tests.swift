@@ -39,7 +39,7 @@ extension Test::Test.Benchmark.Measurement.Test.Unit {
         let measurement = Test::Test.Benchmark.Measurement(durations: [
             .seconds(5), .seconds(5), .seconds(5),
         ])
-        #expect(measurement.standardDeviation == .zero)
+        #expect(measurement.deviation.standard == .zero)
     }
 }
 
@@ -53,7 +53,7 @@ extension Test::Test.Benchmark.Measurement.Test.`Edge Case` {
         #expect(measurement.max == .zero)
         #expect(measurement.median == .zero)
         #expect(measurement.mean == .zero)
-        #expect(measurement.standardDeviation == .zero)
+        #expect(measurement.deviation.standard == .zero)
     }
 
     @Test
@@ -65,6 +65,6 @@ extension Test::Test.Benchmark.Measurement.Test.`Edge Case` {
         #expect(measurement.max == .milliseconds(42))
         #expect(measurement.median == .milliseconds(42))
         #expect(measurement.mean == .milliseconds(42))
-        #expect(measurement.standardDeviation == .zero)
+        #expect(measurement.deviation.standard == .zero)
     }
 }

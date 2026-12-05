@@ -45,7 +45,7 @@ extension Test.Snapshot.Strategy where Value: JSON.Serializable & Sendable, Form
             pathExtension: "json",
             diffing: .json(sortKeys: sortKeys, pretty: pretty),
             snapshot: { value in
-                value.jsonString(pretty: pretty, sortKeys: sortKeys)
+                value.json.serialize(layout: pretty ? .indented : .compacted, keys: sortKeys ? .sorted : .preserved)
             }
         )
     }
@@ -77,7 +77,7 @@ extension Test.Snapshot.Strategy where Value == JSON, Format == Swift.String {
             pathExtension: "json",
             diffing: .json(sortKeys: sortKeys, pretty: pretty),
             snapshot: { json in
-                json.serialize(pretty: pretty, sortKeys: sortKeys)
+                json.serialize(layout: pretty ? .indented : .compacted, keys: sortKeys ? .sorted : .preserved)
             }
         )
     }

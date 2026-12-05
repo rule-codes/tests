@@ -1,6 +1,6 @@
 public import Cardinal
-import Kernel_Clock
-public import Time
+import Kernel
+import Time
 
 /// Namespace for performance testing utilities integrated with Swift Testing.
 public enum Tests {}

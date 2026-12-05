@@ -267,7 +267,7 @@ extension `Tests.Complexity.Baseline Tests`.Test.`JSON Round Trip` {
             rSquared: 0.9987
         )
 
-        let string = original.jsonString(pretty: true)
+        let string = original.json.serialize(layout: .indented)
         let restored = try Tests.Complexity.Baseline(jsonString: string)
 
         #expect(restored.complexity == .linear)
@@ -286,7 +286,7 @@ extension `Tests.Complexity.Baseline Tests`.Test.`JSON Round Trip` {
             rSquared: nil
         )
 
-        let string = original.jsonString(pretty: true)
+        let string = original.json.serialize(layout: .indented)
         let restored = try Tests.Complexity.Baseline(jsonString: string)
 
         #expect(restored.complexity == nil)
@@ -310,7 +310,7 @@ extension `Tests.Complexity.Baseline Tests`.Test.`JSON Round Trip` {
                 rSquared: 0.99
             )
 
-            let string = original.jsonString(pretty: true)
+            let string = original.json.serialize(layout: .indented)
             let restored = try Tests.Complexity.Baseline(jsonString: string)
 
             #expect(restored.confidence == confidence)
@@ -327,7 +327,7 @@ extension `Tests.Complexity.Baseline Tests`.Test.`JSON Round Trip` {
                 rSquared: 0.99
             )
 
-            let string = original.jsonString(pretty: true)
+            let string = original.json.serialize(layout: .indented)
             let restored = try Tests.Complexity.Baseline(jsonString: string)
 
             #expect(restored.complexity == cls)

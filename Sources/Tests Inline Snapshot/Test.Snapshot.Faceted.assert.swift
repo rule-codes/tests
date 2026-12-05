@@ -52,7 +52,7 @@
         column: Int = #column,
         function: Swift.String = #function
     ) -> Test::Test.Expectation {
-        let location = Source.Location(fileID: fileID, filePath: filePath, line: line, column: column)
+        let location = Source.Location.init(fileID: fileID, filePath: filePath, line: Text.Line.Number(UInt(line)), column: Text.Line.Column(_unchecked: Cardinal(UInt(column))))
 
         if let failure = verify(
             of: value,
@@ -105,7 +105,7 @@
         column: Int = #column,
         function: Swift.String = #function
     ) async -> Test::Test.Expectation {
-        let location = Source.Location(fileID: fileID, filePath: filePath, line: line, column: column)
+        let location = Source.Location.init(fileID: fileID, filePath: filePath, line: Text.Line.Number(UInt(line)), column: Text.Line.Column(_unchecked: Cardinal(UInt(column))))
 
         if let failure = await verify(
             of: value,

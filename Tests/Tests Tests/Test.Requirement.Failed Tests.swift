@@ -24,7 +24,7 @@ extension Test::Test.Requirement.Failed.Test.Unit {
             message: message,
             sourceLocation: location
         )
-        #expect(failed.message.plainText == "requirement not met")
+        #expect(failed.message.plain == "requirement not met")
         #expect(failed.sourceLocation.line == 42)
         #expect(failed.sourceLocation.column == 5)
     }

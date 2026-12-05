@@ -112,9 +112,8 @@ let package = Package(
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Ownership", package: "ownership"),
                 .product(name: "Dependency", package: "dependency"),
-                .product(name: "Loader", package: "kernel"),
+                .product(name: "Kernel Loader", package: "kernel"),
                 .product(name: "Kernel", package: "kernel"),
-                .product(name: "Kernel Clock", package: "kernel"),
                 .product(name: "Environment", package: "environment"),
                 .product(name: "Environment Test", package: "environment"),
                 .product(name: "Witnesses", package: "witnesses"),
@@ -182,7 +181,7 @@ let package = Package(
                 .target(name: "Tests"),
                 .target(name: "Tests Inline Snapshot"),
                 .target(name: "Tests Test Support"),
-                .product(name: "HTML Rendering Core", package: "html-render"),
+                .product(name: "HTML Render", package: "html-render"),
             ],
             // Explicit path: the nested test manifest at Tests/Package.swift makes
             // SwiftPM skip automatic target discovery under Tests/.

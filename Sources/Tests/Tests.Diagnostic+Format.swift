@@ -44,7 +44,7 @@ extension Tests.Diagnostic {
         lines.append("")
         lines.append("  Distribution:")
         lines.append(
-            "    Median: \(m.median.formatted(durationFormat))  Mean: \(m.mean.formatted(durationFormat))  StdDev: \(m.standardDeviation.formatted(durationFormat))"
+            "    Median: \(m.median.formatted(durationFormat))  Mean: \(m.mean.formatted(durationFormat))  StdDev: \(m.deviation.standard.formatted(durationFormat))"
         )
 
         if let cv = coefficientOfVariation {
@@ -221,7 +221,7 @@ extension Tests.Diagnostic {
         json.append("    \"median\": \(m.median.in.seconds),")
         json.append("    \"mean\": \(m.mean.in.seconds),")
         json.append("    \"max\": \(m.max.in.seconds),")
-        json.append("    \"stddev\": \(m.standardDeviation.in.seconds),")
+        json.append("    \"stddev\": \(m.deviation.standard.in.seconds),")
         if let cv = coefficientOfVariation {
             json.append(
                 "    \"cv\": \(cv.formatted(Formatter::Formatter.Number(fractionDigits: 2))),"

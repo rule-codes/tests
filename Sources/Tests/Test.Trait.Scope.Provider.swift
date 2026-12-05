@@ -2,7 +2,6 @@ import Dependency
 import File_System
 import IO_Kernel
 import Kernel
-import Kernel_Clock
 import Memory_Mapping
 import Thread_Pool
 public import Witness
@@ -181,9 +180,9 @@ extension Test.Trait.Scope.Provider {
         }
 
         let cv = measurement.coefficientOfVariation
-        let mad = measurement.medianAbsoluteDeviation
-        let outliers = measurement.outlierCount().map { Cardinal(UInt(clamping: $0)) }
-        let trend = Test.Benchmark.Trend.mannKendall(measurement.durations)
+        let mad = measurement.deviation.medianAbsolute
+        let outliers = measurement.outliers()
+        let trend = Test.Benchmark.Trend.init(mannKendall: measurement.durations)
 
         let metricValue = config.evaluation.metric.extract(from: measurement)
         let exceeded = config.evaluation.threshold.map { metricValue > $0 } ?? false

@@ -1,6 +1,6 @@
 #if SwiftSyntax
     import File_System
-    import HTML_Rendering_Core
+    import HTML_Render
     import Testing
     import Tests_Inline_Snapshot
     import Tests_Test_Support
@@ -170,7 +170,7 @@
         @Test
         func `a non-String file-backed snapshot is stored under the configured subdirectory`() {
             let filePath = "/tmp/swift-tests-unit/SnapshotSubdirectory.swift"
-            let subdirectory = File.Path.Component("Configured")
+            let subdirectory = File.Path.Component(unchecked: "Configured")
             let collector = Test::Test.Expectation.Collector()
             Test::Test.Expectation.Collector.with(collector) {
                 _ = Test::Test.Snapshot.with(.init(recording: .all, subdirectory: subdirectory)) {

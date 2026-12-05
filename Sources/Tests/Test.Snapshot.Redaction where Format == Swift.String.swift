@@ -109,7 +109,7 @@ private func _redactJSON(
         return jsonString
     }
     let modified = _replaceAtPath(value, path: path[...], replacement: replacement)
-    return JSON(modified).serialize(pretty: true, sortKeys: true)
+    return JSON(modified).serialize(layout: .indented, keys: .sorted)
 }
 
 /// Parses a JSON string, applies a dynamic path-based replacement, and re-serializes.
@@ -125,7 +125,7 @@ private func _redactJSON(
         return jsonString
     }
     let modified = _replaceAtPathDynamic(value, path: path[...], replacement: dynamicReplacement)
-    return JSON(modified).serialize(pretty: true, sortKeys: true)
+    return JSON(modified).serialize(layout: .indented, keys: .sorted)
 }
 
 /// Parses a JSON string, applies glob-based replacement, and re-serializes.
@@ -141,7 +141,7 @@ private func _redactJSONGlob(
         return jsonString
     }
     let modified = _replaceGlob(value, pattern: pattern[...], replacement: .string(replacement))
-    return JSON(modified).serialize(pretty: true, sortKeys: true)
+    return JSON(modified).serialize(layout: .indented, keys: .sorted)
 }
 
 /// Creates a new Object with one key's value replaced.

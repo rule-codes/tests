@@ -1,8 +1,8 @@
 public import Cardinal
 import Formatter
-import Kernel_Clock
+import Kernel
 public import Test
-public import Time
+import Time
 
 private let durationFormat = Formatter::Formatter.Duration(numeric: Formatter::Formatter.Number())
 
@@ -137,7 +137,7 @@ extension Test.Benchmark {
                p95:        \(measurement.p95.formatted(durationFormat))
                p99:        \(measurement.p99.formatted(durationFormat))
                Max:        \(measurement.max.formatted(durationFormat))
-               StdDev:     \(measurement.standardDeviation.formatted(durationFormat))
+               StdDev:     \(measurement.deviation.standard.formatted(durationFormat))
             """
         )
     }

@@ -37,8 +37,8 @@ extension Test.Snapshot.Diffing where Format == Swift.String {
         pretty: Bool = true
     ) -> Self {
         Self(
-            toBytes: { $0.utf8.map(Byte.init(bitPattern:)) },
-            fromBytes: { Swift.String(decoding: $0.map(\.bitPattern), as: UTF8.self) },
+            serialize: { $0.utf8.map(Byte.init(bitPattern:)) },
+            parse: { Swift.String(decoding: $0.map(\.bitPattern), as: UTF8.self) },
             diff: { old, new in
                 let oldValue: IETF.RFC.`8259`.Value
                 let newValue: IETF.RFC.`8259`.Value

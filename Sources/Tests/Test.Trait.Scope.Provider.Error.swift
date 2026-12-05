@@ -5,7 +5,7 @@ extension Test.Trait.Scope.Provider {
         case bodyFailed(Test.Body.Error)
 
         /// Test exceeded its configured time limit.
-        case timeLimitExceeded(limit: Duration)
+        case timeLimitExceeded(limit: Swift.Duration)
 
         /// A benchmark operation failed.
         case benchmarkFailed(Test.Benchmark.Error)

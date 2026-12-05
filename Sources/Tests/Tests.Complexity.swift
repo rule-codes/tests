@@ -1,5 +1,5 @@
 public import Cardinal
-import Kernel_Clock
+import Kernel
 import Test
 
 extension Tests {

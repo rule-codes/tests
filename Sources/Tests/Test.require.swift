@@ -37,16 +37,11 @@ public func require(
     column: Int = #column
 ) throws(Test.Requirement.Failed) {
     let holds = condition()
-    let location = Source.Location(
-        fileID: fileID,
-        filePath: filePath,
-        line: line,
-        column: column
-    )
+    let location = Source.Location.init(fileID: fileID, filePath: filePath, line: Text.Line.Number(UInt(line)), column: Text.Line.Column(_unchecked: Cardinal(UInt(column))))
 
     let expression = Test.Expression(
         id: _nextExpressionID(),
-        sourceCode: "\(holds)",
+        code: "\(holds)",
         sourceLocation: location
     )
     let expectationID = _nextExpectationID()
@@ -99,16 +94,11 @@ public func require<T>(
     line: Int = #line,
     column: Int = #column
 ) throws(Test.Requirement.Failed) -> T {
-    let location = Source.Location(
-        fileID: fileID,
-        filePath: filePath,
-        line: line,
-        column: column
-    )
+    let location = Source.Location.init(fileID: fileID, filePath: filePath, line: Text.Line.Number(UInt(line)), column: Text.Line.Column(_unchecked: Cardinal(UInt(column))))
 
     let expression = Test.Expression(
         id: _nextExpressionID(),
-        sourceCode: "require(\(T.self)?)",
+        code: "require(\(T.self)?)",
         sourceLocation: location
     )
     let expectationID = _nextExpectationID()
@@ -164,16 +154,11 @@ public func require<T: Equatable>(
     line: Int = #line,
     column: Int = #column
 ) throws(Test.Requirement.Failed) {
-    let location = Source.Location(
-        fileID: fileID,
-        filePath: filePath,
-        line: line,
-        column: column
-    )
+    let location = Source.Location.init(fileID: fileID, filePath: filePath, line: Text.Line.Number(UInt(line)), column: Text.Line.Column(_unchecked: Cardinal(UInt(column))))
 
     let expression = Test.Expression(
         id: _nextExpressionID(),
-        sourceCode: "lhs == rhs",
+        code: "lhs == rhs",
         sourceLocation: location,
         values: [
             .init(capturing: lhs, label: "lhs"),

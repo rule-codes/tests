@@ -1,7 +1,7 @@
 import Console
 import Formatter
 public import Sample
-public import Time
+import Time
 
 extension Tests {
     /// Performance comparison report between current and baseline measurements.

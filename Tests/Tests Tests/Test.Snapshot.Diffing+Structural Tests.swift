@@ -164,15 +164,15 @@ extension `Test.Snapshot.Diffing+Structural Tests`.Integration {
     @Test func `structuralJSON strategy captures JSON string`() {
         let strategy = Test::Test.Snapshot.Strategy<Swift.String, Swift.String>
             .structural
-        let captured = strategy.syncSnapshot!("raw input")
+        let captured = strategy.synchronous!("raw input")
         #expect(!captured.isEmpty)
     }
 
     @Test func `structuralJSON diffing serializes to bytes and back`() {
         let diffing = Test::Test.Snapshot.Diffing<Swift.String>.json
         let original = #"{"key":"value"}"#
-        let bytes = diffing.toBytes(original)
-        let roundtripped = diffing.fromBytes(bytes)
+        let bytes = diffing.serialize(original)
+        let roundtripped = diffing.parse(bytes)
         #expect(roundtripped == original)
     }
 }

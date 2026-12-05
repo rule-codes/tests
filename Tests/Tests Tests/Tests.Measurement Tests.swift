@@ -80,7 +80,7 @@ extension Test::Test.Benchmark.Measurement.Test.Unit {
         let measurement = Test::Test.Benchmark.Measurement(durations: [
             .seconds(5), .seconds(5), .seconds(5),
         ])
-        #expect(measurement.standardDeviation == .zero)
+        #expect(measurement.deviation.standard == .zero)
     }
 
     @Test
@@ -112,7 +112,7 @@ extension Test::Test.Benchmark.Measurement.Test.`Edge Case` {
         #expect(measurement.p95 == .zero)
         #expect(measurement.p99 == .zero)
         #expect(measurement.p999 == .zero)
-        #expect(measurement.standardDeviation == .zero)
+        #expect(measurement.deviation.standard == .zero)
     }
 
     @Test
@@ -127,7 +127,7 @@ extension Test::Test.Benchmark.Measurement.Test.`Edge Case` {
     @Test
     func `standardDeviation returns zero for single element`() {
         let measurement = Test::Test.Benchmark.Measurement(durations: [.seconds(1)])
-        #expect(measurement.standardDeviation == .zero)
+        #expect(measurement.deviation.standard == .zero)
     }
 
     @Test

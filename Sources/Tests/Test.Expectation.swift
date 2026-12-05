@@ -42,7 +42,7 @@ extension Test.Expectation {
     ) -> Self {
         let expression = Test.Expression(
             id: _nextExpressionID(),
-            sourceCode: sourceCode,
+            code: sourceCode,
             sourceLocation: location
         )
         return Self(
@@ -66,7 +66,7 @@ extension Test.Expectation {
     ) -> Self {
         let expression = Test.Expression(
             id: _nextExpressionID(),
-            sourceCode: sourceCode,
+            code: sourceCode,
             sourceLocation: location
         )
         return Self(
