@@ -86,7 +86,7 @@ let package = Package(
             url: "https://github.com/rule-codes/html-render",
             branch: "main"
         ),
-        .package(url: "https://github.com/rule-codes/iec-80000-13", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iec-80000-13", branch: "main", traits: ["Formatter"]),
         .package(url: "https://github.com/swiftlang/swift-syntax.git", "604.0.0"..<"605.0.0"),
         .package(url: "https://github.com/rule-codes/buffer", branch: "main", traits: ["Linear", "Ring", "Sharing"]),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
