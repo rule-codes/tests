@@ -17,7 +17,7 @@ extension `Tests.Baseline.Storage Tests`.Test.Unit {
     @Test
     func `path includes module and name`() {
         let root = File.Path(stringLiteral: "/baselines")
-        let id = Tests_Core.Test.ID.stub("myTest", module: "MyModule")
+        let id = Test::Test.ID.stub("myTest", module: "MyModule")
 
         let path = Tests.Baseline.Storage.path(
             root: root,
@@ -34,7 +34,7 @@ extension `Tests.Baseline.Storage Tests`.Test.Unit {
     @Test
     func `path includes suite when present`() {
         let root = File.Path(stringLiteral: "/baselines")
-        let id = Tests_Core.Test.ID.stub("myTest", module: "Mod", suite: "MySuite")
+        let id = Test::Test.ID.stub("myTest", module: "Mod", suite: "MySuite")
 
         let path = Tests.Baseline.Storage.path(root: root, testID: id, fingerprint: "fp")
 
@@ -44,7 +44,7 @@ extension `Tests.Baseline.Storage Tests`.Test.Unit {
     @Test
     func `path splits nested suite into components`() {
         let root = File.Path(stringLiteral: "/baselines")
-        let id = Tests_Core.Test.ID.stub("myTest", module: "M", suite: "Outer.Inner")
+        let id = Test::Test.ID.stub("myTest", module: "M", suite: "Outer.Inner")
 
         let path = Tests.Baseline.Storage.path(root: root, testID: id, fingerprint: "fp")
         let str = Swift.String(path)
@@ -56,7 +56,7 @@ extension `Tests.Baseline.Storage Tests`.Test.Unit {
     @Test
     func `path uses fingerprint as json filename`() {
         let root = File.Path(stringLiteral: "/base")
-        let id = Tests_Core.Test.ID.stub("t", module: "M")
+        let id = Test::Test.ID.stub("t", module: "M")
 
         let path = Tests.Baseline.Storage.path(
             root: root,
@@ -108,8 +108,8 @@ extension `Tests.Baseline.Storage Tests`.Test.`Edge Case` {
     @Test
     func `path omits suite directory when nil`() {
         let root = File.Path(stringLiteral: "/baselines")
-        let noSuite = Tests_Core.Test.ID.stub("test", module: "Mod")
-        let withSuite = Tests_Core.Test.ID.stub("test", module: "Mod", suite: "S")
+        let noSuite = Test::Test.ID.stub("test", module: "Mod")
+        let withSuite = Test::Test.ID.stub("test", module: "Mod", suite: "S")
 
         let path1 = Tests.Baseline.Storage.path(root: root, testID: noSuite, fingerprint: "fp")
         let path2 = Tests.Baseline.Storage.path(root: root, testID: withSuite, fingerprint: "fp")
@@ -120,7 +120,7 @@ extension `Tests.Baseline.Storage Tests`.Test.`Edge Case` {
     @Test
     func `path uses test ID components directly`() {
         let root = File.Path(stringLiteral: "/baselines")
-        let id = Tests_Core.Test.ID.stub("testLogin", module: "AuthModule", suite: "AuthSuite")
+        let id = Test::Test.ID.stub("testLogin", module: "AuthModule", suite: "AuthSuite")
 
         let path = Tests.Baseline.Storage.path(root: root, testID: id, fingerprint: "fp")
         let str = Swift.String(path)

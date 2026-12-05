@@ -2,7 +2,7 @@ import JSON
 import Testing
 import Tests_Test_Support
 
-@testable import Tests_Reporter
+@testable import Tests
 
 enum `Test.Reporter.JSON Tests` {}
 
@@ -24,7 +24,7 @@ extension `Test.Reporter.JSON Tests`.Test.Unit {
             kind: .testEnded,
             result: .passed
         )
-        let document = Tests_Core.Test.Reporter.jsonDocument(for: [event])
+        let document = Test::Test.Reporter.jsonDocument(for: [event])
         let text = document.serialize(pretty: true)
 
         #expect(try JSON.parse(text) == document)
@@ -34,7 +34,7 @@ extension `Test.Reporter.JSON Tests`.Test.Unit {
     @Test
     func `elapsed nanoseconds include whole seconds`() {
         let event = Test::Test.Event(kind: .runEnded, elapsed: .milliseconds(2500))
-        let record = Tests_Core.Test.Reporter.jsonRecord(for: event)
+        let record = Test::Test.Reporter.jsonRecord(for: event)
 
         #expect(record.serialize().contains(#""elapsed_ns":2500000000"#))
     }

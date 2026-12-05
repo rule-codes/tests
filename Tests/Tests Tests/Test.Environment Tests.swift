@@ -19,11 +19,11 @@ extension Test::Test.Environment.Test.Capture {
         // source type must be qualified from the module root.
         let env = Test::Test.Environment.capture()
         #expect(!env.architecture.isEmpty)
-        #expect(env.physicalCPUCount > 0)
-        #expect(env.logicalCPUCount > 0)
+        #expect(env.processors.physical > 0)
+        #expect(env.processors.logical > 0)
         #expect(env.memoryBytes > 0)
-        #expect(!env.osVersion.isEmpty)
-        #expect(!env.swiftVersion.isEmpty)
+        #expect(!env.version.system.isEmpty)
+        #expect(!env.version.swift.isEmpty)
     }
 
     @Test

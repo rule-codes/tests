@@ -17,7 +17,7 @@ extension `Tests.History.Record Tests` {
 extension `Tests.History.Record Tests`.Test.Unit {
     @Test
     func `serialize roundtrip preserves all fields`() throws {
-        let id = Tests_Core.Test.ID.stub("benchTest", module: "MyModule", suite: "MySuite")
+        let id = Test::Test.ID.stub("benchTest", module: "MyModule", suite: "MySuite")
         let measurement = Test::Test.Benchmark.Measurement(durations: [
             .milliseconds(10), .milliseconds(12), .milliseconds(11),
         ])
@@ -31,11 +31,11 @@ extension `Tests.History.Record Tests`.Test.Unit {
             ),
             testID: id,
             metric: .median,
-            metricValue: .milliseconds(11),
+            value: .milliseconds(11),
             measurement: measurement,
             environment: environment,
             coefficientOfVariation: 3.2,
-            outlierCount: 0
+            outliers: 0
         )
 
         let json = Tests.History.Record.serialize(original)
@@ -54,12 +54,12 @@ extension `Tests.History.Record Tests`.Test.Unit {
         #expect(roundtripped.testID.name == "benchTest")
         #expect(roundtripped.measurement.durations.count == 3)
         #expect(roundtripped.coefficientOfVariation == 3.2)
-        #expect(roundtripped.outlierCount == 0)
+        #expect(roundtripped.outliers == 0)
     }
 
     @Test
     func `serialize roundtrip preserves metric value`() throws {
-        let id = Tests_Core.Test.ID.stub("t", module: "M")
+        let id = Test::Test.ID.stub("t", module: "M")
         let measurement = Test::Test.Benchmark.Measurement(durations: [
             .milliseconds(50)
         ])
@@ -69,23 +69,23 @@ extension `Tests.History.Record Tests`.Test.Unit {
             timestamp: Time::Time.Instant(secondsSinceUnixEpoch: 1_710_100_000),
             testID: id,
             metric: .p95,
-            metricValue: .milliseconds(50),
+            value: .milliseconds(50),
             measurement: measurement,
             environment: environment,
             coefficientOfVariation: nil,
-            outlierCount: nil
+            outliers: nil
         )
 
         let json = Tests.History.Record.serialize(original)
         let roundtripped = try Tests.History.Record.deserialize(json)
 
-        let diff = abs(roundtripped.metricValue.in.seconds - 0.050)
+        let diff = abs(roundtripped.value.in.seconds - 0.050)
         #expect(diff < 0.000001)
     }
 
     @Test
     func `all metric cases roundtrip`() throws {
-        let id = Tests_Core.Test.ID.stub("t", module: "M")
+        let id = Test::Test.ID.stub("t", module: "M")
         let measurement = Test::Test.Benchmark.Measurement(durations: [.seconds(1)])
         let environment = Test::Test.Environment.capture()
 
@@ -98,11 +98,11 @@ extension `Tests.History.Record Tests`.Test.Unit {
                 timestamp: Time::Time.Instant(secondsSinceUnixEpoch: 1),
                 testID: id,
                 metric: metric,
-                metricValue: .seconds(1),
+                value: .seconds(1),
                 measurement: measurement,
                 environment: environment,
                 coefficientOfVariation: nil,
-                outlierCount: nil
+                outliers: nil
             )
 
             let json = Tests.History.Record.serialize(record)
@@ -121,7 +121,7 @@ extension `Tests.History.Record Tests`.Test.Unit {
 extension `Tests.History.Record Tests`.Test.`Edge Case` {
     @Test
     func `roundtrip with nil suite`() throws {
-        let id = Tests_Core.Test.ID.stub("t", module: "M")
+        let id = Test::Test.ID.stub("t", module: "M")
         let measurement = Test::Test.Benchmark.Measurement(durations: [.seconds(1)])
         let environment = Test::Test.Environment.capture()
 
@@ -129,11 +129,11 @@ extension `Tests.History.Record Tests`.Test.`Edge Case` {
             timestamp: Time::Time.Instant(secondsSinceUnixEpoch: 1),
             testID: id,
             metric: .median,
-            metricValue: .seconds(1),
+            value: .seconds(1),
             measurement: measurement,
             environment: environment,
             coefficientOfVariation: nil,
-            outlierCount: nil
+            outliers: nil
         )
 
         let json = Tests.History.Record.serialize(record)
@@ -144,7 +144,7 @@ extension `Tests.History.Record Tests`.Test.`Edge Case` {
 
     @Test
     func `roundtrip with nil optional fields`() throws {
-        let id = Tests_Core.Test.ID.stub("t", module: "M")
+        let id = Test::Test.ID.stub("t", module: "M")
         let measurement = Test::Test.Benchmark.Measurement(durations: [.seconds(1)])
         let environment = Test::Test.Environment.capture()
 
@@ -152,17 +152,17 @@ extension `Tests.History.Record Tests`.Test.`Edge Case` {
             timestamp: Time::Time.Instant(secondsSinceUnixEpoch: 1),
             testID: id,
             metric: .median,
-            metricValue: .seconds(1),
+            value: .seconds(1),
             measurement: measurement,
             environment: environment,
             coefficientOfVariation: nil,
-            outlierCount: nil
+            outliers: nil
         )
 
         let json = Tests.History.Record.serialize(record)
         let roundtripped = try Tests.History.Record.deserialize(json)
 
         #expect(roundtripped.coefficientOfVariation == nil)
-        #expect(roundtripped.outlierCount == nil)
+        #expect(roundtripped.outliers == nil)
     }
 }

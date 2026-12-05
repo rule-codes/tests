@@ -22,14 +22,13 @@ extension `Tests.Diagnostic Tests`.Test.Format {
         let environment = Test::Test.Environment.capture()
 
         return Tests.Diagnostic(
-            testName: "example test",
-            qualifiedName: "TestModule.ExampleSuite.example test",
+            name: .init(test: "example test", qualified: "TestModule.ExampleSuite.example test"),
             metric: .median,
             measurement: measurement,
             environment: environment,
             coefficientOfVariation: measurement.coefficientOfVariation,
             medianAbsoluteDeviation: measurement.medianAbsoluteDeviation,
-            outlierCount: measurement.outlierCount(),
+            outliers: measurement.outlierCount().map { Cardinal(UInt(clamping: $0)) },
             trend: Test::Test.Benchmark.Trend.mannKendall(durations),
             threshold: exceeded ? .seconds(5) : nil,
             exceedanceFactor: exceeded ? 3.0 : nil,
@@ -73,7 +72,7 @@ extension `Tests.Diagnostic Tests`.Test.Format {
     @Test
     func `json Block Has Delimiters`() {
         let diag = Self.makeDiagnostic()
-        let json = diag.jsonBlock()
+        let json = diag.json()
         #expect(json.contains("<!-- PERFORMANCE_DIAGNOSTIC_BEGIN -->"))
         #expect(json.contains("<!-- PERFORMANCE_DIAGNOSTIC_END -->"))
     }
@@ -81,7 +80,7 @@ extension `Tests.Diagnostic Tests`.Test.Format {
     @Test
     func `json Block Contains Environment`() {
         let diag = Self.makeDiagnostic()
-        let json = diag.jsonBlock()
+        let json = diag.json()
         #expect(json.contains("\"arch\":"))
         #expect(json.contains("\"feature_flags\":"))
     }

@@ -1,6 +1,6 @@
 import Testing
 import Tests_Test_Support
-public import Text
+import Text
 
 extension Test::Test.Requirement.Failed {
     @Suite

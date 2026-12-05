@@ -20,11 +20,11 @@ extension Test::Test.Environment.Test.JSON {
         let roundtripped = try Test::Test.Environment.deserialize(json)
 
         #expect(roundtripped.architecture == original.architecture)
-        #expect(roundtripped.physicalCPUCount == original.physicalCPUCount)
-        #expect(roundtripped.logicalCPUCount == original.logicalCPUCount)
+        #expect(roundtripped.processors.physical == original.processors.physical)
+        #expect(roundtripped.processors.logical == original.processors.logical)
         #expect(roundtripped.memoryBytes == original.memoryBytes)
-        #expect(roundtripped.osVersion == original.osVersion)
-        #expect(roundtripped.swiftVersion == original.swiftVersion)
+        #expect(roundtripped.version.system == original.version.system)
+        #expect(roundtripped.version.swift == original.version.swift)
         #expect(roundtripped.optimization.rawValue == original.optimization.rawValue)
         #expect(roundtripped.fingerprint == original.fingerprint)
     }
