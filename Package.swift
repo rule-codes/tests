@@ -21,7 +21,7 @@ let package = Package(
         .trait(name: "SwiftSyntax", description: "Inline snapshots, which rewrite the test's source with swift-syntax")
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/iso-9899", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-9899", branch: "main", traits: ["String"]),
         .package(
             url: "https://github.com/rule-codes/ascii",
             branch: "main"
