@@ -183,9 +183,14 @@ let package = Package(
                 .target(name: "Tests Test Support"),
                 .product(name: "HTML Render", package: "html-render"),
             ],
-            // Explicit path: the nested test manifest at Tests/Package.swift makes
-            // SwiftPM skip automatic target discovery under Tests/.
             path: "Tests/Tests Tests"
+        ),
+        .testTarget(
+            name: "Tests Complexity Smoke Tests",
+            dependencies: [
+                .target(name: "Tests")
+            ],
+            path: "Tests/Tests Complexity Smoke Tests"
         ),
     ],
     swiftLanguageModes: [.v6]
