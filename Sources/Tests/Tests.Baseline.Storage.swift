@@ -2,7 +2,7 @@ import Environment
 public import File_System
 public import IO_Kernel
 import JSON
-public import Thread_Pool
+public import Thread
 
 extension Tests.Baseline {
     /// Handles baseline file I/O.
@@ -94,13 +94,13 @@ extension Tests.Baseline.Storage {
     /// - Returns: The deserialized measurement, or `nil` if the file does not exist.
     public static func load(
         at path: File.Path
-    ) async throws(Kernel.Thread.Pool.Error) -> Test.Benchmark.Measurement? {
+    ) async throws(Thread.Pool.Error) -> Test.Benchmark.Measurement? {
         let path = path
         let run:
             (
                 Swift.Duration?, sending @escaping () -> Test.Benchmark.Measurement?
-            ) async throws(Kernel.Thread.Pool.Error) -> sending Test.Benchmark.Measurement? = Kernel
-                .Thread.Pool.shared.run
+            ) async throws(Thread.Pool.Error) -> sending Test.Benchmark.Measurement? = Thread
+                .Pool.shared.run
         return try await run(nil) {
             load(at: path)
         }
@@ -145,10 +145,10 @@ extension Tests.Baseline.Storage {
     public static func save(
         _ measurement: Test.Benchmark.Measurement,
         to path: File.Path
-    ) async throws(Either<Kernel.Thread.Pool.Error, Tests.Baseline.Storage.Error>) {
+    ) async throws(Either<Thread.Pool.Error, Tests.Baseline.Storage.Error>) {
         let measurement = measurement
         let path = path
-        try await Kernel.Thread.Pool.shared.run { () throws(Self.Error) in
+        try await Thread.Pool.shared.run { () throws(Self.Error) in
             try save(measurement, to: path)
         }
     }

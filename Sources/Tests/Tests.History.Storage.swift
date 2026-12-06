@@ -2,7 +2,7 @@ import Environment
 public import File_System
 public import IO_Kernel
 import JSON
-public import Thread_Pool
+public import Thread
 
 extension Tests.History {
     /// Handles history file I/O.
@@ -162,10 +162,10 @@ extension Tests.History.Storage {
     public static func append(
         _ record: Tests.History.Record,
         root: File.Path
-    ) async throws(Either<Kernel.Thread.Pool.Error, Tests.History.Storage.Error>) {
+    ) async throws(Either<Thread.Pool.Error, Tests.History.Storage.Error>) {
         let record = record
         let root = root
-        try await Kernel.Thread.Pool.shared.run { () throws(Error) in
+        try await Thread.Pool.shared.run { () throws(Error) in
             try append(record, root: root)
         }
     }
@@ -233,13 +233,13 @@ extension Tests.History.Storage {
     /// - Returns: All successfully parsed records, in file order.
     public static func load(
         at path: File.Path
-    ) async throws(Kernel.Thread.Pool.Error) -> [Tests.History.Record] {
+    ) async throws(Thread.Pool.Error) -> [Tests.History.Record] {
         let path = path
         let run:
             (
                 Swift.Duration?, sending @escaping () -> [Tests.History.Record]
-            ) async throws(Kernel.Thread.Pool.Error) -> sending [Tests.History.Record] = Kernel
-                .Thread.Pool.shared.run
+            ) async throws(Thread.Pool.Error) -> sending [Tests.History.Record] = Thread
+                .Pool.shared.run
         return try await run(nil) {
             load(at: path)
         }
@@ -258,13 +258,13 @@ extension Tests.History.Storage {
         root: File.Path,
         testID: Test.ID,
         fingerprint: Swift.String
-    ) async throws(Kernel.Thread.Pool.Error) -> [Tests.History.Record] {
+    ) async throws(Thread.Pool.Error) -> [Tests.History.Record] {
         let filePath = path(root: root, testID: testID, fingerprint: fingerprint)
         let run:
             (
                 Swift.Duration?, sending @escaping () -> [Tests.History.Record]
-            ) async throws(Kernel.Thread.Pool.Error) -> sending [Tests.History.Record] = Kernel
-                .Thread.Pool.shared.run
+            ) async throws(Thread.Pool.Error) -> sending [Tests.History.Record] = Thread
+                .Pool.shared.run
         return try await run(nil) {
             load(at: filePath)
         }

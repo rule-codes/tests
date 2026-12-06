@@ -1,7 +1,7 @@
 public import File_System
 public import IO_Kernel
 public import JSON
-public import Thread_Pool
+public import Thread
 
 extension Tests.Complexity.Baseline: JSON.Serializable {
     public static func serialize(_ value: Self) -> JSON {
@@ -134,13 +134,13 @@ extension Tests.Complexity.Baseline {
     /// Async variant - runs blocking I/O on a dedicated thread pool.
     public static func load(
         at path: File.Path
-    ) async throws(Kernel.Thread.Pool.Error) -> Tests.Complexity.Baseline? {
+    ) async throws(Thread.Pool.Error) -> Tests.Complexity.Baseline? {
         let path = path
         let run:
             (
                 Swift.Duration?, sending @escaping () -> Tests.Complexity.Baseline?
-            ) async throws(Kernel.Thread.Pool.Error) -> sending Tests.Complexity.Baseline? = Kernel
-                .Thread.Pool.shared.run
+            ) async throws(Thread.Pool.Error) -> sending Tests.Complexity.Baseline? = Thread
+                .Pool.shared.run
         return try await run(nil) {
             load(at: path)
         }
@@ -151,10 +151,10 @@ extension Tests.Complexity.Baseline {
     /// Async variant - runs blocking I/O on a dedicated thread pool.
     public func save(
         to path: File.Path
-    ) async throws(Either<Kernel.Thread.Pool.Error, Tests.Baseline.Storage.Error>) {
+    ) async throws(Either<Thread.Pool.Error, Tests.Baseline.Storage.Error>) {
         let baseline = self
         let path = path
-        try await Kernel.Thread.Pool.shared.run { () throws(Tests.Baseline.Storage.Error) in
+        try await Thread.Pool.shared.run { () throws(Tests.Baseline.Storage.Error) in
             try baseline.save(to: path)
         }
     }

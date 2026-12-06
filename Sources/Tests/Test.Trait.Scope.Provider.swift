@@ -3,7 +3,7 @@ import File_System
 import IO_Kernel
 import Kernel
 import Memory_Mapping
-import Thread_Pool
+import Thread
 public import Witness
 
 extension Test.Trait.Scope {
@@ -144,7 +144,7 @@ extension Test.Trait.Scope.Provider {
             )
             let recording = Tests.Baseline.Recording.current
 
-            do throws(Kernel.Thread.Pool.Error) {
+            do throws(Thread.Pool.Error) {
                 storedBaseline = try await Tests.Baseline.Storage.load(at: baselinePath)
             } catch {}
 
@@ -157,7 +157,7 @@ extension Test.Trait.Scope.Provider {
                 )
 
                 if recording == .all {
-                    do throws(Either<Kernel.Thread.Pool.Error, Tests.Baseline.Storage.Error>) {
+                    do throws(Either<Thread.Pool.Error, Tests.Baseline.Storage.Error>) {
                         try await Tests.Baseline.Storage.save(measurement, to: baselinePath)
                     } catch {
                     }
@@ -165,7 +165,7 @@ extension Test.Trait.Scope.Provider {
             } else {
                 switch recording {
                 case .normal, .all:
-                    do throws(Either<Kernel.Thread.Pool.Error, Tests.Baseline.Storage.Error>) {
+                    do throws(Either<Thread.Pool.Error, Tests.Baseline.Storage.Error>) {
                         try await Tests.Baseline.Storage.save(measurement, to: baselinePath)
                     } catch {
                     }
@@ -207,13 +207,13 @@ extension Test.Trait.Scope.Provider {
                 outliers: outliers
             )
 
-            do throws(Either<Kernel.Thread.Pool.Error, Tests.History.Storage.Error>) {
+            do throws(Either<Thread.Pool.Error, Tests.History.Storage.Error>) {
                 try await Tests.History.Storage.append(record, root: root)
             } catch {
             }
 
             let records: [Tests.History.Record]
-            do throws(Kernel.Thread.Pool.Error) {
+            do throws(Thread.Pool.Error) {
                 records = try await Tests.History.Storage.load(
                     root: root,
                     testID: entry.id,

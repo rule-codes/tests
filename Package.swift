@@ -138,7 +138,7 @@ let package = Package(
                 .product(name: "Console", package: "console"),
                 .product(name: "Memory Mapping", package: "memory-mapping"),
                 .product(name: "Binary", package: "binary"),
-                .product(name: "Thread Pool", package: "thread"),
+                .product(name: "Thread", package: "thread"),
                 .product(name: "IO Kernel", package: "io-kernel"),
                 .product(name: "IEC 80000-13 Formatting", package: "iec-80000-13"),
                 .product(name: "Cardinal", package: "cardinal"),
