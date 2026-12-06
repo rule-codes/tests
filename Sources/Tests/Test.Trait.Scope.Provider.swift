@@ -113,9 +113,7 @@ extension Test.Trait.Scope.Provider {
         var allocationStats: [Memory.Allocation.Statistics]? =
             config.evaluation.trackAllocations ? [] : nil
 
-        // swift-linter:disable:next counter loop iteration
-        // REASON: `iteration.count` is the number of measured runs of test's `Test.Benchmark.Iteration`, which is no collection and has no indices.
-        for _ in 0..<config.iteration.count {
+        while durations.count < config.iteration.count {
             let before =
                 config.evaluation.trackAllocations
                 ? Memory.Allocation.Statistics.capture()
