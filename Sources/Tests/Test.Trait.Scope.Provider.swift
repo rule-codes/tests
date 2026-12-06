@@ -2,6 +2,11 @@ import Dependency
 import File_System
 import IO_Kernel
 import Kernel
+#if os(Windows)
+    import Microsoft_Windows_32_Kernel_Time
+#else
+    import ISO_9945_Kernel_Time
+#endif
 import Memory_Mapping
 import Thread
 public import Witness
@@ -197,7 +202,7 @@ extension Test.Trait.Scope.Provider {
 
         if Tests.History.Storage.isEnabled {
             let record = Tests.History.Record(
-                timestamp: Kernel.Time.realtime(),
+                timestamp: Self.realtime(),
                 testID: entry.id,
                 metric: config.evaluation.metric,
                 value: metricValue,
@@ -273,5 +278,15 @@ extension Test.Trait.Scope.Provider {
                 )
             )
         }
+    }
+}
+
+extension Test.Trait.Scope.Provider {
+    fileprivate static func realtime() -> Time::Time.Instant {
+        #if os(Windows)
+            Windows.`32`.Kernel.Time.realtime()
+        #else
+            Time::Time.Instant.realtime()
+        #endif
     }
 }

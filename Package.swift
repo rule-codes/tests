@@ -96,6 +96,8 @@ let package = Package(
             traits: ["Number", "Time", "Conversions"]
         ),
         .package(url: "https://github.com/rule-codes/memory", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-9945", branch: "main"),
+        .package(url: "https://github.com/rule-codes/microsoft-windows-32", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/storage",
             branch: "main",
@@ -135,6 +137,16 @@ let package = Package(
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Sample", package: "sample"),
                 .product(name: "Time", package: "time"),
+                .product(
+                    name: "ISO 9945 Kernel Time",
+                    package: "iso-9945",
+                    condition: .when(platforms: [.macOS, .iOS, .tvOS, .watchOS, .visionOS, .linux])
+                ),
+                .product(
+                    name: "Microsoft Windows 32 Kernel Time",
+                    package: "microsoft-windows-32",
+                    condition: .when(platforms: [.windows])
+                ),
                 .product(name: "Console", package: "console"),
                 .product(name: "Memory Mapping", package: "memory-mapping"),
                 .product(name: "Binary", package: "binary"),
