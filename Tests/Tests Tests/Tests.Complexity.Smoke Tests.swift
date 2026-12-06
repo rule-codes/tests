@@ -42,7 +42,7 @@ extension `Tests.Complexity Tests`.Smoke.Performance {
 
     @Test
     func `linear scan is no worse than quadratic`() {
-        let scan = Scan(count: 30_000_000)
+        let scan = `Tests.Complexity Tests`.Smoke.Scan(count: 30_000_000)
         defer { scan.report() }
 
         let diagnostic = Tests.Complexity.analyze(
@@ -66,7 +66,7 @@ extension `Tests.Complexity Tests`.Smoke.Performance {
 
     @Test
     func `async linear scan is no worse than quadratic`() async {
-        let scan = Scan(count: 30_000_000)
+        let scan = `Tests.Complexity Tests`.Smoke.Scan(count: 30_000_000)
         defer { scan.report() }
 
         let diagnostic = await Tests.Complexity.analyze(
