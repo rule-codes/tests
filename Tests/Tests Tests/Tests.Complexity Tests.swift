@@ -15,9 +15,7 @@ enum `Tests.Complexity Tests` {}
 extension `Tests.Complexity Tests` {
     @Suite
     struct Test {
-        @Suite struct Classify {}
-        @Suite struct `Result` {}
-        @Suite struct `Sizes` {}
+        @Suite struct Unit {}
         @Suite struct `Edge Case` {}
     }
 }
@@ -79,7 +77,7 @@ extension `Tests.Complexity Tests`.Test {
 
 // MARK: - Classify
 
-extension `Tests.Complexity Tests`.Test.Classify {
+extension `Tests.Complexity Tests`.Test.Unit {
 
     @Test
     func `linear data classified as linear`() {
@@ -149,7 +147,7 @@ extension `Tests.Complexity Tests`.Test.Classify {
 
 // MARK: - Result assertions
 
-extension `Tests.Complexity Tests`.Test.Result {
+extension `Tests.Complexity Tests`.Test.Unit {
 
     @Test
     func `isNoWorseThan accepts lower complexity`() {
@@ -193,7 +191,7 @@ extension `Tests.Complexity Tests`.Test.Result {
 
 // MARK: - Sizes helper
 
-extension `Tests.Complexity Tests`.Test.Sizes {
+extension `Tests.Complexity Tests`.Test.Unit {
 
     @Test
     func `default factor of 10`() {

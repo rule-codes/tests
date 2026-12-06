@@ -64,11 +64,3 @@ extension Tests.Comparison {
             """
     }
 }
-
-extension Tests.Comparison {
-    @available(*, deprecated, renamed: "values.current")
-    public var currentValue: Swift.Duration { values.current }
-
-    @available(*, deprecated, renamed: "values.baseline")
-    public var baselineValue: Swift.Duration { values.baseline }
-}

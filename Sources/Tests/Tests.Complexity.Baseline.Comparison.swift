@@ -74,20 +74,3 @@ extension Tests.Complexity.Baseline.Comparison {
         regressed || drift > 0.3
     }
 }
-
-extension Tests.Complexity.Baseline.Comparison {
-    @available(*, deprecated, renamed: "regressed")
-    public var classRegressed: Bool { regressed }
-
-    @available(*, deprecated, renamed: "improved")
-    public var classImproved: Bool { improved }
-
-    @available(*, deprecated, renamed: "changed")
-    public var classChanged: Bool { changed }
-
-    @available(*, deprecated, renamed: "drift")
-    public var exponentDrift: Double { drift }
-
-    @available(*, deprecated, renamed: "drift(exceeds:)")
-    public func exponentDriftExceeds(_ tolerance: Double) -> Bool { drift(exceeds: tolerance) }
-}

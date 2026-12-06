@@ -3,7 +3,7 @@ import Tests_Test_Support
 
 extension Test::Test.Plan {
     @Suite
-    struct Test {
+    struct `Plan Tests` {
         @Suite struct Unit {}
         @Suite struct `Edge Case` {}
     }
@@ -11,7 +11,7 @@ extension Test::Test.Plan {
 
 // MARK: - Unit
 
-extension Test::Test.Plan.Test.Unit {
+extension Test::Test.Plan.`Plan Tests`.Unit {
     @Test
     func `empty plan has isEmpty true and count zero`() {
         let registry = Test::Test.Plan.Registry()
@@ -95,7 +95,7 @@ extension Test::Test.Plan.Test.Unit {
 
 // MARK: - Edge Case
 
-extension Test::Test.Plan.Test.`Edge Case` {
+extension Test::Test.Plan.`Plan Tests`.`Edge Case` {
     @Test
     func `filter returns empty when nothing matches`() {
         var registry = Test::Test.Plan.Registry()

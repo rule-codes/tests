@@ -62,7 +62,7 @@
         function: Swift.String = #function
     ) -> Test::Test.Expectation {
         let effective = redactions.isEmpty ? strategy : strategy.redacting(redactions)
-        let location = Source.Location.init(fileID: fileID, filePath: filePath, line: Text.Line.Number(UInt(line)), column: Text.Line.Column(_unchecked: Cardinal(UInt(column))))
+        let location = Source.Location(fileID: fileID, filePath: filePath, line: Text.Line.Number(UInt(line)), column: Text.Line.Column(_unchecked: Cardinal(UInt(column))))
 
         if name != nil && expected != nil {
             return .record(
@@ -131,7 +131,7 @@
         function: Swift.String = #function
     ) async -> Test::Test.Expectation {
         let effective = redactions.isEmpty ? strategy : strategy.redacting(redactions)
-        let location = Source.Location.init(fileID: fileID, filePath: filePath, line: Text.Line.Number(UInt(line)), column: Text.Line.Column(_unchecked: Cardinal(UInt(column))))
+        let location = Source.Location(fileID: fileID, filePath: filePath, line: Text.Line.Number(UInt(line)), column: Text.Line.Column(_unchecked: Cardinal(UInt(column))))
 
         if name != nil && expected != nil {
             return .record(
@@ -193,7 +193,7 @@
         function: Swift.String = #function
     ) -> Test::Test.Expectation {
         let effective = redactions.isEmpty ? strategy : strategy.redacting(redactions)
-        let location = Source.Location.init(fileID: fileID, filePath: filePath, line: Text.Line.Number(UInt(line)), column: Text.Line.Column(_unchecked: Cardinal(UInt(column))))
+        let location = Source.Location(fileID: fileID, filePath: filePath, line: Text.Line.Number(UInt(line)), column: Text.Line.Column(_unchecked: Cardinal(UInt(column))))
 
         guard let syncSnapshot = effective.synchronous else {
             return .record(
@@ -243,7 +243,7 @@
         function: Swift.String = #function
     ) async -> Test::Test.Expectation {
         let effective = redactions.isEmpty ? strategy : strategy.redacting(redactions)
-        let location = Source.Location.init(fileID: fileID, filePath: filePath, line: Text.Line.Number(UInt(line)), column: Text.Line.Column(_unchecked: Cardinal(UInt(column))))
+        let location = Source.Location(fileID: fileID, filePath: filePath, line: Text.Line.Number(UInt(line)), column: Text.Line.Column(_unchecked: Cardinal(UInt(column))))
 
         let actual = await effective.capture(value())
         let mode = Test::Test.Snapshot.Configuration.resolve(recording: recording)

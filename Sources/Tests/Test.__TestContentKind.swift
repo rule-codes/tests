@@ -50,8 +50,3 @@ extension Test.__TestContentKind {
         ASCII.Character.Graphic.t
     )
 }
-
-extension Test.__TestContentKind {
-    @available(*, deprecated, renamed: "exit")
-    public static var exitTest: Self { exit }
-}

@@ -9,8 +9,14 @@
 import Testing
 import Tests
 
-@Suite(.serialized)
-struct ComplexitySmokeTests {
+extension `Tests.Complexity Tests` {
+    @Suite(.serialized)
+    struct Smoke {
+        @Suite(.serialized) struct Performance {}
+    }
+}
+
+extension `Tests.Complexity Tests`.Smoke.Performance {
 
     @Test
     func `array sort is no worse than quadratic`() {

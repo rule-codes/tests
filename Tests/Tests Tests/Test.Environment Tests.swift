@@ -3,15 +3,14 @@ import Tests_Test_Support
 
 extension Test::Test.Environment {
     @Suite
-    struct Test {
-        @Suite struct Capture {}
-        @Suite struct `Fingerprint` {}
+    struct `Environment Tests` {
+        @Suite struct Unit {}
     }
 }
 
 // MARK: - Capture
 
-extension Test::Test.Environment.Test.Capture {
+extension Test::Test.Environment.`Environment Tests`.Unit {
     @Test
     func `capture Returns Non Zero Values`() {
         // `Test` here names this file's nested Suite (declared above), which
@@ -39,7 +38,7 @@ extension Test::Test.Environment.Test.Capture {
 
 // MARK: - Fingerprint
 
-extension Test::Test.Environment.Test.Fingerprint {
+extension Test::Test.Environment.`Environment Tests`.Unit {
     @Test
     func `fingerprint Contains Architecture`() {
         let env = Test::Test.Environment.capture()

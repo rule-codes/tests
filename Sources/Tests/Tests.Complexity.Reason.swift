@@ -25,8 +25,3 @@ extension Tests.Complexity {
         case inconsistentSignals
     }
 }
-
-extension Tests.Complexity {
-    @available(*, deprecated, renamed: "Tests.Complexity.Reason")
-    public typealias InconclusiveReason = Reason
-}

@@ -15,8 +15,7 @@ enum `Tests.Complexity.Diagnostic Tests` {}
 extension `Tests.Complexity.Diagnostic Tests` {
     @Suite
     struct Test {
-        @Suite struct Formatted {}
-        @Suite struct `JSON` {}
+        @Suite struct Unit {}
     }
 }
 
@@ -68,7 +67,7 @@ extension `Tests.Complexity.Diagnostic Tests`.Test {
 
 // MARK: - Formatted Output
 
-extension `Tests.Complexity.Diagnostic Tests`.Test.Formatted {
+extension `Tests.Complexity.Diagnostic Tests`.Test.Unit {
 
     @Test
     func `linear diagnostic contains expected sections`() {
@@ -151,7 +150,7 @@ extension `Tests.Complexity.Diagnostic Tests`.Test.Formatted {
 
 // MARK: - JSON Output
 
-extension `Tests.Complexity.Diagnostic Tests`.Test.JSON {
+extension `Tests.Complexity.Diagnostic Tests`.Test.Unit {
 
     @Test
     func `JSON block contains delimiters`() {

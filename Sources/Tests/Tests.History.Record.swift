@@ -79,9 +79,6 @@ extension Tests.History.Record {
         )
     }
 
-    @available(*, deprecated, renamed: "value")
-    public var metricValue: Swift.Duration { value }
-
     @available(*, deprecated, message: "outliers is a Cardinal?")
     public var outlierCount: Int? { outliers.map { Int(clamping: $0) } }
 }

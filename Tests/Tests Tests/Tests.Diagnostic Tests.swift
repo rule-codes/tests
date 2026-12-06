@@ -6,13 +6,13 @@ enum `Tests.Diagnostic Tests` {}
 extension `Tests.Diagnostic Tests` {
     @Suite
     struct Test {
-        @Suite struct Format {}
+        @Suite struct Unit {}
     }
 }
 
 // MARK: - Format
 
-extension `Tests.Diagnostic Tests`.Test.Format {
+extension `Tests.Diagnostic Tests`.Test.Unit {
 
     private static func makeDiagnostic(
         exceeded: Bool = true
@@ -29,7 +29,7 @@ extension `Tests.Diagnostic Tests`.Test.Format {
             coefficientOfVariation: measurement.coefficientOfVariation,
             medianAbsoluteDeviation: measurement.deviation.medianAbsolute,
             outliers: measurement.outliers(),
-            trend: Test::Test.Benchmark.Trend.init(mannKendall: durations),
+            trend: Test::Test.Benchmark.Trend(mannKendall: durations),
             threshold: exceeded ? .seconds(5) : nil,
             exceedanceFactor: exceeded ? 3.0 : nil,
             allocations: nil

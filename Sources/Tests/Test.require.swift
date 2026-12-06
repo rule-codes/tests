@@ -37,7 +37,7 @@ public func require(
     column: Int = #column
 ) throws(Test.Requirement.Failed) {
     let holds = condition()
-    let location = Source.Location.init(fileID: fileID, filePath: filePath, line: Text.Line.Number(UInt(line)), column: Text.Line.Column(_unchecked: Cardinal(UInt(column))))
+    let location = Source.Location(fileID: fileID, filePath: filePath, line: Text.Line.Number(UInt(line)), column: Text.Line.Column(_unchecked: Cardinal(UInt(column))))
 
     let expression = Test.Expression(
         id: _nextExpressionID(),
@@ -94,7 +94,7 @@ public func require<T>(
     line: Int = #line,
     column: Int = #column
 ) throws(Test.Requirement.Failed) -> T {
-    let location = Source.Location.init(fileID: fileID, filePath: filePath, line: Text.Line.Number(UInt(line)), column: Text.Line.Column(_unchecked: Cardinal(UInt(column))))
+    let location = Source.Location(fileID: fileID, filePath: filePath, line: Text.Line.Number(UInt(line)), column: Text.Line.Column(_unchecked: Cardinal(UInt(column))))
 
     let expression = Test.Expression(
         id: _nextExpressionID(),
@@ -154,7 +154,7 @@ public func require<T: Equatable>(
     line: Int = #line,
     column: Int = #column
 ) throws(Test.Requirement.Failed) {
-    let location = Source.Location.init(fileID: fileID, filePath: filePath, line: Text.Line.Number(UInt(line)), column: Text.Line.Column(_unchecked: Cardinal(UInt(column))))
+    let location = Source.Location(fileID: fileID, filePath: filePath, line: Text.Line.Number(UInt(line)), column: Text.Line.Column(_unchecked: Cardinal(UInt(column))))
 
     let expression = Test.Expression(
         id: _nextExpressionID(),
@@ -207,6 +207,3 @@ public func require<T: Equatable>(
     )
     Test.Expectation.Collector.current?.record(expectation)
 }
-
-@available(*, deprecated, renamed: "Test.Requirement.Failed")
-public typealias RequirementFailed = Test.Requirement.Failed

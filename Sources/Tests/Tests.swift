@@ -206,15 +206,6 @@ extension Tests {
 }
 
 extension Tests {
-    @available(*, deprecated, renamed: "expect(current:baseline:tolerance:metric:)")
-    public static func expectNoRegression(
-        current: Test.Benchmark.Measurement,
-        baseline: Test.Benchmark.Measurement,
-        tolerance: Double = 0.10,
-        metric: Test.Benchmark.Metric = .median
-    ) throws(Self.Error) {
-        try expect(current: current, baseline: baseline, tolerance: tolerance, metric: metric)
-    }
 
     @available(*, deprecated, message: "warmup: and iterations: are Cardinal")
     @_disfavoredOverload

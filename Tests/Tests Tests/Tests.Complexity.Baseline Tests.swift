@@ -17,9 +17,8 @@ enum `Tests.Complexity.Baseline Tests` {}
 extension `Tests.Complexity.Baseline Tests` {
     @Suite
     struct Test {
-        @Suite struct Construction {}
-        @Suite struct `Comparison` {}
-        @Suite struct `JSON Round Trip` {}
+        @Suite struct Unit {}
+        @Suite struct Integration {}
     }
 }
 
@@ -55,7 +54,7 @@ extension `Tests.Complexity.Baseline Tests`.Test {
 
 // MARK: - Construction
 
-extension `Tests.Complexity.Baseline Tests`.Test.Construction {
+extension `Tests.Complexity.Baseline Tests`.Test.Unit {
 
     @Test
     func `from linear result captures class and exponent`() {
@@ -97,7 +96,7 @@ extension `Tests.Complexity.Baseline Tests`.Test.Construction {
 
 // MARK: - Comparison
 
-extension `Tests.Complexity.Baseline Tests`.Test.Comparison {
+extension `Tests.Complexity.Baseline Tests`.Test.Unit {
 
     @Test
     func `class regression detected when class worsens`() {
@@ -256,7 +255,7 @@ extension `Tests.Complexity.Baseline Tests`.Test.Comparison {
 
 // MARK: - JSON Round Trip
 
-extension `Tests.Complexity.Baseline Tests`.Test.`JSON Round Trip` {
+extension `Tests.Complexity.Baseline Tests`.Test.Integration {
 
     @Test
     func `linear baseline survives round trip`() throws {

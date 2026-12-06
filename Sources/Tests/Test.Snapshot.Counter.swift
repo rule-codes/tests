@@ -86,14 +86,14 @@ extension Test.Snapshot.Counter.Key {
 }
 
 extension Test.Snapshot.Counter {
+    // swift-linter:disable:next raw concept
+    // REASON: the #filePath text of the test's call site, only ever part of a counter key; a leaf as Source.Location.filePath is, and File.Path refuses what a #filePath remapping or an empty location may hold.
     /// Generates a counter key from source location and function.
     ///
     /// - Parameters:
     ///   - filePath: The test file path.
     ///   - function: The test function name.
     /// - Returns: A unique key for this test.
-    // swift-linter:disable:next raw concept
-    // REASON: the #filePath text of the test's call site, only ever part of a counter key; a leaf as Source.Location.filePath is, and File.Path refuses what a #filePath remapping or an empty location may hold.
     public static func key(filePath: Swift.String, function: Swift.String) -> Swift.String {
         "\(filePath)/\(function)"
     }
@@ -139,23 +139,5 @@ extension Test.Snapshot.Counter {
     @_disfavoredOverload
     public func next(for key: Swift.String) -> Int {
         Int(clamping: next(for: key) as Cardinal)
-    }
-}
-
-extension Test.Snapshot {
-    @available(*, deprecated, renamed: "with(_:operation:)")
-    public static func withCounter<T, E: Swift.Error>(
-        _ counter: Counter = Counter(),
-        operation: () throws(E) -> T
-    ) throws(E) -> T {
-        try with(counter, operation: operation)
-    }
-
-    @available(*, deprecated, renamed: "with(_:operation:)")
-    public static func withCounter<T, E: Swift.Error>(
-        _ counter: Counter = Counter(),
-        operation: () async throws(E) -> T
-    ) async throws(E) -> T {
-        try await with(counter, operation: operation)
     }
 }

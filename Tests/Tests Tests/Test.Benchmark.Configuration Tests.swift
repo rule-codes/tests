@@ -3,7 +3,7 @@ import Tests_Test_Support
 
 extension Test::Test.Benchmark.Configuration {
     @Suite
-    struct Test {
+    struct `Configuration Tests` {
         @Suite struct Unit {}
         @Suite struct `Edge Case` {}
     }
@@ -11,7 +11,7 @@ extension Test::Test.Benchmark.Configuration {
 
 // MARK: - Unit
 
-extension Test::Test.Benchmark.Configuration.Test.Unit {
+extension Test::Test.Benchmark.Configuration.`Configuration Tests`.Unit {
     @Test
     func `default values match specification`() {
         let config = Test::Test.Benchmark.Configuration()
@@ -76,7 +76,7 @@ extension Test::Test.Benchmark.Configuration.Test.Unit {
 
 // MARK: - EdgeCase
 
-extension Test::Test.Benchmark.Configuration.Test.`Edge Case` {
+extension Test::Test.Benchmark.Configuration.`Configuration Tests`.`Edge Case` {
     @Test
     func `different configs are not equal`() {
         let a = Test::Test.Benchmark.Configuration(

@@ -42,8 +42,8 @@
                         wasRecording: true,
                         filePath: filePath,
                         function: function,
-                        line: line,
-                        column: column
+                        line: Text.Line.Number(UInt(line)),
+                        column: Text.Line.Column(_unchecked: Cardinal(UInt(column)))
                     )
                 )
             }

@@ -62,6 +62,8 @@ extension Tests.Complexity.Diagnostic {
                 )
             } else if let best = result.best {
                 Console.Style.success.apply(
+                    // swift-linter:disable:next chained rawvalue access
+                    // REASON: the raw value of test's enum `Test.Benchmark.Complexity.Class` is its spelling, not a wrapper's storage.
                     to: "COMPLEXITY ANALYSIS — \(best.complexity.rawValue.uppercased())",
                     capability: cap
                 )
@@ -303,9 +305,4 @@ extension Tests.Complexity.Diagnostic {
         result += "\""
         return result
     }
-}
-
-extension Tests.Complexity.Diagnostic {
-    @available(*, deprecated, renamed: "json()")
-    public func jsonBlock() -> Swift.String { json() }
 }

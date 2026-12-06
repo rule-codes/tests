@@ -115,18 +115,3 @@ extension Test.Snapshot.Diffing where Format == Swift.String {
         )
     }
 }
-
-extension Test.Snapshot.Diffing where Format == Swift.String {
-    @available(*, deprecated, renamed: "json")
-    public static var structuralJSON: Self {
-        json
-    }
-
-    @available(*, deprecated, renamed: "json(sortKeys:pretty:)")
-    public static func structuralJSON(
-        sortKeys: Bool = true,
-        pretty: Bool = true
-    ) -> Self {
-        json(sortKeys: sortKeys, pretty: pretty)
-    }
-}

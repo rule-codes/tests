@@ -3,7 +3,7 @@ import Tests_Test_Support
 
 extension Test::Test.Benchmark.Measurement {
     @Suite
-    struct Test {
+    struct `Measurement Tests` {
         @Suite struct Unit {}
         @Suite struct `Edge Case` {}
     }
@@ -11,7 +11,7 @@ extension Test::Test.Benchmark.Measurement {
 
 // MARK: - Unit
 
-extension Test::Test.Benchmark.Measurement.Test.Unit {
+extension Test::Test.Benchmark.Measurement.`Measurement Tests`.Unit {
     @Test
     func `init stores durations`() {
         let durations: [Swift.Duration] = [.milliseconds(10), .milliseconds(20), .milliseconds(30)]
@@ -98,7 +98,7 @@ extension Test::Test.Benchmark.Measurement.Test.Unit {
 
 // MARK: - EdgeCase
 
-extension Test::Test.Benchmark.Measurement.Test.`Edge Case` {
+extension Test::Test.Benchmark.Measurement.`Measurement Tests`.`Edge Case` {
     @Test
     func `empty durations returns zero for all metrics`() {
         let measurement = Test::Test.Benchmark.Measurement(durations: [])

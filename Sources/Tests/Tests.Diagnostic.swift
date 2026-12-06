@@ -125,15 +125,6 @@ extension Tests.Diagnostic {
         )
     }
 
-    @available(*, deprecated, renamed: "name.test")
-    public var testName: Swift.String { name.test }
-
-    @available(*, deprecated, renamed: "name.suite")
-    public var suiteName: Swift.String? { name.suite }
-
-    @available(*, deprecated, renamed: "name.qualified")
-    public var qualifiedName: Swift.String { name.qualified }
-
     @available(*, deprecated, message: "outliers is a Cardinal?")
     public var outlierCount: Int? { outliers.map { Int(clamping: $0) } }
 }

@@ -3,7 +3,7 @@ import Tests_Test_Support
 
 extension Test::Test.Snapshot.Configuration {
     @Suite
-    struct Test {
+    struct `Configuration Tests` {
         @Suite struct Unit {}
         @Suite struct `Edge Case` {}
     }
@@ -11,7 +11,7 @@ extension Test::Test.Snapshot.Configuration {
 
 // MARK: - Unit
 
-extension Test::Test.Snapshot.Configuration.Test.Unit {
+extension Test::Test.Snapshot.Configuration.`Configuration Tests`.Unit {
     @Test
     func `default uses missing recording mode`() {
         let config = Test::Test.Snapshot.Configuration.default
@@ -40,7 +40,7 @@ extension Test::Test.Snapshot.Configuration.Test.Unit {
 
 // MARK: - EdgeCase
 
-extension Test::Test.Snapshot.Configuration.Test.`Edge Case` {
+extension Test::Test.Snapshot.Configuration.`Configuration Tests`.`Edge Case` {
     @Test
     func `snapshotDirectory defaults to nil`() {
         let config = Test::Test.Snapshot.Configuration.default

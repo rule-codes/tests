@@ -16,19 +16,19 @@
             /// Whether this entry was produced in recording mode.
             public let wasRecording: Bool
 
-            /// Path to the source file containing the call site.
             // swift-linter:disable:next raw concept
             // REASON: the #filePath text of the snapshot's call site, kept for the source rewriter; a leaf as Source.Location.filePath is, and File.Path refuses what a #filePath remapping or an empty location may hold.
+            /// Path to the source file containing the call site.
             public let filePath: Swift.String
 
             /// The enclosing function name.
             public let function: Swift.String
 
             /// Line number of the call site (1-based).
-            public let line: Int
+            public let line: Text.Line.Number
 
             /// Column number of the call site (1-based).
-            public let column: Int
+            public let column: Text.Line.Column
 
             public init(
                 expected: Swift.String?,
@@ -38,8 +38,8 @@
                 // REASON: the #filePath text of the snapshot's call site, kept for the source rewriter; a leaf as Source.Location.filePath is, and File.Path refuses what a #filePath remapping or an empty location may hold.
                 filePath: Swift.String,
                 function: Swift.String,
-                line: Int,
-                column: Int
+                line: Text.Line.Number,
+                column: Text.Line.Column
             ) {
                 self.expected = expected
                 self.actual = actual

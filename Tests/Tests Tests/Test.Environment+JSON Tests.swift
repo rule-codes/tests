@@ -2,13 +2,13 @@ import JSON
 import Testing
 import Tests_Test_Support
 
-extension Test::Test.Environment.Test {
+extension Test::Test.Environment.`Environment Tests` {
     @Suite struct JSON {}
 }
 
 // MARK: - JSON
 
-extension Test::Test.Environment.Test.JSON {
+extension Test::Test.Environment.`Environment Tests`.JSON {
     @Test
     func `serialize and deserialize preserves all fields`() throws {
         // `Test` here names this suite's enclosing Suite (see Test.Environment

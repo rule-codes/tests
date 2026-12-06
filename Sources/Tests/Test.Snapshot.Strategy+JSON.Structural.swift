@@ -82,33 +82,3 @@ extension Test.Snapshot.Strategy where Value == JSON, Format == Swift.String {
         )
     }
 }
-
-extension Test.Snapshot.Strategy where Value: JSON.Serializable & Sendable, Format == Swift.String {
-    @available(*, deprecated, renamed: "structural")
-    public static var structuralJSON: Self {
-        structural
-    }
-
-    @available(*, deprecated, renamed: "structural(pretty:sortKeys:)")
-    public static func structuralJSON(
-        pretty: Bool = true,
-        sortKeys: Bool = true
-    ) -> Self {
-        structural(pretty: pretty, sortKeys: sortKeys)
-    }
-}
-
-extension Test.Snapshot.Strategy where Value == JSON, Format == Swift.String {
-    @available(*, deprecated, renamed: "structural")
-    public static var structuralJSON: Self {
-        structural
-    }
-
-    @available(*, deprecated, renamed: "structural(pretty:sortKeys:)")
-    public static func structuralJSON(
-        pretty: Bool = true,
-        sortKeys: Bool = true
-    ) -> Self {
-        structural(pretty: pretty, sortKeys: sortKeys)
-    }
-}

@@ -153,9 +153,10 @@ extension Test.Plan {
             let collection = Test.Trait.Collection(modifiers: entry.modifiers)
             let entryTags = collection[Test.Trait.Tag.self]
             var matches = false
-            tags.forEach { (tag: Swift.String) in
+            func match(_ tag: borrowing Swift.String) {
                 if entryTags.contains(tag) { matches = true }
             }
+            tags.forEach(match)
             return matches
         }
     }

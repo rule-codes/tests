@@ -4,7 +4,7 @@ import Tests_Test_Support
 
 extension Test::Test.Snapshot.Storage {
     @Suite
-    struct Test {
+    struct `Storage Tests` {
         @Suite struct Unit {}
         @Suite struct `Edge Case` {}
     }
@@ -12,7 +12,7 @@ extension Test::Test.Snapshot.Storage {
 
 // MARK: - Unit
 
-extension Test::Test.Snapshot.Storage.Test.Unit {
+extension Test::Test.Snapshot.Storage.`Storage Tests`.Unit {
     @Test
     func `path is flat under .snapshots by default`() {
         let path = Test::Test.Snapshot.Storage.path(
@@ -87,7 +87,7 @@ extension Test::Test.Snapshot.Storage.Test.Unit {
 
 // MARK: - EdgeCase
 
-extension Test::Test.Snapshot.Storage.Test.`Edge Case` {
+extension Test::Test.Snapshot.Storage.`Storage Tests`.`Edge Case` {
     @Test
     func `subdirectory combined with custom snapshot directory`() throws {
         let sub = File.Path.Component(unchecked: "MyType")

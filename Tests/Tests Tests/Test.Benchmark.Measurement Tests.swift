@@ -8,7 +8,7 @@ import Time
 // merged directly into the existing Test.Unit / Test.EdgeCase categories
 // rather than declaring a second Test suite for the same type.
 
-extension Test::Test.Benchmark.Measurement.Test.Unit {
+extension Test::Test.Benchmark.Measurement.`Measurement Tests`.Unit {
     @Test
     func `min max median mean compute correctly`() {
         let measurement = Test::Test.Benchmark.Measurement(durations: [
@@ -45,7 +45,7 @@ extension Test::Test.Benchmark.Measurement.Test.Unit {
 
 // MARK: - EdgeCase
 
-extension Test::Test.Benchmark.Measurement.Test.`Edge Case` {
+extension Test::Test.Benchmark.Measurement.`Measurement Tests`.`Edge Case` {
     @Test
     func `empty durations returns zero`() {
         let measurement = Test::Test.Benchmark.Measurement(durations: [])

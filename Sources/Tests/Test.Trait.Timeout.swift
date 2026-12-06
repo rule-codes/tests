@@ -9,8 +9,3 @@ extension Test.Trait.Timeout: Witness.Key {
     @inlinable
     public static var liveValue: Swift.Duration? { nil }
 }
-
-extension Test.Trait {
-    @available(*, deprecated, renamed: "Test.Trait.Timeout")
-    public typealias TimeLimit = Timeout
-}

@@ -1,14 +1,16 @@
 import Testing
 import Tests_Test_Support
 
-@Suite
-struct TestExpectTests {
-    @Suite struct Unit {}
+extension Test::Test {
+    @Suite
+    struct `expect Tests` {
+        @Suite struct Unit {}
+    }
 }
 
 // MARK: - Unit
 
-extension TestExpectTests.Unit {
+extension Test::Test.`expect Tests`.Unit {
 
     @Test
     func `a failing expect without a collector is recorded in Swift Testing`() {

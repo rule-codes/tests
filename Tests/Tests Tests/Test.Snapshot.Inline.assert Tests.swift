@@ -5,14 +5,14 @@
 
     extension Test::Test.Snapshot.Inline {
         @Suite
-        struct Test {
+        struct `Inline Tests` {
             @Suite struct Unit {}
         }
     }
 
     // MARK: - Unit
 
-    extension Test::Test.Snapshot.Inline.Test.Unit {
+    extension Test::Test.Snapshot.Inline.`Inline Tests`.Unit {
 
         @Test
         func `snapshot registers passing expectation with collector`() {

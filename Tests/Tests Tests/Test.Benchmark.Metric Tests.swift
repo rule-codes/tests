@@ -7,7 +7,7 @@ import Tests_Test_Support
 // directly into the existing Test.Unit category rather than declaring a
 // second Test suite for the same type.
 
-extension Test::Test.Benchmark.Metric.Test.Unit {
+extension Test::Test.Benchmark.Metric.`Metric Tests`.Unit {
     @Test
     func `each case extracts correct field`() {
         let measurement = Test::Test.Benchmark.Measurement(durations: [

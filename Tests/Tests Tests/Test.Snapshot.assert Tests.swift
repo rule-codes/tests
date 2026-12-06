@@ -7,14 +7,14 @@
 
     extension Test::Test.Snapshot {
         @Suite
-        struct Test {
+        struct `Snapshot Tests` {
             @Suite struct Unit {}
         }
     }
 
     // MARK: - Unit
 
-    extension Test::Test.Snapshot.Test.Unit {
+    extension Test::Test.Snapshot.`Snapshot Tests`.Unit {
 
         @Test
         func `HTML strategy renders a document through snapshot`() {

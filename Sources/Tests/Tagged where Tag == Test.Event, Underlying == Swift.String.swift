@@ -17,20 +17,3 @@ extension Tagged where Tag == Test.Event, Underlying == Swift.String {
     /// Summary table across all performance tests in the run.
     public static var benchmarks: Self { Self(_unchecked: "performanceSummary") }
 }
-
-extension Tagged where Tag == Test.Event, Underlying == Swift.String {
-    @available(*, deprecated, renamed: "plan")
-    public static var planRecord: Self { plan }
-
-    @available(*, deprecated, renamed: "summary")
-    public static var summaryRecord: Self { summary }
-
-    @available(*, deprecated, renamed: "performance")
-    public static var performanceDiagnostic: Self { performance }
-
-    @available(*, deprecated, renamed: "complexity")
-    public static var complexityDiagnostic: Self { complexity }
-
-    @available(*, deprecated, renamed: "benchmarks")
-    public static var performanceSummary: Self { benchmarks }
-}

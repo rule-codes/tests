@@ -99,7 +99,7 @@
                 let entry = entries[entryIndex]
                 let location = node.startLocation(converter: locationConverter)
 
-                guard location.line == entry.line else {
+                guard UInt(location.line) == entry.line.underlying else {
                     return super.visit(node)
                 }
 
@@ -287,14 +287,5 @@
         }
 
         return needed
-    }
-
-    extension Test::Test.Snapshot.Inline.Rewriter {
-        @available(*, deprecated, renamed: "write(from:)")
-        public static func writeAll(
-            from entries: [Swift.String: [Test::Test.Snapshot.Inline.State.Entry]]
-        ) throws(Error) {
-            try write(from: entries)
-        }
     }
 #endif

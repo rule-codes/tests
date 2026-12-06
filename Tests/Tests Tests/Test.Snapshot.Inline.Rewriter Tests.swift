@@ -5,14 +5,14 @@
 
     extension Test::Test.Snapshot.Inline.Rewriter {
         @Suite
-        struct Test {
-            @Suite struct HashCount {}
+        struct `Rewriter Tests` {
+            @Suite struct Unit {}
         }
     }
 
     // MARK: - Plain text (no hashes needed)
 
-    extension Test::Test.Snapshot.Inline.Rewriter.Test.HashCount {
+    extension Test::Test.Snapshot.Inline.Rewriter.`Rewriter Tests`.Unit {
 
         @Test
         func `plain Text`() {
@@ -37,7 +37,7 @@
 
     // MARK: - Triple quotes
 
-    extension Test::Test.Snapshot.Inline.Rewriter.Test.HashCount {
+    extension Test::Test.Snapshot.Inline.Rewriter.`Rewriter Tests`.Unit {
 
         @Test
         func `triple Quotes Need One Hash`() {
@@ -58,7 +58,7 @@
 
     // MARK: - Backslash (basic escape prevention)
 
-    extension Test::Test.Snapshot.Inline.Rewriter.Test.HashCount {
+    extension Test::Test.Snapshot.Inline.Rewriter.`Rewriter Tests`.Unit {
 
         @Test
         func `backslash Needs One Hash`() {
@@ -74,7 +74,7 @@
 
     // MARK: - Backslash-hash sequences (the bug)
 
-    extension Test::Test.Snapshot.Inline.Rewriter.Test.HashCount {
+    extension Test::Test.Snapshot.Inline.Rewriter.`Rewriter Tests`.Unit {
 
         @Test
         func `backslash Hash Paren Needs Two Hashes`() {
@@ -109,7 +109,7 @@
 
     // MARK: - Combined
 
-    extension Test::Test.Snapshot.Inline.Rewriter.Test.HashCount {
+    extension Test::Test.Snapshot.Inline.Rewriter.`Rewriter Tests`.Unit {
 
         @Test
         func `triple Quote And Backslash Hash Take Maximum`() {

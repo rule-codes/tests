@@ -1,6 +1,6 @@
 import Synchronization
 
-extension ComplexitySmokeTests {
+extension `Tests.Complexity Tests`.Smoke {
     final class Scan: Sendable {
         private let values: [Int]
         private let sink = Mutex(0)

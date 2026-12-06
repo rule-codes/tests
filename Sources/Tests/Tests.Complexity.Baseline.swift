@@ -40,21 +40,3 @@ extension Tests.Complexity {
         }
     }
 }
-
-extension Tests.Complexity.Baseline {
-    @available(*, deprecated, renamed: "init(complexity:exponent:confidence:rSquared:)")
-    public init(
-        bestClass: Test.Benchmark.Complexity.Class?,
-        exponent: Double,
-        confidence: Tests.Complexity.Confidence,
-        bestRSquared: Double?
-    ) {
-        self.init(complexity: bestClass, exponent: exponent, confidence: confidence, rSquared: bestRSquared)
-    }
-
-    @available(*, deprecated, renamed: "complexity")
-    public var bestClass: Test.Benchmark.Complexity.Class? { complexity }
-
-    @available(*, deprecated, renamed: "rSquared")
-    public var bestRSquared: Double? { rSquared }
-}

@@ -16,7 +16,6 @@ extension Test.Trait.Collection {
         /// The closure that mutates the collection.
         internal let _apply: @Sendable (inout Test.Trait.Collection) -> Void
 
-        // swiftlint:disable typed_throws_required
         /// Optional scope provider for Apple Testing integration.
         ///
         /// When present, the `TestScoping` conformance (in the Apple Testing Bridge)
@@ -25,7 +24,11 @@ extension Test.Trait.Collection {
         package let _provideScope:
             (
                 @Sendable @concurrent (
+                    // swift-linter:disable:next untyped throws
+                    // REASON: the closure of `TestScoping.provideScope`, which Swift Testing declares with untyped throws.
                     @Sendable @concurrent () async throws -> Void
+                        // swift-linter:disable:next untyped throws
+                        // REASON: the closure of `TestScoping.provideScope`, which Swift Testing declares with untyped throws.
                 ) async throws -> Void
             )?
 
@@ -46,13 +49,16 @@ extension Test.Trait.Collection {
             apply: @escaping @Sendable (inout Test.Trait.Collection) -> Void,
             provideScope:
                 @escaping @Sendable @concurrent (
+                    // swift-linter:disable:next untyped throws
+                    // REASON: the closure of `TestScoping.provideScope`, which Swift Testing declares with untyped throws.
                     @Sendable @concurrent () async throws -> Void
+                        // swift-linter:disable:next untyped throws
+                        // REASON: the closure of `TestScoping.provideScope`, which Swift Testing declares with untyped throws.
                 ) async throws -> Void
         ) {
             self._apply = apply
             self._provideScope = provideScope
         }
-        // swiftlint:enable typed_throws_required
     }
 }
 
@@ -206,10 +212,6 @@ extension Test.Trait.Collection.Modifier {
 }
 
 extension Test.Trait.Collection.Modifier {
-    @available(*, deprecated, renamed: "time(limit:)")
-    public static func timeLimit(_ duration: Swift.Duration) -> Self {
-        time(limit: duration)
-    }
 
     @available(*, deprecated, message: "iterations: and warmup: are Cardinal")
     @_disfavoredOverload

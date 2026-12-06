@@ -113,7 +113,7 @@ extension Test.Trait.Scope.Provider {
         var allocationStats: [Memory.Allocation.Statistics]? =
             config.evaluation.trackAllocations ? [] : nil
 
-        for _ in 0..<config.iteration.count {
+        for _ in config.iteration.indices {
             let before =
                 config.evaluation.trackAllocations
                 ? Memory.Allocation.Statistics.capture()
@@ -182,7 +182,7 @@ extension Test.Trait.Scope.Provider {
         let cv = measurement.coefficientOfVariation
         let mad = measurement.deviation.medianAbsolute
         let outliers = measurement.outliers()
-        let trend = Test.Benchmark.Trend.init(mannKendall: measurement.durations)
+        let trend = Test.Benchmark.Trend(mannKendall: measurement.durations)
 
         let metricValue = config.evaluation.metric.extract(from: measurement)
         let exceeded = config.evaluation.threshold.map { metricValue > $0 } ?? false
@@ -273,34 +273,5 @@ extension Test.Trait.Scope.Provider {
                 )
             )
         }
-    }
-}
-
-extension Test.Trait.Scope.Provider {
-    @available(*, deprecated, renamed: "init(id:priority:shouldActivate:provide:)")
-    public init(
-        id: Swift.String,
-        priority: some BinaryInteger,
-        shouldActivate: @escaping @Sendable (Test.Trait.Collection) -> Bool,
-        provideScope:
-            @escaping @Sendable (
-                Test.Plan.Entry,
-                Test.Trait.Collection,
-                @Sendable () async throws(Error) -> Void
-            ) async throws(Error) -> Void
-    ) {
-        self.init(id: id, priority: priority, shouldActivate: shouldActivate, provide: provideScope)
-    }
-
-    @available(*, deprecated, renamed: "provide")
-    public var provideScope:
-        @Sendable (
-            Test.Plan.Entry,
-            Test.Trait.Collection,
-            @Sendable () async throws(Error) -> Void
-        ) async throws(Error) -> Void
-    {
-        get { provide }
-        set { provide = newValue }
     }
 }

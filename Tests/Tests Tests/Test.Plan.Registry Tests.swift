@@ -3,14 +3,14 @@ import Tests_Test_Support
 
 extension Test::Test.Plan.Registry {
     @Suite
-    struct Test {
+    struct `Registry Tests` {
         @Suite struct Unit {}
     }
 }
 
 // MARK: - Unit
 
-extension Test::Test.Plan.Registry.Test.Unit {
+extension Test::Test.Plan.Registry.`Registry Tests`.Unit {
     @Test
     func `init creates empty registry`() {
         let registry = Test::Test.Plan.Registry()

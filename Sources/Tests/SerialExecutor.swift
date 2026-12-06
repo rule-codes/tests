@@ -83,18 +83,3 @@ nonisolated(unsafe)
             mutating: symbol.assumingMemoryBound(to: TaskEnqueueHook?.self)
         )
     }()
-
-@available(*, deprecated, renamed: "serialized(operation:)")
-@MainActor
-public func withSerialExecutor<E: Swift.Error>(
-    @_implicitSelfCapture operation: @isolated(any) () async throws(E) -> Void
-) async throws(E) {
-    try await serialized(operation: operation)
-}
-
-@available(*, deprecated, renamed: "serialized(operation:)")
-public func withSerialExecutor<E: Swift.Error>(
-    operation: () throws(E) -> Void
-) throws(E) {
-    try serialized(operation: operation)
-}

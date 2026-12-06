@@ -3,7 +3,7 @@ import Tests_Test_Support
 
 extension Test::Test.Snapshot.Counter {
     @Suite
-    struct Test {
+    struct `Counter Tests` {
         @Suite struct Unit {}
         @Suite struct `Edge Case` {}
     }
@@ -11,7 +11,7 @@ extension Test::Test.Snapshot.Counter {
 
 // MARK: - Unit
 
-extension Test::Test.Snapshot.Counter.Test.Unit {
+extension Test::Test.Snapshot.Counter.`Counter Tests`.Unit {
     @Test
     func `next returns sequential values for same key`() {
         let counter = Test::Test.Snapshot.Counter()
@@ -61,7 +61,7 @@ extension Test::Test.Snapshot.Counter.Test.Unit {
 
 // MARK: - EdgeCase
 
-extension Test::Test.Snapshot.Counter.Test.`Edge Case` {
+extension Test::Test.Snapshot.Counter.`Counter Tests`.`Edge Case` {
     @Test
     func `fresh counter returns 1 for first call`() {
         let counter = Test::Test.Snapshot.Counter()

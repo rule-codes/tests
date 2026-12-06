@@ -86,13 +86,3 @@ extension Test.Exclusion.Controller {
         }
     }
 }
-
-extension Test.Exclusion.Controller {
-    @available(*, deprecated, renamed: "exclusive(group:_:)")
-    public func withExclusiveAccess<T: Sendable, E: Swift.Error>(
-        group: Swift.String,
-        _ operation: @Sendable () async throws(E) -> T
-    ) async throws(E) -> T {
-        try await exclusive(group: group, operation)
-    }
-}

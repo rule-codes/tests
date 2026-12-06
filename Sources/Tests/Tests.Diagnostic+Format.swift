@@ -318,8 +318,3 @@ extension Tests.Diagnostic {
         return result
     }
 }
-
-extension Tests.Diagnostic {
-    @available(*, deprecated, renamed: "json()")
-    public func jsonBlock() -> Swift.String { json() }
-}

@@ -57,7 +57,7 @@ extension Tests.History.Analysis {
 
         let sorted = records.sorted { $0.timestamp < $1.timestamp }
         let values = sorted.map { $0.value }
-        let trend = Test.Benchmark.Trend.init(mannKendall: values)
+        let trend = Test.Benchmark.Trend(mannKendall: values)
 
         guard let earliest = sorted.first?.value, let latest = sorted.last?.value else {
             return nil
@@ -81,29 +81,7 @@ extension Tests.History.Analysis {
 }
 
 extension Tests.History.Analysis {
-    @available(*, deprecated, message: "rewrite: init(trend: $0, records: Cardinal(UInt(clamping: $1)), latest: $2, earliest: $3, overallChange: $4)")
-    public init(
-        trend: Test.Benchmark.Trend,
-        recordCount: Int,
-        latestValue: Swift.Duration,
-        earliestValue: Swift.Duration,
-        overallChange: Double
-    ) {
-        self.init(
-            trend: trend,
-            records: Cardinal(UInt(clamping: recordCount)),
-            latest: latestValue,
-            earliest: earliestValue,
-            overallChange: overallChange
-        )
-    }
 
     @available(*, deprecated, message: "records is a Cardinal")
     public var recordCount: Int { Int(clamping: records) }
-
-    @available(*, deprecated, renamed: "latest")
-    public var latestValue: Swift.Duration { latest }
-
-    @available(*, deprecated, renamed: "earliest")
-    public var earliestValue: Swift.Duration { earliest }
 }

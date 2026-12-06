@@ -3,7 +3,7 @@ import Tests_Test_Support
 
 extension Test::Test.Body {
     @Suite
-    struct Test {
+    struct `Body Tests` {
         @Suite struct Unit {}
         @Suite struct `Edge Case` {}
     }
@@ -11,7 +11,7 @@ extension Test::Test.Body {
 
 // MARK: - Unit
 
-extension Test::Test.Body.Test.Unit {
+extension Test::Test.Body.`Body Tests`.Unit {
     @Test
     func `sync factory creates synchronous body`() {
         let body = Test::Test.Body.sync {}
@@ -89,7 +89,7 @@ extension Test::Test.Body.Test.Unit {
 
 // MARK: - EdgeCase
 
-extension Test::Test.Body.Test.`Edge Case` {
+extension Test::Test.Body.`Body Tests`.`Edge Case` {
     @Test
     func `caught error stores type and description`() async {
         struct SpecificError: Swift.Error, Swift.CustomStringConvertible {

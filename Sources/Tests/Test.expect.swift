@@ -36,7 +36,7 @@ public func expect(
     column: Int = #column
 ) -> Test.Expectation {
     let holds = condition()
-    let location = Source.Location.init(fileID: fileID, filePath: filePath, line: Text.Line.Number(UInt(line)), column: Text.Line.Column(_unchecked: Cardinal(UInt(column))))
+    let location = Source.Location(fileID: fileID, filePath: filePath, line: Text.Line.Number(UInt(line)), column: Text.Line.Column(_unchecked: Cardinal(UInt(column))))
 
     let expression = Test.Expression(
         id: _nextExpressionID(),
@@ -98,7 +98,7 @@ public func expect<T: Equatable>(
     line: Int = #line,
     column: Int = #column
 ) -> Test.Expectation {
-    let location = Source.Location.init(fileID: fileID, filePath: filePath, line: Text.Line.Number(UInt(line)), column: Text.Line.Column(_unchecked: Cardinal(UInt(column))))
+    let location = Source.Location(fileID: fileID, filePath: filePath, line: Text.Line.Number(UInt(line)), column: Text.Line.Column(_unchecked: Cardinal(UInt(column))))
 
     let expression = Test.Expression(
         id: _nextExpressionID(),

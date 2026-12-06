@@ -80,7 +80,7 @@ let package = Package(
             url: "https://github.com/rule-codes/sample",
             branch: "main"
         ),
-        .package(url: "https://github.com/rule-codes/environment", branch: "main", traits: [.defaults, "TestApple"]),
+        .package(url: "https://github.com/rule-codes/environment", branch: "main", traits: [.defaults, "Test", "TestApple"]),
         .package(url: "https://github.com/rule-codes/witnesses", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/html-render",
@@ -184,13 +184,6 @@ let package = Package(
                 .product(name: "HTML Render", package: "html-render"),
             ],
             path: "Tests/Tests Tests"
-        ),
-        .testTarget(
-            name: "Tests Complexity Smoke Tests",
-            dependencies: [
-                .target(name: "Tests")
-            ],
-            path: "Tests/Tests Complexity Smoke Tests"
         ),
     ],
     swiftLanguageModes: [.v6]

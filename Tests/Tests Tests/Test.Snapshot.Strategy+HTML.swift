@@ -14,7 +14,7 @@ where Value: WHATWG.HTML.Document.`Protocol`, Format == Swift.String {
             diffing: Test::Test.Snapshot.Diffing.lines,
             snapshot: { value in
                 WHATWG.HTML.Context.Configuration.$current.withValue(configuration) {
-                    do {
+                    do throws(WHATWG.HTML.Context.Configuration.Error) {
                         return try Swift.String(value, configuration: configuration)
                     } catch {
                         Issue.record("HTML rendering failed: \(error)")
@@ -37,7 +37,7 @@ extension Test::Test.Snapshot.Strategy where Value: WHATWG.HTML.View, Format == 
             diffing: Test::Test.Snapshot.Diffing.lines,
             snapshot: { value in
                 WHATWG.HTML.Context.Configuration.$current.withValue(configuration) {
-                    do {
+                    do throws(WHATWG.HTML.Context.Configuration.Error) {
                         return try Swift.String(value, configuration: configuration)
                     } catch {
                         Issue.record("HTML rendering failed: \(error)")

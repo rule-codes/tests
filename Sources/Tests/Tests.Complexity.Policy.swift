@@ -95,74 +95,10 @@ extension Tests.Complexity.Policy {
 }
 
 extension Tests.Complexity.Policy {
-    // swift-format-ignore
-    @available(*, deprecated, message: "rewrite: init(candidates: $0, minimum: (points: Cardinal(UInt(clamping: $1)), scale: $2), floor: (logLog: $3, candidate: $4), separation: (high: $5, medium: $6), exponentConsistencyTolerance: $7, variation: $8)")
-    public init(
-        candidateClasses: [Test.Benchmark.Complexity.Class],
-        minimumSizePoints: Int,
-        minimumScaleRange: Double,
-        logLogRSquaredFloor: Double,
-        candidateRSquaredFloor: Double,
-        highSeparationThreshold: Double,
-        mediumSeparationThreshold: Double,
-        exponentConsistencyTolerance: Double,
-        constantCVThreshold: Double
-    ) {
-        self.init(
-            candidates: candidateClasses,
-            minimum: (points: Cardinal(UInt(clamping: minimumSizePoints)), scale: minimumScaleRange),
-            floor: (logLog: logLogRSquaredFloor, candidate: candidateRSquaredFloor),
-            separation: (high: highSeparationThreshold, medium: mediumSeparationThreshold),
-            exponentConsistencyTolerance: exponentConsistencyTolerance,
-            variation: constantCVThreshold
-        )
-    }
-
-    @available(*, deprecated, renamed: "candidates")
-    public var candidateClasses: [Test.Benchmark.Complexity.Class] {
-        get { candidates }
-        set { candidates = newValue }
-    }
 
     @available(*, deprecated, message: "minimum.points is a Cardinal")
     public var minimumSizePoints: Int {
         get { Int(clamping: minimum.points) }
         set { minimum.points = Cardinal(UInt(clamping: newValue)) }
-    }
-
-    @available(*, deprecated, renamed: "minimum.scale")
-    public var minimumScaleRange: Double {
-        get { minimum.scale }
-        set { minimum.scale = newValue }
-    }
-
-    @available(*, deprecated, renamed: "floor.logLog")
-    public var logLogRSquaredFloor: Double {
-        get { floor.logLog }
-        set { floor.logLog = newValue }
-    }
-
-    @available(*, deprecated, renamed: "floor.candidate")
-    public var candidateRSquaredFloor: Double {
-        get { floor.candidate }
-        set { floor.candidate = newValue }
-    }
-
-    @available(*, deprecated, renamed: "separation.high")
-    public var highSeparationThreshold: Double {
-        get { separation.high }
-        set { separation.high = newValue }
-    }
-
-    @available(*, deprecated, renamed: "separation.medium")
-    public var mediumSeparationThreshold: Double {
-        get { separation.medium }
-        set { separation.medium = newValue }
-    }
-
-    @available(*, deprecated, renamed: "variation")
-    public var constantCVThreshold: Double {
-        get { variation }
-        set { variation = newValue }
     }
 }

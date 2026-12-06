@@ -36,7 +36,7 @@ extension Test.Trait.Scope.Provider {
         // TRACKING: upstream Swift gap — rethrows to typed-throws inference.
         do {
             try await withoutActuallyEscaping(operation) { escapingOp in
-                try await _withTimeout(limit, operation: escapingOp)
+                try await _withTimeout(limit, clock: ContinuousClock(), operation: escapingOp)
             }
         } catch let error as Self.Error {
             throw error
@@ -90,6 +90,7 @@ extension Test.Trait.Scope.Provider {
     @Sendable
     private static func _withTimeout(
         _ timeout: Swift.Duration,
+        clock: some Clock<Swift.Duration>,
         operation: @escaping @Sendable () async throws(Error) -> Void
     ) async throws(Error) {
         do {
@@ -98,7 +99,7 @@ extension Test.Trait.Scope.Provider {
                     try await operation()
                 }
                 group.addTask {
-                    try await Task.sleep(for: timeout)
+                    try await clock.sleep(for: timeout)
                     throw _Timeout(limit: timeout)
                 }
                 try await group.next()

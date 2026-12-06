@@ -1,15 +1,17 @@
 import Testing
 import Tests_Test_Support
 
-@Suite
-struct TestRequireTests {
-    @Suite struct Runner {}
-    @Suite struct Unit {}
+extension Test::Test {
+    @Suite
+    struct `require Tests` {
+        @Suite struct Integration {}
+        @Suite struct Unit {}
+    }
 }
 
 // MARK: - Runner
 
-extension TestRequireTests.Runner {
+extension Test::Test.`require Tests`.Integration {
 
     @Test
     func `failing require causes test failure`() async {
@@ -19,7 +21,7 @@ extension TestRequireTests.Runner {
         }
         let plan = registry.finalize()
 
-        let (reporter, _) = SpyReporter.make()
+        let (reporter, _) = Test::Test.Reporter.Spy.make()
         let runner = Test::Test.Runner(reporter: reporter)
         let result = await runner.run(plan)
 
@@ -35,7 +37,7 @@ extension TestRequireTests.Runner {
         }
         let plan = registry.finalize()
 
-        let (reporter, spy) = SpyReporter.make()
+        let (reporter, spy) = Test::Test.Reporter.Spy.make()
         let runner = Test::Test.Runner(reporter: reporter)
         _ = await runner.run(plan)
 
@@ -56,7 +58,7 @@ extension TestRequireTests.Runner {
         }
         let plan = registry.finalize()
 
-        let (reporter, spy) = SpyReporter.make()
+        let (reporter, spy) = Test::Test.Reporter.Spy.make()
         let runner = Test::Test.Runner(reporter: reporter)
         _ = await runner.run(plan)
 
@@ -79,7 +81,7 @@ extension TestRequireTests.Runner {
         }
         let plan = registry.finalize()
 
-        let (reporter, spy) = SpyReporter.make()
+        let (reporter, spy) = Test::Test.Reporter.Spy.make()
         let runner = Test::Test.Runner(reporter: reporter)
         _ = await runner.run(plan)
 
@@ -104,7 +106,7 @@ extension TestRequireTests.Runner {
         }
         let plan = registry.finalize()
 
-        let (reporter, spy) = SpyReporter.make()
+        let (reporter, spy) = Test::Test.Reporter.Spy.make()
         let runner = Test::Test.Runner(reporter: reporter)
         _ = await runner.run(plan)
 
@@ -127,7 +129,7 @@ extension TestRequireTests.Runner {
         }
         let plan = registry.finalize()
 
-        let (reporter, spy) = SpyReporter.make()
+        let (reporter, spy) = Test::Test.Reporter.Spy.make()
         let runner = Test::Test.Runner(reporter: reporter)
         let result = await runner.run(plan)
 
@@ -145,14 +147,14 @@ extension TestRequireTests.Runner {
 
 // MARK: - Unit
 
-extension TestRequireTests.Unit {
+extension Test::Test.`require Tests`.Unit {
 
     @Test
     func `require registers with collector when present`() {
         let collector = Test::Test.Expectation.Collector()
         Test::Test.Expectation.Collector.with(collector) {
-            try? require(true)
-            try? require(false)
+            #expect(throws: Never.self) { try require(true) }
+            #expect(throws: Test::Test.Requirement.Failed.self) { try require(false) }
         }
         let expectations = collector.drain()
         #expect(expectations.count == 2)
@@ -166,8 +168,8 @@ extension TestRequireTests.Unit {
     func `require unwrap registers with collector`() {
         let collector = Test::Test.Expectation.Collector()
         Test::Test.Expectation.Collector.with(collector) {
-            _ = try? require(Optional(42))
-            _ = try? require(nil as Int?)
+            #expect(throws: Never.self) { try require(Optional(42)) }
+            #expect(throws: Test::Test.Requirement.Failed.self) { try require(nil as Int?) }
         }
         let expectations = collector.drain()
         #expect(expectations.count == 2)
@@ -181,8 +183,8 @@ extension TestRequireTests.Unit {
     func `require equality registers with collector`() {
         let collector = Test::Test.Expectation.Collector()
         Test::Test.Expectation.Collector.with(collector) {
-            try? require(1, equals: 1)
-            try? require(1, equals: 2)
+            #expect(throws: Never.self) { try require(1, equals: 1) }
+            #expect(throws: Test::Test.Requirement.Failed.self) { try require(1, equals: 2) }
         }
         let expectations = collector.drain()
         #expect(expectations.count == 2)

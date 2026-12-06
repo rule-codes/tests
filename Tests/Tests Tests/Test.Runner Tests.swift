@@ -4,15 +4,14 @@ import Tests_Test_Support
 
 extension Test::Test.Runner {
     @Suite
-    struct Test {
-        @Suite struct Expectations {}
-        @Suite struct `Events` {}
+    struct `Runner Tests` {
+        @Suite struct Integration {}
     }
 }
 
 // MARK: - Expectations
 
-extension Test::Test.Runner.Test.Expectations {
+extension Test::Test.Runner.`Runner Tests`.Integration {
 
     @Test
     func `failing expect causes test failure`() async {
@@ -22,7 +21,7 @@ extension Test::Test.Runner.Test.Expectations {
         }
         let plan = registry.finalize()
 
-        let (reporter, _) = SpyReporter.make()
+        let (reporter, _) = Test::Test.Reporter.Spy.make()
         let runner = Test::Test.Runner(reporter: reporter)
         let result = await runner.run(plan)
 
@@ -38,7 +37,7 @@ extension Test::Test.Runner.Test.Expectations {
         }
         let plan = registry.finalize()
 
-        let (reporter, _) = SpyReporter.make()
+        let (reporter, _) = Test::Test.Reporter.Spy.make()
         let runner = Test::Test.Runner(reporter: reporter)
         let result = await runner.run(plan)
 
@@ -56,7 +55,7 @@ extension Test::Test.Runner.Test.Expectations {
         }
         let plan = registry.finalize()
 
-        let (reporter, spy) = SpyReporter.make()
+        let (reporter, spy) = Test::Test.Reporter.Spy.make()
         let runner = Test::Test.Runner(reporter: reporter)
         let result = await runner.run(plan)
 
@@ -75,7 +74,7 @@ extension Test::Test.Runner.Test.Expectations {
         registry.add(id: .stub("fail")) { expect(false) }
         let plan = registry.finalize()
 
-        let (reporter, _) = SpyReporter.make()
+        let (reporter, _) = Test::Test.Reporter.Spy.make()
         let runner = Test::Test.Runner(reporter: reporter)
         let result = await runner.run(plan)
 
@@ -84,7 +83,7 @@ extension Test::Test.Runner.Test.Expectations {
     }
 }
 
-extension Test::Test.Runner.Test.Expectations {
+extension Test::Test.Runner.`Runner Tests`.Integration {
 
     @Test
     func `snapshots modifier installs its configuration under the default runner`() async {
@@ -103,7 +102,7 @@ extension Test::Test.Runner.Test.Expectations {
         }
         let plan = registry.finalize()
 
-        let (reporter, _) = SpyReporter.make()
+        let (reporter, _) = Test::Test.Reporter.Spy.make()
         let runner = Test::Test.Runner(reporter: reporter)
         let result = await runner.run(plan)
 
@@ -114,7 +113,7 @@ extension Test::Test.Runner.Test.Expectations {
 
 // MARK: - Events
 
-extension Test::Test.Runner.Test.Events {
+extension Test::Test.Runner.`Runner Tests`.Integration {
 
     @Test
     func `expectationChecked events are emitted`() async {
@@ -124,7 +123,7 @@ extension Test::Test.Runner.Test.Events {
         }
         let plan = registry.finalize()
 
-        let (reporter, spy) = SpyReporter.make()
+        let (reporter, spy) = Test::Test.Reporter.Spy.make()
         let runner = Test::Test.Runner(reporter: reporter)
         _ = await runner.run(plan)
 
@@ -142,7 +141,7 @@ extension Test::Test.Runner.Test.Events {
         }
         let plan = registry.finalize()
 
-        let (reporter, spy) = SpyReporter.make()
+        let (reporter, spy) = Test::Test.Reporter.Spy.make()
         let runner = Test::Test.Runner(reporter: reporter)
         _ = await runner.run(plan)
 

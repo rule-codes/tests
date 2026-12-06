@@ -25,9 +25,7 @@ private typealias SUT = Test::Test
 /// regressions if thresholds are tuned.
 extension `Tests.Complexity Tests`.Test {
     @Suite struct Calibration {
-        @Suite struct `Power Law` {}
-        @Suite struct `Non Power Law` {}
-        @Suite struct `Ambiguity` {}
+        @Suite struct Unit {}
     }
 }
 
@@ -57,7 +55,7 @@ extension `Tests.Complexity Tests`.Test.Calibration {
 
 // MARK: - Power Law Classes
 
-extension `Tests.Complexity Tests`.Test.Calibration.`Power Law` {
+extension `Tests.Complexity Tests`.Test.Calibration.Unit {
 
     @Test
     func `O(1) constant`() {
@@ -141,7 +139,7 @@ extension `Tests.Complexity Tests`.Test.Calibration.`Power Law` {
 
 // MARK: - Non-Power-Law Classes
 
-extension `Tests.Complexity Tests`.Test.Calibration.`Non Power Law` {
+extension `Tests.Complexity Tests`.Test.Calibration.Unit {
 
     @Test
     func `O(log n) logarithmic`() {
@@ -174,7 +172,7 @@ extension `Tests.Complexity Tests`.Test.Calibration.`Non Power Law` {
 
 // MARK: - Ambiguity Cases
 
-extension `Tests.Complexity Tests`.Test.Calibration.Ambiguity {
+extension `Tests.Complexity Tests`.Test.Calibration.Unit {
 
     @Test
     func `linear vs linearithmic ambiguity is reported`() {

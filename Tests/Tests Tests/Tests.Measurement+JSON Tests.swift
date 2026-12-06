@@ -2,13 +2,13 @@ import JSON
 import Testing
 import Tests_Test_Support
 
-extension Test::Test.Benchmark.Measurement.Test {
+extension Test::Test.Benchmark.Measurement.`Measurement Tests` {
     @Suite struct JSON {}
 }
 
 // MARK: - JSON
 
-extension Test::Test.Benchmark.Measurement.Test.JSON {
+extension Test::Test.Benchmark.Measurement.`Measurement Tests`.JSON {
     @Test
     func `serialize and deserialize preserves durations`() throws {
         let original = Test::Test.Benchmark.Measurement(durations: [

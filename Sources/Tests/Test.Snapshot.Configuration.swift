@@ -155,39 +155,3 @@ extension Test.Snapshot {
         )
     }
 }
-
-extension Test.Snapshot.Configuration {
-    @available(*, deprecated, renamed: "init(recording:directory:subdirectory:)")
-    @_disfavoredOverload
-    public init(
-        recording: Test.Snapshot.Recording = .missing,
-        snapshotDirectory: File.Path?,
-        subdirectory: File.Path.Component? = nil
-    ) {
-        self.init(recording: recording, directory: snapshotDirectory, subdirectory: subdirectory)
-    }
-
-    @available(*, deprecated, renamed: "directory")
-    public var snapshotDirectory: File.Path? {
-        get { directory }
-        set { directory = newValue }
-    }
-}
-
-extension Test.Snapshot {
-    @available(*, deprecated, renamed: "with(_:operation:)")
-    public static func withConfiguration<T, E: Swift.Error>(
-        _ configuration: Configuration,
-        operation: () throws(E) -> T
-    ) throws(E) -> T {
-        try with(configuration, operation: operation)
-    }
-
-    @available(*, deprecated, renamed: "with(_:operation:)")
-    public static func withConfiguration<T, E: Swift.Error>(
-        _ configuration: Configuration,
-        operation: () async throws(E) -> T
-    ) async throws(E) -> T {
-        try await with(configuration, operation: operation)
-    }
-}

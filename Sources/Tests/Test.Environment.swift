@@ -107,30 +107,6 @@ extension Test.Environment {
 }
 
 extension Test.Environment {
-    // swift-format-ignore
-    @available(*, deprecated, message: "rewrite: init(architecture: $0, processors: .init(physical: Cardinal(UInt(clamping: $1)), logical: Cardinal(UInt(clamping: $2))), memoryBytes: $3, version: .init(system: $4, swift: $5), optimization: $6, features: $7)")
-    public init(
-        architecture: Swift.String,
-        physicalCPUCount: Int,
-        logicalCPUCount: Int,
-        memoryBytes: Cardinal,
-        osVersion: Swift.String,
-        swiftVersion: Swift.String,
-        optimization: Optimization,
-        features: Features
-    ) {
-        self.init(
-            architecture: architecture,
-            processors: .init(
-                physical: Cardinal(UInt(clamping: physicalCPUCount)),
-                logical: Cardinal(UInt(clamping: logicalCPUCount))
-            ),
-            memoryBytes: memoryBytes,
-            version: .init(system: osVersion, swift: swiftVersion),
-            optimization: optimization,
-            features: features
-        )
-    }
 
     @available(*, deprecated, message: "processors.physical is a Cardinal")
     public var physicalCPUCount: Int {
@@ -142,17 +118,5 @@ extension Test.Environment {
     public var logicalCPUCount: Int {
         get { Int(clamping: processors.logical) }
         set { processors.logical = Cardinal(UInt(clamping: newValue)) }
-    }
-
-    @available(*, deprecated, renamed: "version.system")
-    public var osVersion: Swift.String {
-        get { version.system }
-        set { version.system = newValue }
-    }
-
-    @available(*, deprecated, renamed: "version.swift")
-    public var swiftVersion: Swift.String {
-        get { version.swift }
-        set { version.swift = newValue }
     }
 }

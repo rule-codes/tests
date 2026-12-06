@@ -4,14 +4,14 @@ import Text
 
 extension Test::Test.Requirement.Failed {
     @Suite
-    struct Test {
+    struct `Failed Tests` {
         @Suite struct Unit {}
     }
 }
 
 // MARK: - Unit
 
-extension Test::Test.Requirement.Failed.Test.Unit {
+extension Test::Test.Requirement.Failed.`Failed Tests`.Unit {
     @Test
     func `init stores message and sourceLocation`() {
         let location = Source.Location(

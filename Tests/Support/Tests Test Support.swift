@@ -40,16 +40,18 @@ extension Test::Test.Plan.Entry {
     }
 }
 
-// MARK: - Spy Sink
+// MARK: - Spy
 
-/// A sink that captures all events for test assertions.
-public final class SpySink: Test::Test.Reporter.Sink.Implementation, @unchecked Sendable {
-    private let _events = Mutex<[Test::Test.Event]>([])
+extension Test::Test.Reporter {
+    /// A sink that captures all events for test assertions.
+    public final class Spy: Test::Test.Reporter.Sink.Implementation, @unchecked Sendable {
+        private let _events = Mutex<[Test::Test.Event]>([])
 
-    public init() {}
+        public init() {}
+    }
 }
 
-extension SpySink {
+extension Test::Test.Reporter.Spy {
     public var events: [Test::Test.Event] {
         _events.withLock { $0 }
     }
@@ -59,16 +61,10 @@ extension SpySink {
     }
 
     public func finish() async {}
-}
 
-// MARK: - Spy Reporter
-
-/// Creates a reporter + spy pair for test assertions.
-public enum SpyReporter {}
-
-extension SpyReporter {
-    public static func make() -> (Test::Test.Reporter, SpySink) {
-        let spy = SpySink()
+    /// Creates a reporter and the spy that captures its events.
+    public static func make() -> (Test::Test.Reporter, Test::Test.Reporter.Spy) {
+        let spy = Test::Test.Reporter.Spy()
         let reporter = Test::Test.Reporter {
             Test::Test.Reporter.Sink(spy)
         }
@@ -92,7 +88,7 @@ extension Test::Test.ID {
 }
 
 extension Source.Location {
-    public static func stub(line: Int = 1, column: Int = 1) -> Self {
-        .init(fileID: "TestModule/Stub.swift", line: Text.Line.Number(UInt(line)), column: Text.Line.Column(_unchecked: Cardinal(UInt(column))))
+    public static func stub(line: Text.Line.Number = 1, column: Text.Line.Column = 1) -> Self {
+        .init(fileID: "TestModule/Stub.swift", line: line, column: column)
     }
 }

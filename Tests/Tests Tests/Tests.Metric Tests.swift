@@ -3,14 +3,14 @@ import Tests_Test_Support
 
 extension Test::Test.Benchmark.Metric {
     @Suite
-    struct Test {
+    struct `Metric Tests` {
         @Suite struct Unit {}
     }
 }
 
 // MARK: - Unit
 
-extension Test::Test.Benchmark.Metric.Test.Unit {
+extension Test::Test.Benchmark.Metric.`Metric Tests`.Unit {
     @Test
     func `each case extracts correct field from measurement`() {
         let measurement = Test::Test.Benchmark.Measurement(durations: [
