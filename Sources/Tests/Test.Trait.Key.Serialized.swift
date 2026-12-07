@@ -1,9 +1,9 @@
 extension Test.Trait {
-    /// Witness key for serial execution.
+    /// Dependency key for serial execution.
     public struct Serialized: Sendable {}
 }
 
-extension Test.Trait.Serialized: Witness.Key {
+extension Test.Trait.Serialized: Dependency.Key {
     public typealias Value = Bool
 
     @inlinable

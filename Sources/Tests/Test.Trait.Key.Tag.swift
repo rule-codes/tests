@@ -9,11 +9,11 @@ public import Set_Ordered
 public import Storage
 
 extension Test.Trait {
-    /// Witness key for tag collection.
+    /// Dependency key for tag collection.
     public struct Tag: Sendable {}
 }
 
-extension Test.Trait.Tag: Witness.Key {
+extension Test.Trait.Tag: Dependency.Key {
     public typealias Value = __SetOrdered<
         Buffer<
             Hash.Indexed<

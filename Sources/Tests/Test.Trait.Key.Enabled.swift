@@ -1,5 +1,5 @@
 extension Test.Trait {
-    /// Witness key for enabled/disabled state.
+    /// Dependency key for enabled/disabled state.
     public struct Enabled: Sendable {
         /// Whether the test is enabled.
         public let isEnabled: Bool
@@ -15,7 +15,7 @@ extension Test.Trait {
     }
 }
 
-extension Test.Trait.Enabled: Witness.Key {
+extension Test.Trait.Enabled: Dependency.Key {
     public typealias Value = Test.Trait.Enabled?
 
     @inlinable

@@ -1,5 +1,5 @@
 extension Test.Trait {
-    /// Witness key for snapshot configuration.
+    /// Dependency key for snapshot configuration.
     public struct Snapshot: Sendable {
         /// The snapshot configuration the scope installs.
         public let configuration: Test.Snapshot.Configuration
@@ -16,7 +16,7 @@ extension Test.Trait {
     }
 }
 
-extension Test.Trait.Snapshot: Witness.Key {
+extension Test.Trait.Snapshot: Dependency.Key {
     public typealias Value = Test.Trait.Snapshot?
 
     @inlinable

@@ -1,5 +1,5 @@
 extension Test.Trait {
-    /// Witness key for bug reference.
+    /// Dependency key for bug reference.
     public struct Bug: Sendable {
         /// The bug tracker identifier.
         public let id: Swift.String
@@ -15,7 +15,7 @@ extension Test.Trait {
     }
 }
 
-extension Test.Trait.Bug: Witness.Key {
+extension Test.Trait.Bug: Dependency.Key {
     public typealias Value = Test.Trait.Bug?
 
     @inlinable

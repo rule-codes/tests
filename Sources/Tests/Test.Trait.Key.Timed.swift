@@ -1,9 +1,9 @@
 extension Test.Trait {
-    /// Witness key for timed benchmark configuration.
+    /// Dependency key for timed benchmark configuration.
     public struct Timed: Sendable {}
 }
 
-extension Test.Trait.Timed: Witness.Key {
+extension Test.Trait.Timed: Dependency.Key {
     public typealias Value = Test.Benchmark.Configuration?
 
     @inlinable

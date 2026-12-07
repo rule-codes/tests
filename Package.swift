@@ -27,6 +27,7 @@ let package = Package(
             branch: "main"
         ),
         .package(url: "https://github.com/rule-codes/test", branch: "main"),
+        .package(url: "https://github.com/rule-codes/source", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/binary",
             branch: "main"
@@ -81,7 +82,6 @@ let package = Package(
             branch: "main"
         ),
         .package(url: "https://github.com/rule-codes/environment", branch: "main", traits: [.defaults, "Test", "TestApple"]),
-        .package(url: "https://github.com/rule-codes/witnesses", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/html-render",
             branch: "main"
@@ -110,6 +110,7 @@ let package = Package(
         .target(
             name: "Tests",
             dependencies: [
+                .product(name: "Source", package: "source"),
                 .product(name: "Test", package: "test"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Ownership", package: "ownership"),
@@ -118,7 +119,6 @@ let package = Package(
                 .product(name: "Kernel", package: "kernel"),
                 .product(name: "Environment", package: "environment"),
                 .product(name: "Environment Test", package: "environment"),
-                .product(name: "Witnesses", package: "witnesses"),
                 .product(name: "Set", package: "set"),
                 .product(name: "Set Ordered", package: "set"),
                 .product(name: "Tree Keyed", package: "tree"),

@@ -1,9 +1,9 @@
 extension Test.Trait {
-    /// Witness key for time limit configuration.
+    /// Dependency key for time limit configuration.
     public struct Timeout: Sendable {}
 }
 
-extension Test.Trait.Timeout: Witness.Key {
+extension Test.Trait.Timeout: Dependency.Key {
     public typealias Value = Swift.Duration?
 
     @inlinable

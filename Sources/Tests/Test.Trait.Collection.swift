@@ -2,18 +2,18 @@ extension Test.Trait {
     /// A type-safe, extensible collection of traits backed by ``Witness/Values``.
     public struct Collection: Sendable {
         /// The underlying witness values storage.
-        public var storage: Witness.Values
+        public var storage: Dependency.Values
 
         /// Creates an empty trait collection.
         public init() {
-            self.storage = Witness.Values()
+            self.storage = Dependency.Values()
         }
 
         /// Converts from the Layer 1 enum-based trait array.
         ///
         /// - Parameter traits: The array of enum-based traits to convert.
         public init(from traits: [Test.Trait]) {
-            self.storage = Witness.Values()
+            self.storage = Dependency.Values()
             for trait in traits {
                 switch trait.kind {
                 case .timeLimit(let duration):
@@ -46,7 +46,7 @@ extension Test.Trait {
         ///
         /// - Parameter modifiers: The modifiers to apply.
         public init(modifiers: [Modifier]) {
-            self.storage = Witness.Values()
+            self.storage = Dependency.Values()
             for modifier in modifiers {
                 modifier.apply(to: &self)
             }
@@ -56,7 +56,7 @@ extension Test.Trait {
 
 extension Test.Trait.Collection {
     /// Type-safe subscript for any witness key.
-    public subscript<K: Witness.Key>(key: K.Type) -> K.Value
+    public subscript<K: Dependency.Key>(key: K.Type) -> K.Value
     where K.Value: Copyable, K.Value: Escapable {
         get { storage[key] }
         set { storage[key] = newValue }

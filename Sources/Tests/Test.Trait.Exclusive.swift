@@ -1,5 +1,5 @@
 extension Test.Trait {
-    /// Witness key for mutual exclusion.
+    /// Dependency key for mutual exclusion.
     public struct Exclusive: Sendable {
         /// The exclusion group name.
         public let group: Swift.String
@@ -16,7 +16,7 @@ extension Test.Trait.Exclusive {
     public static let globalGroup = "__global__"
 }
 
-extension Test.Trait.Exclusive: Witness.Key {
+extension Test.Trait.Exclusive: Dependency.Key {
     public typealias Value = Test.Trait.Exclusive?
 
     @inlinable
