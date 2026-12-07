@@ -1,3 +1,4 @@
+public import Dependency
 extension Test.Trait {
     /// Dependency key for time limit configuration.
     public struct Timeout: Sendable {}

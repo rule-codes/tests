@@ -1,3 +1,4 @@
+public import Dependency
 extension Test.Trait {
     /// Dependency key for bug reference.
     public struct Bug: Sendable {

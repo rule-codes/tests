@@ -1,3 +1,4 @@
+public import Dependency
 extension Test.Trait {
     /// Dependency key for timed benchmark configuration.
     public struct Timed: Sendable {}

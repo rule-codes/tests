@@ -4,5 +4,4 @@
 @_exported public import Set_Ordered
 @_exported public import Test
 @_exported public import Tree_Keyed
-@_exported public import Dependency
 @_exported public import Source

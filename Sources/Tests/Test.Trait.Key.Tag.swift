@@ -1,3 +1,4 @@
+public import Dependency
 public import Buffer
 public import Buffer_Linear
 public import Buffer_Sharing

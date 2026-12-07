@@ -1,3 +1,4 @@
+public import Dependency
 extension Test.Trait {
     /// Dependency key for snapshot configuration.
     public struct Snapshot: Sendable {

@@ -1,3 +1,4 @@
+public import Dependency
 extension Test.Trait {
     /// Dependency key for enabled/disabled state.
     public struct Enabled: Sendable {
