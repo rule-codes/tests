@@ -7,14 +7,14 @@ extension Test.Trait {
 
         /// Creates an empty trait collection.
         public init() {
-            self.storage = Dependency.Values()
+            self.storage = .init()
         }
 
         /// Converts from the Layer 1 enum-based trait array.
         ///
         /// - Parameter traits: The array of enum-based traits to convert.
         public init(from traits: [Test.Trait]) {
-            self.storage = Dependency.Values()
+            self.storage = .init()
             for trait in traits {
                 switch trait.kind {
                 case .timeLimit(let duration):
@@ -47,7 +47,7 @@ extension Test.Trait {
         ///
         /// - Parameter modifiers: The modifiers to apply.
         public init(modifiers: [Modifier]) {
-            self.storage = Dependency.Values()
+            self.storage = .init()
             for modifier in modifiers {
                 modifier.apply(to: &self)
             }
