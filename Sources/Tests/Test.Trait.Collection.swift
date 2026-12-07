@@ -1,6 +1,6 @@
 public import Dependency
 extension Test.Trait {
-    /// A type-safe, extensible collection of traits backed by ``Witness/Values``.
+    /// A type-safe, extensible collection of traits backed by ``Dependency/Values``.
     public struct Collection: Sendable {
         /// The underlying witness values storage.
         public var storage: Dependency.Values

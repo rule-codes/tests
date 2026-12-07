@@ -9,7 +9,6 @@ import Kernel
 #endif
 import Memory_Mapping
 import Thread
-public import Witness
 
 extension Test.Trait.Scope {
     /// A scope provider that wraps test execution with trait-specific behavior.
@@ -17,7 +16,7 @@ extension Test.Trait.Scope {
     /// Scope providers replace the hardcoded execution chain in the runner.
     /// Each provider checks whether it should activate for a given trait collection,
     /// and if so, wraps the test execution with its behavior.
-    public struct Provider: Sendable, Witness.`Protocol` {
+    public struct Provider: Sendable {
         /// Unique identifier for this provider.
         public let id: Swift.String
 
