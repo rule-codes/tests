@@ -61,7 +61,8 @@ let package = Package(
             branch: "main",
             traits: ["Dictionary"]
         ),
-        .package(url: "https://github.com/rule-codes/kernel", branch: "main", traits: [.defaults, "Loader"]),
+        .package(url: "https://github.com/rule-codes/kernel", branch: "main"),
+        .package(url: "https://github.com/rule-codes/executor", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/memory-mapping",
             branch: "main"
@@ -97,7 +98,7 @@ let package = Package(
         ),
         .package(url: "https://github.com/rule-codes/memory", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-9945", branch: "main"),
-        .package(url: "https://github.com/rule-codes/microsoft-windows-32", branch: "main"),
+        .package(url: "https://github.com/rule-codes/microsoft-windows-32", branch: "main", traits: ["Clock"]),
         .package(
             url: "https://github.com/rule-codes/storage",
             branch: "main",
@@ -115,7 +116,7 @@ let package = Package(
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Ownership", package: "ownership"),
                 .product(name: "Dependency", package: "dependency"),
-                .product(name: "Kernel Loader", package: "kernel"),
+                .product(name: "Executor", package: "executor"),
                 .product(name: "Kernel", package: "kernel"),
                 .product(name: "Environment", package: "environment"),
                 .product(name: "Environment Test", package: "environment"),

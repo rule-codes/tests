@@ -1,12 +1,11 @@
-internal import Kernel_Loader
+internal import Executor
 
-/// Performs an operation with all spawned tasks running serially on the main executor.
+/// Performs an operation with every task it enqueues on the global executor running on the main executor instead.
 ///
-/// This function makes async tests deterministic by ensuring tasks execute in a
-/// predictable order rather than being subject to the Swift runtime's scheduling.
-///
-/// On platforms where the Swift runtime hook is unavailable, the operation
-/// runs normally without serial enforcement.
+/// This makes async tests deterministic: the tasks run one at a time, in the order they were enqueued, rather than
+/// as the runtime's scheduling decides. It installs a redirect on the global enqueue hook for the duration of the
+/// operation; any task enqueued on the global executor meanwhile, by any code, is redirected. Where the runtime has
+/// no such hook, the operation runs normally.
 ///
 /// ```swift
 /// await serialized {
@@ -20,66 +19,23 @@ internal import Kernel_Loader
 public func serialized<E: Swift.Error>(
     @_implicitSelfCapture operation: @isolated(any) () async throws(E) -> Void
 ) async throws(E) {
-    let previous = _useSerialExecutor
-    defer { _useSerialExecutor = previous }
-    _useSerialExecutor = true
-    try await operation()
+    try await Executor.Hook.Slot.global.intercept(with: redirect) { () async throws(E) in
+        try await operation()
+    }
 }
 
-/// Performs a synchronous operation with serial executor enabled.
-///
-/// Useful for wrapping entire test methods.
+/// Performs a synchronous operation with every task it enqueues on the global executor running on the main
+/// executor instead.
 ///
 /// - Warning: Only use this in tests. Do not use in production code.
 /// - Parameter operation: The operation to perform.
 public func serialized<E: Swift.Error>(
     operation: () throws(E) -> Void
 ) throws(E) {
-    let previous = _useSerialExecutor
-    defer { _useSerialExecutor = previous }
-    _useSerialExecutor = true
-    try operation()
+    try Executor.Hook.Slot.global.intercept(with: redirect, operation)
 }
 
-/// Controls whether the serial executor is active.
-///
-/// When `true`, all global task enqueues are redirected to the main actor,
-/// making task execution serial and deterministic.
-///
-/// On platforms where the Swift runtime hook is unavailable, setting this
-/// to `true` has no effect and reading always returns `false`.
-///
-/// - Warning: Only use this in tests. Do not use in production code.
-public var _useSerialExecutor: Bool {
-    get {
-        guard let pointer = unsafe _taskEnqueueHookPointer else { return false }
-        return unsafe pointer.pointee != nil
-    }
-    set {
-        guard let pointer = unsafe _taskEnqueueHookPointer else { return }
-        unsafe pointer.pointee =
-            newValue
-            ? { job, _ in MainActor.shared.enqueue(job) }
-            : nil
-    }
+private let redirect = Executor.Hook.Interceptor { job in
+    MainActor.shared.enqueue(job)
+    return .taken
 }
-
-private typealias OriginalHook = @convention(thin) (UnownedJob) -> Void
-private typealias TaskEnqueueHook = @convention(thin) (UnownedJob, OriginalHook) -> Void
-
-// SAFETY: the pointer is looked up once, by the lazy global initializer, and never reassigned; writes go through its pointee only.
-nonisolated(unsafe)
-    private let _taskEnqueueHookPointer: UnsafeMutablePointer<TaskEnqueueHook?>? = {
-        let symbol: UnsafeRawPointer
-        do throws(Loader.Error) {
-            unsafe symbol = try Loader.Symbol.lookup(
-                name: "swift_task_enqueueGlobal_hook",
-                in: .default
-            )
-        } catch {
-            return nil
-        }
-        return unsafe UnsafeMutablePointer(
-            mutating: symbol.assumingMemoryBound(to: TaskEnqueueHook?.self)
-        )
-    }()

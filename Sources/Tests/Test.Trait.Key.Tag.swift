@@ -1,7 +1,7 @@
-public import Dependency
 public import Buffer
 public import Buffer_Linear
 public import Buffer_Sharing
+public import Dependency
 public import Hash_Table
 public import Hash_Table_Indexed
 public import Memory

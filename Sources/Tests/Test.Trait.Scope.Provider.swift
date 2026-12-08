@@ -2,13 +2,14 @@ import Dependency
 import File_System
 import IO_Kernel
 import Kernel
+import Memory_Mapping
+import Thread
+
 #if os(Windows)
     import Microsoft_Windows_32_Kernel_Time
 #else
     import ISO_9945_Kernel_Time
 #endif
-import Memory_Mapping
-import Thread
 
 extension Test.Trait.Scope {
     /// A scope provider that wraps test execution with trait-specific behavior.
