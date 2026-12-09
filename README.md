@@ -1,6 +1,6 @@
 # tests
 
-Use this package when your tests need more than plain assertions: snapshots kept in files or inline in the test source, timed benchmarks checked against stored baselines, or a check that an algorithm grows no faster than a given complexity class. Import the `Tests` product for expectations, the runner, reporters, snapshot strategies and performance. The snapshot assertion itself, `snapshot(as:named:record:redacting:_:matches:fileID:filePath:line:column:function:)`, file-backed or inline, is in `Tests Inline Snapshot`. Add `Tests Apple Testing Bridge` to run under Apple's Swift Testing. For complexity, start from `Tests.Complexity.analyze(sizes:warmup:iterations:metric:policy:baselineKey:printDiagnostic:operation:)`. If you only need the test model types, use swift-test.
+Use this package when your tests need more than plain assertions: snapshots kept in files or inline in the test source, timed benchmarks checked against stored baselines, or a check that an algorithm grows no faster than a given complexity class. Import the `Tests` product for expectations, the runner, reporters, snapshot strategies and performance. The snapshot assertion itself, `snapshot(as:named:record:redacting:_:matches:fileID:filePath:line:column:function:)`, file-backed or inline, is in `Tests Inline Snapshot`. Add `Tests Apple Testing Bridge` to run under Apple's Swift Testing. For complexity, start from `Tests.Complexity.analyze(sizes:warmup:iterations:metric:policy:baselineKey:printDiagnostic:operation:)`. If you only need the test model types, use test.
 
 ## Laws
 
