@@ -5,10 +5,6 @@ import Tagged
 import Time
 
 extension Test.Environment: JSON.Serializable {
-    /// Serializes the environment as a JSON object.
-    ///
-    /// Used to write an `environment.json` alongside baselines
-    /// for human inspection and debugging.
     public static func serialize(_ value: Self) -> JSON {
         guard let memoryBytes = Int(exactly: value.memoryBytes.rawValue) else {
             preconditionFailure("Memory capacity is not representable as a JSON Int")
@@ -45,7 +41,6 @@ extension Test.Environment: JSON.Serializable {
         ])
     }
 
-    /// Deserializes an environment from JSON.
     public static func deserialize(_ json: JSON) throws(JSON.Error) -> Self {
         let architecture: Swift.String
         do throws(JSON.Error) {

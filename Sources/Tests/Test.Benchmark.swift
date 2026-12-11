@@ -7,36 +7,6 @@ import Time
 private let durationFormat = Formatter::Formatter.Duration(numeric: Formatter::Formatter.Number())
 
 extension Test.Benchmark {
-    /// Measures the execution time of a block of code with multiple iterations.
-    ///
-    /// Use this when you need stable state across iterations (e.g., the test struct's
-    /// init runs expensive setup). The `.timed()` trait creates a new test instance
-    /// per iteration, while `measure` runs all iterations within a single invocation.
-    ///
-    /// ```swift
-    /// @Test("move files benchmark")
-    /// func moveFiles() async throws {
-    ///     // Setup (done once)
-    ///     let fixture = try await FileSystemFixture.make()
-    ///     createFiles(fixture)
-    ///
-    ///     // Measured iterations (same state)
-    ///     try Test.Benchmark.measure(iterations: 3, warmup: 1, name: "move x 1000") {
-    ///         for i in 0..<1000 {
-    ///             try moveFile(i)
-    ///         }
-    ///     }
-    /// }
-    /// ```
-    ///
-    /// - Parameters:
-    ///   - iterations: Number of timed iterations to run.
-    ///   - warmup: Number of warmup iterations (not timed).
-    ///   - name: Optional name for the measurement output.
-    ///   - threshold: Optional performance threshold to enforce.
-    ///   - metric: Which metric to check against threshold.
-    ///   - body: The code block to measure.
-    /// - Throws: Rethrows any error from the body, or fails if threshold exceeded.
     @discardableResult
     public static func measure<E: Swift.Error>(
         iterations: Cardinal = 10,
@@ -80,7 +50,6 @@ extension Test.Benchmark {
         return measurement
     }
 
-    /// Async version of measure for async test bodies.
     @discardableResult
     public static func measure<E: Swift.Error>(
         iterations: Cardinal = 10,
@@ -124,7 +93,6 @@ extension Test.Benchmark {
         return measurement
     }
 
-    /// Prints a performance measurement summary.
     @usableFromInline
     static func printPerformance(_ name: Swift.String, _ measurement: Measurement) {
         print(

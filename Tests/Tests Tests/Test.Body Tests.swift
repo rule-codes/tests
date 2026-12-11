@@ -9,8 +9,6 @@ extension Test::Test.Body {
     }
 }
 
-// MARK: - Unit
-
 extension Test::Test.Body.`Body Tests`.Unit {
     @Test
     func `sync factory creates synchronous body`() {
@@ -86,8 +84,6 @@ extension Test::Test.Body.`Body Tests`.Unit {
         }
     }
 }
-
-// MARK: - EdgeCase
 
 extension Test::Test.Body.`Body Tests`.`Edge Case` {
     @Test

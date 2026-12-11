@@ -18,8 +18,6 @@ func _nextExpectationID() -> Test.Expectation.ID {
 }
 
 extension Test.Expectation {
-    /// Reports a failure through ``Test/Issue/report()`` when no collector is active, so it reaches the test
-    /// runner whose adapter is linked (under Apple's Swift Testing, `Tests Apple Testing Bridge` links one).
     static func _reportExternalFailure(
         _ message: Swift.String,
         at location: Source.Location
@@ -30,12 +28,6 @@ extension Test.Expectation {
 }
 
 extension Test.Expectation {
-    /// Creates a passing expectation.
-    ///
-    /// - Parameters:
-    ///   - sourceCode: Source code representation of the assertion.
-    ///   - location: Source location of the assertion.
-    /// - Returns: A passing expectation with auto-generated IDs.
     public static func passing(
         sourceCode: Swift.String,
         at location: Source.Location
@@ -52,13 +44,6 @@ extension Test.Expectation {
         )
     }
 
-    /// Creates a failing expectation.
-    ///
-    /// - Parameters:
-    ///   - message: Description of the failure.
-    ///   - sourceCode: Source code representation of the assertion.
-    ///   - location: Source location of the assertion.
-    /// - Returns: A failing expectation with auto-generated IDs.
     public static func failing(
         _ message: Swift.String,
         sourceCode: Swift.String,
@@ -77,12 +62,6 @@ extension Test.Expectation {
         )
     }
 
-    /// Creates a passing expectation and records it with the current collector.
-    ///
-    /// - Parameters:
-    ///   - sourceCode: Source code representation of the assertion.
-    ///   - location: Source location of the assertion.
-    /// - Returns: The recorded passing expectation.
     @discardableResult
     public static func record(
         passing sourceCode: Swift.String,
@@ -93,16 +72,6 @@ extension Test.Expectation {
         return result
     }
 
-    /// Creates a failing expectation and records it with the current collector.
-    ///
-    /// When no collector is installed, the failure is reported through
-    /// ``Test/Issue/report()``.
-    ///
-    /// - Parameters:
-    ///   - message: Description of the failure.
-    ///   - sourceCode: Source code representation of the assertion.
-    ///   - location: Source location of the assertion.
-    /// - Returns: The recorded failing expectation.
     @discardableResult
     public static func record(
         failing message: Swift.String,

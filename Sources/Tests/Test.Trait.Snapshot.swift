@@ -1,16 +1,12 @@
 public import Dependency
 extension Test.Trait {
-    /// Dependency key for snapshot configuration.
-    public struct Snapshot: Sendable {
-        /// The snapshot configuration the scope installs.
+    @frozen public struct Snapshot: Sendable {
         public let configuration: Test.Snapshot.Configuration
 
-        /// Creates a snapshot value carrying a whole configuration.
         public init(configuration: Test.Snapshot.Configuration) {
             self.configuration = configuration
         }
 
-        /// Creates a snapshot value that sets only the recording mode.
         public init(recording: Test.Snapshot.Recording) {
             self.init(configuration: .init(recording: recording))
         }
@@ -25,7 +21,6 @@ extension Test.Trait.Snapshot: Dependency.Key {
 }
 
 extension Test.Trait.Collection {
-    /// The snapshot recording mode, if set.
     public var snapshotRecording: Test.Snapshot.Recording? {
         get { self[Test.Trait.Snapshot.self]?.recording }
         set {
@@ -39,7 +34,6 @@ extension Test.Trait.Collection {
 }
 
 extension Test.Trait.Snapshot {
-    /// The recording mode for snapshots.
     public var recording: Test.Snapshot.Recording {
         configuration.recording
     }

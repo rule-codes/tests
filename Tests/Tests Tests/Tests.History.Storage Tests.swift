@@ -12,8 +12,6 @@ extension `Tests.History.Storage Tests` {
     }
 }
 
-// MARK: - Unit
-
 extension `Tests.History.Storage Tests`.Test.Unit {
     @Test
     func `path includes module and name with jsonl extension`() {
@@ -157,8 +155,6 @@ extension `Tests.History.Storage Tests`.Test.Unit {
         }
     }
 }
-
-// MARK: - EdgeCase
 
 extension `Tests.History.Storage Tests`.Test.`Edge Case` {
     @Test

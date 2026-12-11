@@ -9,8 +9,6 @@ extension Test::Test.Plan {
     }
 }
 
-// MARK: - Unit
-
 extension Test::Test.Plan.`Plan Tests`.Unit {
     @Test
     func `empty plan has isEmpty true and count zero`() {
@@ -69,9 +67,6 @@ extension Test::Test.Plan.`Plan Tests`.Unit {
         )
         let plan = registry.finalize()
 
-        // `Test` here names this suite's enclosing Suite (declared above),
-        // which shadows the top-level `Test.Test` namespace, so
-        // the source type must be qualified from the module root.
         var tagFilter = Test::Test.Trait.Tag.liveValue
         tagFilter.insert("smoke")
         let filtered = plan.filter(tags: tagFilter)
@@ -92,8 +87,6 @@ extension Test::Test.Plan.`Plan Tests`.Unit {
         #expect(sorted.entries[2].id.name == "c")
     }
 }
-
-// MARK: - Edge Case
 
 extension Test::Test.Plan.`Plan Tests`.`Edge Case` {
     @Test

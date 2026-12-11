@@ -8,14 +8,9 @@ extension Test::Test.Environment {
     }
 }
 
-// MARK: - Capture
-
 extension Test::Test.Environment.`Environment Tests`.Unit {
     @Test
     func `capture Returns Non Zero Values`() {
-        // `Test` here names this file's nested Suite (declared above), which
-        // shadows the top-level `Test.Test` namespace, so the
-        // source type must be qualified from the module root.
         let env = Test::Test.Environment.capture()
         #expect(!env.architecture.isEmpty)
         #expect(env.processors.physical > 0)
@@ -35,8 +30,6 @@ extension Test::Test.Environment.`Environment Tests`.Unit {
         #endif
     }
 }
-
-// MARK: - Fingerprint
 
 extension Test::Test.Environment.`Environment Tests`.Unit {
     @Test

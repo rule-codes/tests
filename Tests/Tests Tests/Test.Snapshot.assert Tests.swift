@@ -12,8 +12,6 @@
         }
     }
 
-    // MARK: - Unit
-
     extension Test::Test.Snapshot.`Snapshot Tests`.Unit {
 
         @Test
@@ -50,7 +48,6 @@
         func `snapshot registers passing expectation with collector`() {
             let collector = Test::Test.Expectation.Collector()
             _ = Test::Test.Expectation.Collector.with(collector) {
-                // .missing mode: no reference exists → records to /tmp/ → passes
                 snapshot(
                     as: .lines,
                     named: "passing",
@@ -71,7 +68,6 @@
         func `snapshot registers failing expectation with collector`() {
             let collector = Test::Test.Expectation.Collector()
             _ = Test::Test.Expectation.Collector.with(collector) {
-                // .never mode: no reference exists → missingReference → fails
                 snapshot(
                     as: .lines,
                     named: "failing",
@@ -92,7 +88,6 @@
         func `snapshot registers multiple expectations with collector`() {
             let collector = Test::Test.Expectation.Collector()
             Test::Test.Expectation.Collector.with(collector) {
-                // Passes (records new snapshot in /tmp/)
                 snapshot(
                     as: .lines,
                     named: "multi-pass",
@@ -101,7 +96,6 @@
                     filePath: "/tmp/swift-tests-unit/SnapshotMultipleTest.swift",
                     function: "multipleTest()"
                 )
-                // Fails (no reference with .never mode)
                 snapshot(
                     as: .lines,
                     named: "multi-fail",

@@ -10,8 +10,6 @@ extension `Tests.Diagnostic Tests` {
     }
 }
 
-// MARK: - Format
-
 extension `Tests.Diagnostic Tests`.Test.Unit {
 
     private static func makeDiagnostic(

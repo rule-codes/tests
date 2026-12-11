@@ -2,18 +2,6 @@ import Sample
 public import Test
 
 extension Tests.Complexity {
-    /// Interprets raw complexity evidence under a policy to produce a result.
-    ///
-    /// Applies constant-time detection, adequacy gates, monotonicity checks,
-    /// fit quality thresholds, separation analysis, and cross-validation to
-    /// derive a confidence level and best candidate classification.
-    ///
-    /// All thresholds come from the ``Policy`` and are provisional.
-    ///
-    /// - Parameters:
-    ///   - evidence: Raw analytical evidence from L1 fitting.
-    ///   - policy: Classification thresholds and candidate set.
-    /// - Returns: An interpreted ``Result`` with confidence and classification.
     public static func classify(
         _ evidence: Test.Benchmark.Complexity.Evidence,
         under policy: Policy = .default

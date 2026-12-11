@@ -12,22 +12,13 @@ import Thread
 #endif
 
 extension Test.Trait.Scope {
-    /// A scope provider that wraps test execution with trait-specific behavior.
-    ///
-    /// Scope providers replace the hardcoded execution chain in the runner.
-    /// Each provider checks whether it should activate for a given trait collection,
-    /// and if so, wraps the test execution with its behavior.
-    public struct Provider: Sendable {
-        /// Unique identifier for this provider.
+    @frozen public struct Provider: Sendable {
         public let id: Swift.String
 
-        /// Execution priority (lower runs first, wrapping outer).
         public let priority: Int
 
-        /// Determines whether this provider should activate for the given traits.
         public var shouldActivate: @Sendable (Test.Trait.Collection) -> Bool
 
-        /// Wraps the test execution with this provider's behavior.
         public var provide:
             @Sendable (
                 Test.Plan.Entry,
@@ -35,13 +26,6 @@ extension Test.Trait.Scope {
                 @Sendable () async throws(Error) -> Void
             ) async throws(Error) -> Void
 
-        /// Creates a scope provider.
-        ///
-        /// - Parameters:
-        ///   - id: Unique identifier.
-        ///   - priority: Execution priority (lower runs first).
-        ///   - shouldActivate: Predicate for activation.
-        ///   - provide: The scoping closure.
         public init(
             id: Swift.String,
             priority: some BinaryInteger,
@@ -62,7 +46,6 @@ extension Test.Trait.Scope {
 }
 
 extension Test.Trait.Scope.Provider {
-    /// Scope provider that injects snapshot configuration into the dependency scope.
     public static var snapshot: Self {
         Self(
             id: "snapshot",
@@ -89,7 +72,6 @@ extension Test.Trait.Scope.Provider {
 }
 
 extension Test.Trait.Scope.Provider {
-    /// Scope provider for timed benchmark measurement.
     public static var timed: Self {
         Self(
             id: "timed",

@@ -9,8 +9,6 @@ extension Test::Test.Runner {
     }
 }
 
-// MARK: - Expectations
-
 extension Test::Test.Runner.`Runner Tests`.Integration {
 
     @Test
@@ -110,8 +108,6 @@ extension Test::Test.Runner.`Runner Tests`.Integration {
         #expect(result.passed == 1)
     }
 }
-
-// MARK: - Events
 
 extension Test::Test.Runner.`Runner Tests`.Integration {
 

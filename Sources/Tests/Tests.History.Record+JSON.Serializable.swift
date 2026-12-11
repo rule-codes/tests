@@ -4,12 +4,6 @@ import Source
 import Time
 
 extension Tests.History.Record: JSON.Serializable {
-    /// Serializes a record as a compact JSON object for JSONL storage.
-    ///
-    /// Format:
-    /// ```json
-    /// {"ts":1710100000.0,"id":{"m":"Mod","s":"Suite","n":"test"},"metric":"median","value_s":0.001,"durations_s":[...],"env":{...},"cv":3.2,"outliers":0}
-    /// ```
     public static func serialize(_ value: Self) -> JSON {
         let id: JSON = .object([
             ("m", .string(value.testID.module)),
@@ -45,7 +39,6 @@ extension Tests.History.Record: JSON.Serializable {
         return .object(fields)
     }
 
-    /// Deserializes a record from JSON.
     public static func deserialize(_ json: JSON) throws(JSON.Error) -> Self {
         let tsSeconds: Double
         do throws(JSON.Error) {
@@ -148,7 +141,6 @@ extension Tests.History.Record: JSON.Serializable {
     }
 }
 
-/// Parses a metric string back to its enum case.
 private func _parseMetric(_ string: Swift.String) -> Test.Benchmark.Metric {
     switch string {
     case "min": .min

@@ -4,26 +4,12 @@
     import Dependency
 
     extension Test::Test.Snapshot.Recording {
-        /// Swift Testing trait that sets the snapshot recording mode for a suite or test.
-        ///
-        /// ## Usage
-        ///
-        /// ```swift
-        /// @Suite(.snapshots(record: .all))
-        /// struct MySnapshotTests {
-        ///     @Test func mySnapshot() {
-        ///         assertInlineSnapshot(of: value, as: .lines)
-        ///     }
-        /// }
-        /// ```
-        public struct Trait: Testing.SuiteTrait, Testing.TestTrait, Sendable {
-            /// The recording mode to apply within this scope.
+        @frozen public struct Trait: Testing.SuiteTrait, Testing.TestTrait, Sendable {
             public let recording: Test::Test.Snapshot.Recording
         }
     }
 
     extension Test::Test.Snapshot.Recording.Trait {
-        /// Propagate to all nested tests and suites.
         public var isRecursive: Bool { true }
     }
 
@@ -43,10 +29,6 @@
     }
 
     extension Testing.Trait where Self == Test::Test.Snapshot.Recording.Trait {
-        /// Sets the snapshot recording mode for a suite or test.
-        ///
-        /// - Parameter recording: The recording mode to use.
-        /// - Returns: A trait that configures snapshot recording.
         public static func snapshots(
             record recording: Test::Test.Snapshot.Recording
         ) -> Self {

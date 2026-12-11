@@ -10,8 +10,6 @@ extension `Tests.Error Tests` {
     }
 }
 
-// MARK: - Unit
-
 extension `Tests.Error Tests`.Test.Unit {
     @Test
     func `benchmarkFailed thresholdExceeded description contains test name`() {

@@ -1,9 +1,6 @@
 import Testing
 import Tests_Test_Support
 
-// NOTE: Test.Snapshot.Redaction<Format> is generic — the [SWIFT-TEST-002]
-// extension pattern is a hard compiler error here, so [SWIFT-TEST-003]'s
-// backticked top-level parallel namespace applies instead.
 @Suite
 struct `Test.Snapshot.Redaction+JSON Tests` {
     @Suite struct Unit {}

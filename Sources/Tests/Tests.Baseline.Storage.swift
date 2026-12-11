@@ -5,30 +5,10 @@ import JSON
 public import Thread
 
 extension Tests.Baseline {
-    /// Handles baseline file I/O.
-    ///
-    /// Baselines are stored as JSON files in a configurable root directory
-    /// (default `.benchmarks/`), organized by test identity and environment
-    /// fingerprint.
-    ///
-    /// ## Directory Convention
-    ///
-    /// ```
-    /// .benchmarks/
-    ///   {module}/
-    ///     {suite}/                    ← omitted if no suite
-    ///       {test-name}/
-    ///         {fingerprint}.json      ← e.g., arm64-10c-debug-nnbd-sms.json
-    /// ```
-    public enum Storage {}
+    @frozen public enum Storage {}
 }
 
 extension Tests.Baseline.Storage {
-    /// Resolves the baseline root directory.
-    ///
-    /// Uses the `SWIFT_BENCHMARK_DIR` environment variable if set,
-    /// otherwise defaults to `.benchmarks` relative to the current
-    /// working directory.
     public static func root() -> File.Path {
         if let value = Environment.read("SWIFT_BENCHMARK_DIR"), !value.isEmpty {
             return File.Path(stringLiteral: value)
@@ -38,13 +18,6 @@ extension Tests.Baseline.Storage {
 }
 
 extension Tests.Baseline.Storage {
-    /// Computes the baseline file path from test identity and fingerprint.
-    ///
-    /// - Parameters:
-    ///   - root: The baseline root directory.
-    ///   - testID: The test identifier providing module, suite, and name.
-    ///   - fingerprint: The environment fingerprint for the filename.
-    /// - Returns: The computed baseline file path.
     public static func path(
         root: File.Path,
         testID: Test.ID,
@@ -65,10 +38,6 @@ extension Tests.Baseline.Storage {
 }
 
 extension Tests.Baseline.Storage {
-    /// Loads a stored baseline measurement, or `nil` if no baseline exists.
-    ///
-    /// - Parameter path: Path to the baseline JSON file.
-    /// - Returns: The deserialized measurement, or `nil` if the file does not exist.
     public static func load(at path: File.Path) -> Test.Benchmark.Measurement? {
         let file = File(path)
         guard file.stat.exists else { return nil }
@@ -86,12 +55,6 @@ extension Tests.Baseline.Storage {
 }
 
 extension Tests.Baseline.Storage {
-    /// Loads a stored baseline measurement, or `nil` if no baseline exists.
-    ///
-    /// Async variant - runs blocking I/O on a dedicated thread pool.
-    ///
-    /// - Parameter path: Path to the baseline JSON file.
-    /// - Returns: The deserialized measurement, or `nil` if the file does not exist.
     public static func load(
         at path: File.Path
     ) async throws(Thread.Pool.Error) -> Test.Benchmark.Measurement? {
@@ -108,14 +71,6 @@ extension Tests.Baseline.Storage {
 }
 
 extension Tests.Baseline.Storage {
-    /// Saves a measurement as a baseline.
-    ///
-    /// Creates parent directories as needed. Writes atomically.
-    ///
-    /// - Parameters:
-    ///   - measurement: The measurement to store.
-    ///   - path: The destination path.
-    /// - Throws: `Storage.Error` on failure.
     public static func save(
         _ measurement: Test.Benchmark.Measurement,
         to path: File.Path
@@ -135,13 +90,6 @@ extension Tests.Baseline.Storage {
         }
     }
 
-    /// Saves a measurement as a baseline.
-    ///
-    /// Async variant - runs blocking I/O on a dedicated thread pool.
-    ///
-    /// - Parameters:
-    ///   - measurement: The measurement to store.
-    ///   - path: The destination path.
     public static func save(
         _ measurement: Test.Benchmark.Measurement,
         to path: File.Path
@@ -153,7 +101,6 @@ extension Tests.Baseline.Storage {
         }
     }
 
-    /// Ensures a directory exists, creating it recursively if needed.
     private static func ensureDirectory(
         at path: File.Path
     ) throws(Self.Error) {

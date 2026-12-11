@@ -3,13 +3,10 @@ import Formatter
 import Time
 
 extension Tests {
-    /// Performance benchmark suite for running and reporting multiple benchmarks.
-    public struct Suite {
-        /// Name of the performance suite for reporting.
+    @frozen public struct Suite {
         public let name: Swift.String
         private var benchmarks: [(name: Swift.String, measurement: Test.Benchmark.Measurement)] = []
 
-        /// Creates a new performance suite with the given name.
         public init(name: Swift.String) {
             self.name = name
         }
@@ -17,7 +14,6 @@ extension Tests {
 }
 
 extension Tests.Suite {
-    /// Run and measure a synchronous benchmark operation.
     public mutating func benchmark<T>(
         _ name: Swift.String,
         warmup: Cardinal = 0,
@@ -33,7 +29,6 @@ extension Tests.Suite {
         return result
     }
 
-    /// Run and measure an asynchronous benchmark operation.
     public mutating func benchmark<T, E: Swift.Error>(
         _ name: Swift.String,
         warmup: Cardinal = 0,
@@ -49,7 +44,6 @@ extension Tests.Suite {
         return result
     }
 
-    /// Print a formatted report of all benchmarks in the suite.
     public func report(metric: Test.Benchmark.Metric = .median) {
         let boxWidth = 58
         let centeredTitle = Tests.center(name, width: boxWidth)

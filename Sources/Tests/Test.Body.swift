@@ -1,38 +1,12 @@
 public import Test
 
 extension Test {
-    /// A wrapper for test body closures.
-    ///
-    /// `Body` encapsulates either a synchronous or asynchronous test body,
-    /// providing a uniform interface for the test runner.
-    ///
-    /// ## Example
-    ///
-    /// ```swift
-    /// // Synchronous body
-    /// let syncBody = Test.Body.sync {
-    ///     #expect(1 + 1 == 2)
-    /// }
-    ///
-    /// // Asynchronous body
-    /// let asyncBody = Test.Body.async {
-    ///     let result = await fetchData()
-    ///     #expect(result.isValid)
-    /// }
-    /// ```
-    public struct Body: Sendable {
-        /// The kind of body (sync or async).
+    @frozen public struct Body: Sendable {
         private let kind: Kind
     }
 }
 
 extension Test.Body {
-    /// Creates a synchronous test body.
-    ///
-    /// Wraps the user closure, converting any thrown error to ``Error``.
-    ///
-    /// - Parameter body: The synchronous closure to execute.
-    /// - Returns: A test body wrapping the closure.
     public static func sync<E: Swift.Error>(
         _ body: @escaping @Sendable () throws(E) -> Void
     ) -> Self {
@@ -53,12 +27,6 @@ extension Test.Body {
         )
     }
 
-    /// Creates an asynchronous test body.
-    ///
-    /// Wraps the user closure, converting any thrown error to ``Error``.
-    ///
-    /// - Parameter body: The asynchronous closure to execute.
-    /// - Returns: A test body wrapping the closure.
     public static func `async`<E: Swift.Error>(
         _ body: @escaping @Sendable () async throws(E) -> Void
     ) -> Self {
@@ -79,12 +47,6 @@ extension Test.Body {
         )
     }
 
-    /// Executes the test body.
-    ///
-    /// For synchronous bodies, this executes immediately.
-    /// For asynchronous bodies, this suspends until completion.
-    ///
-    /// - Throws: ``Error`` wrapping any error thrown by the test body.
     public func run() async throws(Error) {
         switch kind {
         case .sync(let body):
@@ -95,13 +57,11 @@ extension Test.Body {
         }
     }
 
-    /// Whether this is a synchronous body.
     public var isSync: Bool {
         if case .sync = kind { return true }
         return false
     }
 
-    /// Whether this is an asynchronous body.
     public var isAsync: Bool {
         if case .async = kind { return true }
         return false
@@ -109,23 +69,16 @@ extension Test.Body {
 }
 
 extension Test.Body {
-    /// The kind of test body.
-    private enum Kind: Sendable {
+    @usableFromInline internal enum Kind: Sendable {
         case sync(@Sendable () throws(Test.Body.Error) -> Void)
         case `async`(@Sendable () async throws(Test.Body.Error) -> Void)
     }
 }
 
 extension Test.Body {
-    /// Error wrapping any error thrown by user test code.
-    public enum Error: Swift.Error, Sendable {
-        /// A user test error was caught and wrapped.
+    @frozen public enum Error: Swift.Error, Sendable {
         case caught(type: Swift.String, description: Swift.String)
 
-        /// A requirement failed and was already recorded as an expectation.
-        ///
-        /// The runner should not emit an additional `.errorCaught` issue
-        /// because the collector already contains the structured expectation.
         case requirementFailed
     }
 }

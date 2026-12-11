@@ -9,8 +9,6 @@ extension Test::Test.Snapshot.Configuration {
     }
 }
 
-// MARK: - Unit
-
 extension Test::Test.Snapshot.Configuration.`Configuration Tests`.Unit {
     @Test
     func `default uses missing recording mode`() {
@@ -33,12 +31,9 @@ extension Test::Test.Snapshot.Configuration.`Configuration Tests`.Unit {
     @Test
     func `resolve returns missing as default fallback`() {
         let result = Test::Test.Snapshot.Configuration.resolve(recording: nil)
-        // Without task-local or env var, falls back to .missing
         #expect(result == .missing)
     }
 }
-
-// MARK: - EdgeCase
 
 extension Test::Test.Snapshot.Configuration.`Configuration Tests`.`Edge Case` {
     @Test

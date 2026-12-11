@@ -2,26 +2,11 @@
     public import Test
 
     extension Test::Test.Snapshot.Inline {
-        /// Global state accumulator for the current test run.
-        ///
-        /// Entries are registered during test execution via ``assertInlineSnapshot``
-        /// and drained by the runner's post-run write-back hook. The ``State``
-        /// class uses a `Mutex` internally for concurrent safety.
-        ///
-        /// Process-global singleton is appropriate here — inline snapshot collection
-        /// spans the entire test run and must survive across individual test scopes.
         public static let state = State()
     }
 
     extension Test::Test.Snapshot.Inline {
         // swiftlint:disable function_parameter_count
-        /// Resolves an inline snapshot against the closure-provided expected value.
-        ///
-        /// Each recording mode behaves as it does for a file-backed snapshot: recording a
-        /// value (`.all`, or a missing one under `.missing` and `.failed`) passes, and only a
-        /// mismatch, or a missing value under `.never`, fails.
-        ///
-        /// Returns a failure message, or `nil` when the snapshot matches or was recorded.
         static func resolve<Value>(
             actual: Swift.String,
             strategy: Test::Test.Snapshot.Strategy<Value, Swift.String>,

@@ -5,13 +5,6 @@ public import Test
 import Time
 
 extension Test.Reporter {
-    /// Creates a console reporter with ANSI terminal styling.
-    ///
-    /// The console reporter formats events for terminal output with
-    /// human-readable messages, colored symbols, structured diffs,
-    /// and source locations for failures.
-    ///
-    /// - Returns: A reporter that outputs to the console.
     public static var console: Test.Reporter {
         Test.Reporter {
             Sink(Terminal())
@@ -20,20 +13,6 @@ extension Test.Reporter {
 }
 
 extension Test.Reporter {
-    /// Console sink implementation with thread-safe counters.
-    ///
-    /// ## Safety Invariant
-    ///
-    /// All mutable state (the counts tuple) is guarded by `Mutex`. The
-    /// `Console.Capability` field is set once at init and thereafter immutable.
-    ///
-    /// ## Intended Use
-    ///
-    /// - Terminal output for test events with thread-safe pass/fail/skip/issue counters.
-    ///
-    /// ## Non-Goals
-    ///
-    /// - NOT intended for non-terminal output; see `JSONSink` / `StructuredSink`.
     private final class Terminal: Sink.Implementation, Sendable {
         private let capability: Console.Capability
         private let _counts = Mutex((passed: 0, failed: 0, skipped: 0, issues: 0))

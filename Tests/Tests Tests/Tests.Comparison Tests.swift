@@ -11,8 +11,6 @@ extension `Tests.Comparison Tests` {
     }
 }
 
-// MARK: - Unit
-
 extension `Tests.Comparison Tests`.Test.Unit {
     @Test
     func `change is positive for regression`() {
@@ -53,7 +51,6 @@ extension `Tests.Comparison Tests`.Test.Unit {
         let baseline = Test::Test.Benchmark.Measurement(durations: [.milliseconds(100)])
         let current = Test::Test.Benchmark.Measurement(durations: [.milliseconds(120)])
         let comparison = Tests.Comparison(name: "test", current: current, baseline: baseline)
-        // (120 - 100) / 100 = 0.2
         #expect(abs(comparison.change - 0.2) < 0.001)
     }
 
@@ -67,8 +64,6 @@ extension `Tests.Comparison Tests`.Test.Unit {
         #expect(formatted.contains("myTest"))
     }
 }
-
-// MARK: - EdgeCase
 
 extension `Tests.Comparison Tests`.Test.`Edge Case` {
     @Test

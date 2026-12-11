@@ -13,8 +13,6 @@ extension `Test.Reporter.JSON Tests` {
     }
 }
 
-// MARK: - Unit
-
 extension `Test.Reporter.JSON Tests`.Test.Unit {
 
     @Test

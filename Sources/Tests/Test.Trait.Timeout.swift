@@ -1,7 +1,6 @@
 public import Dependency
 extension Test.Trait {
-    /// Dependency key for time limit configuration.
-    public struct Timeout: Sendable {}
+    @frozen public struct Timeout: Sendable {}
 }
 
 extension Test.Trait.Timeout: Dependency.Key {

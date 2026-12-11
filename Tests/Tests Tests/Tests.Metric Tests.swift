@@ -8,8 +8,6 @@ extension Test::Test.Benchmark.Metric {
     }
 }
 
-// MARK: - Unit
-
 extension Test::Test.Benchmark.Metric.`Metric Tests`.Unit {
     @Test
     func `each case extracts correct field from measurement`() {

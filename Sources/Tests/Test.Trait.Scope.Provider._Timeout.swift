@@ -1,5 +1,4 @@
 extension Test.Trait.Scope.Provider {
-    /// Scope provider for time limit enforcement.
     public static var timeLimit: Self {
         Self(
             id: "timeLimit",
@@ -9,7 +8,6 @@ extension Test.Trait.Scope.Provider {
         )
     }
 
-    /// Scope provider for mutual exclusion.
     public static var exclusive: Self {
         Self(
             id: "exclusive",
@@ -30,8 +28,6 @@ extension Test.Trait.Scope.Provider {
         guard let limit = traits[Test.Trait.Timeout.self] else {
             preconditionFailure("the time-limit scope runs only for entries carrying the trait")
         }
-        // WHY: `rethrows` cannot be narrowed to `throws(Error)` by the
-        //   compiler, so the untyped rethrow is re-narrowed at the catch.
         // WHEN TO REMOVE: When rethrows supports typed throw inference.
         // TRACKING: upstream Swift gap — rethrows to typed-throws inference.
         do {
@@ -68,25 +64,13 @@ extension Test.Trait.Scope.Provider {
 }
 
 extension Test.Trait.Scope.Provider {
-    /// Sentinel error for timeout detection inside `withThrowingTaskGroup`.
-    ///
-    /// `withThrowingTaskGroup` uses untyped throws, so we throw this private
-    /// sentinel and catch it at the task group boundary, converting to the
-    /// typed `.timeLimitExceeded` case.
     private struct _Timeout: Swift.Error {
         let limit: Swift.Duration
     }
 
-    // WHY: addTask requires `@escaping`; @Sendable closure parameters are
-    //   non-escaping, so callers must launder via withoutActuallyEscaping.
     // WHEN TO REMOVE: When Swift supports @escaping on closure parameters
     // in @Sendable function types.
     // TRACKING: upstream Swift gap — @escaping on @Sendable closure params.
-    /// Runs an operation with a timeout.
-    ///
-    /// - Note: `withThrowingTaskGroup` erases typed throws. The catch
-    ///   boundary here converts between untyped task group errors and
-    ///   our typed `Error` enum.
     @Sendable
     private static func _withTimeout(
         _ timeout: Swift.Duration,

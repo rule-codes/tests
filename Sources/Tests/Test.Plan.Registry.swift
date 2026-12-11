@@ -2,46 +2,11 @@ public import Test
 internal import Tree_Keyed
 
 extension Test.Plan {
-    /// A builder for creating test execution plans.
-    ///
-    /// `Registry` is a ~Copyable type that accumulates suite registrations
-    /// and test entries, then produces a finalized ``Test/Plan`` with a
-    /// hierarchical tree exactly once.
-    ///
-    /// ## Example
-    ///
-    /// ```swift
-    /// var registry = Test.Plan.Registry()
-    ///
-    /// registry.add(suite: Test.Suite.Registration(
-    ///     id: Test.ID(module: "MyTests", name: "MySuite", sourceLocation: loc),
-    ///     modifiers: [.serialized]
-    /// ))
-    ///
-    /// registry.add(
-    ///     id: Test.ID(module: "MyTests", suite: "MySuite", name: "testExample", sourceLocation: loc),
-    ///     modifiers: [],
-    ///     body: .sync { #expect(true) }
-    /// )
-    ///
-    /// let plan = registry.finalize()
-    /// // registry is consumed - cannot be used again
-    /// ```
-    ///
-    /// ## Ownership
-    ///
-    /// The ~Copyable constraint ensures:
-    /// - Each registry produces exactly one plan
-    /// - Test registration cannot be accidentally duplicated
-    /// - The finalize operation is explicit and consuming
-    public struct Registry: ~Copyable, Sendable {
-        /// Accumulated test entries.
+    @frozen public struct Registry: ~Copyable, Sendable {
         private var entries: [Entry]
 
-        /// Accumulated suite registrations.
         private var suites: [Test.Suite.Registration]
 
-        /// Creates an empty registry.
         public init() {
             self.entries = []
             self.suites = []
@@ -50,23 +15,10 @@ extension Test.Plan {
 }
 
 extension Test.Plan.Registry {
-    /// Adds a suite registration to the registry.
-    ///
-    /// Suites group tests and provide trait inheritance. Modifiers
-    /// on a suite are inherited by all descendant tests and suites
-    /// during `finalize()`.
-    ///
-    /// - Parameter suite: The suite registration.
     public mutating func add(suite: Test.Suite.Registration) {
         suites.append(suite)
     }
 
-    /// Adds a test entry to the registry.
-    ///
-    /// - Parameters:
-    ///   - id: The test identifier.
-    ///   - modifiers: Modifiers for the trait collection.
-    ///   - body: The test body.
     public mutating func add(
         id: Test.ID,
         modifiers: [Test.Trait.Collection.Modifier] = [],
@@ -75,12 +27,6 @@ extension Test.Plan.Registry {
         entries.append(Test.Plan.Entry(id: id, modifiers: modifiers, body: body))
     }
 
-    /// Adds a synchronous test to the registry.
-    ///
-    /// - Parameters:
-    ///   - id: The test identifier.
-    ///   - modifiers: Modifiers for the trait collection.
-    ///   - body: The synchronous test body.
     public mutating func add<E: Swift.Error>(
         id: Test.ID,
         modifiers: [Test.Trait.Collection.Modifier] = [],
@@ -89,12 +35,6 @@ extension Test.Plan.Registry {
         add(id: id, modifiers: modifiers, body: .sync(body))
     }
 
-    /// Adds an asynchronous test to the registry.
-    ///
-    /// - Parameters:
-    ///   - id: The test identifier.
-    ///   - modifiers: Modifiers for the trait collection.
-    ///   - body: The asynchronous test body.
     public mutating func add<E: Swift.Error>(
         id: Test.ID,
         modifiers: [Test.Trait.Collection.Modifier] = [],
@@ -103,18 +43,6 @@ extension Test.Plan.Registry {
         add(id: id, modifiers: modifiers, body: .async(body))
     }
 
-    /// Finalizes the registry and produces a hierarchical plan.
-    ///
-    /// This consumes the registry. The finalization process:
-    /// 1. Inserts suites into the tree (as nodes with `body == nil`)
-    /// 2. Inserts tests into the tree (as nodes with `body != nil`)
-    /// 3. Propagates traits from parent suites to descendant nodes
-    ///
-    /// Intermediate nodes not explicitly registered as suites are created
-    /// with `nil` values (structural intermediates) by Tree.Keyed's sparse
-    /// insert.
-    ///
-    /// - Returns: The finalized test plan.
     public consuming func finalize() -> Test.Plan {
         var tree = __Tree<__TreeColumn.Keyed<Test.Plan.Node?, String>>()
 
@@ -142,30 +70,12 @@ extension Test.Plan.Registry {
         return Test.Plan(tree: tree)
     }
 
-    /// The current number of entries in the registry.
     public var count: Int {
         entries.count
     }
 }
 
 extension Test.Plan.Registry {
-    /// Propagates inherited modifiers from parent nodes to children.
-    ///
-    /// Named `propagate(through:from:inherited:)` per [API-NAME-002] —
-    /// single-word verb with descriptive parameter labels.
-    ///
-    /// Uses recursive pre-order traversal. At each node:
-    /// - Structural `nil` nodes pass inherited modifiers through unchanged.
-    /// - Real nodes merge `inherited + own` modifiers into a resolved
-    ///   trait collection. Children receive the merged set.
-    ///
-    /// Parent modifiers apply first, child modifiers override (last-write-wins
-    /// via `Modifier.apply(to:)`).
-    ///
-    /// - Parameters:
-    ///   - tree: The tree to mutate in place.
-    ///   - position: The current position.
-    ///   - inherited: Modifiers accumulated from ancestor nodes.
     private static func propagate(
         through tree: inout __Tree<__TreeColumn.Keyed<Test.Plan.Node?, String>>,
         from position: __Tree<__TreeColumn.Keyed<Test.Plan.Node?, String>>.Position,

@@ -6,8 +6,6 @@ extension Test::Test.Benchmark.Measurement.`Measurement Tests` {
     @Suite struct JSON {}
 }
 
-// MARK: - JSON
-
 extension Test::Test.Benchmark.Measurement.`Measurement Tests`.JSON {
     @Test
     func `serialize and deserialize preserves durations`() throws {

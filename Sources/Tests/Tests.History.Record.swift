@@ -3,34 +3,21 @@ public import Sample
 public import Time
 
 extension Tests.History {
-    /// A single benchmark run record.
-    ///
-    /// Each `.timed()` execution produces one record. Records are
-    /// append-only to a JSONL file, building a temporal sequence
-    /// for cross-run trend analysis.
-    public struct Record: Sendable {
-        /// Wall-clock instant when this measurement was taken.
+    @frozen public struct Record: Sendable {
         public let timestamp: Time::Time.Instant
 
-        /// The test identifier.
         public let testID: Test.ID
 
-        /// The metric that was evaluated.
         public let metric: Test.Benchmark.Metric
 
-        /// The extracted metric value (convenience for trend analysis).
         public let value: Swift.Duration
 
-        /// Full measurement with all individual durations.
         public let measurement: Test.Benchmark.Measurement
 
-        /// Runtime and compile-time environment.
         public let environment: Test.Environment
 
-        /// Coefficient of variation for this measurement.
         public let coefficientOfVariation: Double?
 
-        /// Number of outliers (> 3 MAD from median).
         public let outliers: Cardinal?
 
         public init(

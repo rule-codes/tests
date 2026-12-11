@@ -2,30 +2,6 @@ import JSON
 public import Test
 
 extension Test.Snapshot.Redaction where Format == Swift.String {
-    /// Redacts a JSON key path with a static replacement.
-    ///
-    /// Navigates the JSON structure using a dot-separated path and replaces
-    /// the value at that location with the given replacement string.
-    ///
-    /// ## Example
-    ///
-    /// ```swift
-    /// assertSnapshot(
-    ///     of: user,
-    ///     as: .json,
-    ///     redacting: [.json(path: "id", replacement: "[uuid]")]
-    /// )
-    /// ```
-    ///
-    /// Paths support array indexing with numeric segments:
-    /// ```swift
-    /// .json(path: "users.0.id", replacement: "[uuid]")
-    /// ```
-    ///
-    /// - Parameters:
-    ///   - path: Dot-separated key path (e.g., "user.id", "meta.created_at").
-    ///   - replacement: Static string to insert at the matched location.
-    /// - Returns: A redaction that replaces the value at the given path.
     public static func json(
         // swift-linter:disable:next raw concept
         // REASON: a dot-separated JSON key path such as users.0.id, not a file path, so File.Path does not own it; RFC 6901 pointers have another grammar and no type here holds this one.
@@ -38,23 +14,6 @@ extension Test.Snapshot.Redaction where Format == Swift.String {
         }
     }
 
-    /// Redacts a JSON key path with a dynamic replacement.
-    ///
-    /// The replacement closure receives the current value as a string and
-    /// returns the replacement.
-    ///
-    /// ## Example
-    ///
-    /// ```swift
-    /// .json(path: "timestamp") { value in
-    ///     "[timestamp:\(value.count) chars]"
-    /// }
-    /// ```
-    ///
-    /// - Parameters:
-    ///   - path: Dot-separated key path.
-    ///   - replacement: Closure producing a replacement from the current value.
-    /// - Returns: A redaction that applies the dynamic replacement at the path.
     public static func json(
         // swift-linter:disable:next raw concept
         // REASON: a dot-separated JSON key path such as users.0.id, not a file path, so File.Path does not own it; RFC 6901 pointers have another grammar and no type here holds this one.
@@ -67,24 +26,6 @@ extension Test.Snapshot.Redaction where Format == Swift.String {
         }
     }
 
-    /// Redacts all JSON keys matching a glob pattern.
-    ///
-    /// Supports `**` for recursive descent and `*` for single-level wildcard.
-    ///
-    /// ## Example
-    ///
-    /// ```swift
-    /// // Redact all "created_at" keys at any depth
-    /// .json(glob: "**.created_at", replacement: "[timestamp]")
-    ///
-    /// // Redact all keys one level under "meta"
-    /// .json(glob: "meta.*", replacement: "[redacted]")
-    /// ```
-    ///
-    /// - Parameters:
-    ///   - pattern: Glob pattern with `.` as separator.
-    ///   - replacement: Static replacement string.
-    /// - Returns: A redaction that replaces all matching values.
     public static func json(
         glob pattern: Swift.String,
         replacement: Swift.String
@@ -96,7 +37,6 @@ extension Test.Snapshot.Redaction where Format == Swift.String {
     }
 }
 
-/// Parses a JSON string, applies a path-based replacement, and re-serializes.
 private func _redactJSON(
     _ jsonString: Swift.String,
     at path: [Swift.String],
@@ -112,7 +52,6 @@ private func _redactJSON(
     return JSON(modified).serialize(layout: .indented, keys: .sorted)
 }
 
-/// Parses a JSON string, applies a dynamic path-based replacement, and re-serializes.
 private func _redactJSON(
     _ jsonString: Swift.String,
     at path: [Swift.String],
@@ -128,7 +67,6 @@ private func _redactJSON(
     return JSON(modified).serialize(layout: .indented, keys: .sorted)
 }
 
-/// Parses a JSON string, applies glob-based replacement, and re-serializes.
 private func _redactJSONGlob(
     _ jsonString: Swift.String,
     pattern: [Swift.String],
@@ -144,7 +82,6 @@ private func _redactJSONGlob(
     return JSON(modified).serialize(layout: .indented, keys: .sorted)
 }
 
-/// Creates a new Object with one key's value replaced.
 private func _objectReplacing(
     _ obj: IETF.RFC.`8259`.Object,
     key: Swift.String,
@@ -155,7 +92,6 @@ private func _objectReplacing(
     return mutable
 }
 
-/// Creates a new Array with one index's value replaced.
 private func _arrayReplacing(
     _ arr: IETF.RFC.`8259`.Array,
     index: Int,
@@ -166,7 +102,6 @@ private func _arrayReplacing(
     return mutable
 }
 
-/// Recursively navigates an RFC_8259.Value and replaces the leaf at the path.
 private func _replaceAtPath(
     _ value: IETF.RFC.`8259`.Value,
     path: ArraySlice<Swift.String>,
@@ -196,7 +131,6 @@ private func _replaceAtPath(
     }
 }
 
-/// Recursively navigates and applies a dynamic replacement at the path.
 private func _replaceAtPathDynamic(
     _ value: IETF.RFC.`8259`.Value,
     path: ArraySlice<Swift.String>,
@@ -238,7 +172,6 @@ private func _replaceAtPathDynamic(
     }
 }
 
-/// Recursively matches a glob pattern against the JSON tree structure.
 private func _replaceGlob(
     _ value: IETF.RFC.`8259`.Value,
     pattern: ArraySlice<Swift.String>,

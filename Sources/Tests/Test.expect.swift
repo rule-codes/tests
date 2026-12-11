@@ -1,31 +1,5 @@
 public import Test
 
-/// Evaluates an expectation and records the result.
-///
-/// Use `expect` when a failing condition should be recorded but should
-/// not stop test execution. Multiple expectations can fail in a single test.
-///
-/// ## Example
-///
-/// ```swift
-/// @Test
-/// func testUserValidation() {
-///     let user = User(name: "", age: -1)
-///
-///     expect(!user.name.isEmpty, "Name should not be empty")
-///     expect(user.age >= 0, "Age should be non-negative")
-///     // Both failures are recorded; test continues
-/// }
-/// ```
-///
-/// - Parameters:
-///   - condition: The condition to evaluate.
-///   - comment: Optional comment explaining the expectation.
-///   - fileID: The file ID (captured automatically).
-///   - filePath: The file path (captured automatically).
-///   - line: The line number (captured automatically).
-///   - column: The column number (captured automatically).
-/// - Returns: The evaluated expectation.
 @discardableResult
 public func expect(
     _ condition: @autoclosure () -> Bool,
@@ -77,17 +51,6 @@ public func expect(
     return expectation
 }
 
-/// Evaluates an equality expectation.
-///
-/// - Parameters:
-///   - lhs: The actual value.
-///   - rhs: The expected value.
-///   - comment: Optional comment.
-///   - fileID: The file ID.
-///   - filePath: The file path.
-///   - line: The line number.
-///   - column: The column number.
-/// - Returns: The evaluated expectation.
 @discardableResult
 public func expect<T: Equatable>(
     _ lhs: T,

@@ -3,66 +3,10 @@ import Kernel
 import Test
 
 extension Tests {
-    /// Namespace for empirical complexity analysis.
-    ///
-    /// Provides the policy layer for complexity deduction. Given raw
-    /// ``Test/Benchmark/Complexity/Evidence`` produced by the primitives
-    /// layer, this namespace applies thresholds, confidence mapping, and
-    /// compatibility semantics to produce an interpreted ``Result``.
-    ///
-    /// Two primary use cases:
-    ///
-    /// - **Exploratory**: "What complexity does this function appear to have?"
-    ///   ```swift
-    ///   let result = try Tests.Complexity.analyze(sizes: [...]) { n in ... }
-    ///   print(result.evidence.exponent.value) // effective exponent k
-    ///   ```
-    ///
-    /// - **Contractual**: "This function should remain no worse than linearithmic."
-    ///   ```swift
-    ///   let result = try Tests.Complexity.analyze(sizes: [...]) { n in ... }
-    ///   #expect(result.isNoWorseThan(.linearithmic))
-    ///   ```
-    public enum Complexity {}
+    @frozen public enum Complexity {}
 }
 
 extension Tests.Complexity {
-    /// Analyzes the empirical complexity of an operation.
-    ///
-    /// Measures execution time at each input size, constructs analytical
-    /// evidence via L1 fitting, and applies policy-based classification.
-    /// Returns a ``Diagnostic`` containing the ``Result`` and all
-    /// measurement data needed for human or machine interpretation.
-    ///
-    /// The operation closure receives the input size and should perform
-    /// the workload under test. The framework measures **total** execution
-    /// time of the closure (total-work semantics). If you want per-operation
-    /// complexity, structure the closure accordingly.
-    ///
-    /// ```swift
-    /// @Test(.serialized)
-    /// func sortIsNLogN() async throws {
-    ///     let diagnostic = try Tests.Complexity.analyze(
-    ///         sizes: [1_000, 10_000, 100_000, 1_000_000]
-    ///     ) { n in
-    ///         var array = (0..<n).map { _ in Int.random(in: 0..<n) }
-    ///         array.sort()
-    ///     }
-    ///     #expect(diagnostic.result.isCompatible(with: .linearithmic))
-    /// }
-    /// ```
-    ///
-    /// - Parameters:
-    ///   - sizes: Input sizes to measure at. Should span >= 2 orders of magnitude.
-    ///   - warmup: Warmup iterations per size point (not timed).
-    ///   - iterations: Timed iterations per size point.
-    ///   - metric: Which statistic represents each size point (default: median).
-    ///   - policy: Classification thresholds.
-    ///   - baselineKey: Optional key for baseline storage. When provided,
-    ///     loads the previous baseline, compares, and saves the current result.
-    ///   - output: Whether the diagnostic is printed to the console (default: `.printed`).
-    ///   - operation: The workload to measure. Receives the input size.
-    /// - Returns: A ``Diagnostic`` containing the ``Result`` and measurement data.
     @discardableResult
     public static func analyze<E: Swift.Error>(
         sizes: [Int],
@@ -91,7 +35,6 @@ extension Tests.Complexity {
         )
     }
 
-    /// Async variant for async workloads.
     @discardableResult
     public static func analyze<E: Swift.Error>(
         sizes: [Int],
@@ -261,25 +204,6 @@ extension Tests.Complexity {
 }
 
 extension Tests.Complexity {
-    /// Generates a geometric sequence of input sizes.
-    ///
-    /// Produces sizes starting at `from`, multiplied by `factor` at each
-    /// step, up to and including `through`. The result is deterministic
-    /// and always includes the endpoint if it's reachable.
-    ///
-    /// ```swift
-    /// Tests.Complexity.sizes(from: 100, through: 1_000_000)
-    /// // [100, 1_000, 10_000, 100_000, 1_000_000]
-    ///
-    /// Tests.Complexity.sizes(from: 1_024, through: 1_048_576, factor: 4)
-    /// // [1_024, 4_096, 16_384, 65_536, 262_144, 1_048_576]
-    /// ```
-    ///
-    /// - Parameters:
-    ///   - from: Starting size (must be > 0).
-    ///   - through: Maximum size (inclusive if reachable).
-    ///   - factor: Multiplicative step between sizes (default: 10).
-    /// - Returns: Array of input sizes in ascending order.
     public static func sizes(
         from: Cardinal,
         through: Cardinal
@@ -287,13 +211,6 @@ extension Tests.Complexity {
         sizes(from: from, through: through, factor: 10)
     }
 
-    /// Generates geometrically spaced input sizes with the given factor.
-    ///
-    /// - Parameters:
-    ///   - from: Starting size (must be > 0).
-    ///   - through: Maximum size (inclusive if reachable).
-    ///   - factor: Multiplicative step between sizes (must be >= 2).
-    /// - Returns: Array of input sizes in ascending order.
     public static func sizes(
         from: Cardinal,
         through: Cardinal,

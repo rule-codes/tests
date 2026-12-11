@@ -5,10 +5,6 @@ import Synchronization
 import Test
 
 extension Test.Reporter {
-    /// Creates a JSON reporter.
-    ///
-    /// - Parameter path: File path for output, or nil for stdout.
-    /// - Returns: A reporter that outputs JSON.
     public static func json(to path: Path::Path? = nil) -> Test.Reporter {
         Test.Reporter {
             Sink(JSONSink(outputPath: path?.string))
@@ -17,22 +13,6 @@ extension Test.Reporter {
 }
 
 extension Test.Reporter {
-    /// A test reporter sink that outputs JSON with thread-safe event collection.
-    ///
-    /// Serializes with swift-json, as the structured reporter does, so strings are escaped.
-    ///
-    /// ## Safety Invariant
-    ///
-    /// Mutable `_events` is guarded by `Mutex<[Test.Event]>`. All mutation
-    /// via `_events.withLock`. The `outputPath` is set once at init.
-    ///
-    /// ## Intended Use
-    ///
-    /// - JSON test event capture for CI tools, stdout, or file output.
-    ///
-    /// ## Non-Goals
-    ///
-    /// - NOT for streaming; events are collected and emitted in batch at `finish()`.
     private final class JSONSink: Sink.Implementation, Sendable {
         let outputPath: Swift.String?
         private let _events = Mutex<[Test.Event]>([])
@@ -79,7 +59,6 @@ extension Test.Reporter {
 }
 
 extension Test.Reporter {
-    /// The document the JSON reporter writes: `{"events": [...]}`, one object per event.
     static func jsonDocument(for events: [Test.Event]) -> JSON {
         .object([("events", .array(events.map { jsonRecord(for: $0) }))])
     }

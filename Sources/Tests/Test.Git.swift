@@ -1,30 +1,16 @@
 import File_System
 
 extension Test {
-    /// Git repository state at test run time.
-    ///
-    /// Captured by reading `.git/HEAD` and resolving refs directly —
-    /// no subprocess spawning required.
-    public struct Git: Sendable {
-        /// The current commit SHA, or nil if unavailable.
+    @frozen public struct Git: Sendable {
         public let sha: Swift.String?
 
-        /// The current branch name, or nil if detached or unavailable.
         public let branch: Swift.String?
 
-        /// Whether the working tree has uncommitted changes.
-        ///
-        /// Always `nil` — determining dirty status requires `git status`
-        /// which needs subprocess spawning. Deferred for now.
         public let dirty: Bool?
     }
 }
 
 extension Test.Git {
-    /// Captures git metadata from the current working directory.
-    ///
-    /// Reads `.git/HEAD` to determine branch and SHA.
-    /// Returns nil fields if not in a git repository.
     public static func capture() -> Self {
         guard let head = _read(".git/HEAD") else {
             return Self(sha: nil, branch: nil, dirty: nil)
@@ -46,7 +32,6 @@ extension Test.Git {
     }
 }
 
-/// Reads the trimmed contents of a file, or nil if unavailable.
 private func _read(_ path: Swift.String) -> Swift.String? {
     let file = File(File.Path(stringLiteral: path))
     guard file.stat.exists else { return nil }

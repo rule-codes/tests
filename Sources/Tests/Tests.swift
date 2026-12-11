@@ -2,18 +2,9 @@ public import Cardinal
 import Kernel
 import Time
 
-/// Namespace for performance testing utilities integrated with Swift Testing.
-public enum Tests {}
+@frozen public enum Tests {}
 
 extension Tests {
-    /// Assert that an operation completes within a duration threshold
-    ///
-    /// Example:
-    /// ```swift
-    /// try Tests.expect(lessThan: .milliseconds(100)) {
-    ///     numbers.sum()
-    /// }
-    /// ```
     @discardableResult
     public static func expect<T>(
         lessThan threshold: Swift.Duration,
@@ -44,10 +35,6 @@ extension Tests {
         return (result, measurement)
     }
 
-    /// Assert that an async operation completes within a duration threshold.
-    ///
-    /// The operation must be non-throwing (symmetric with the sync overload).
-    /// If benchmarking a throwing operation, handle errors inside the closure.
     @discardableResult
     public static func expect<T>(
         lessThan threshold: Swift.Duration,
@@ -80,21 +67,6 @@ extension Tests {
 }
 
 extension Tests {
-    /// Performance regression detector
-    ///
-    /// Compares current performance against a baseline with tolerance.
-    ///
-    /// Example:
-    /// ```swift
-    /// let baseline = Test.Benchmark.Measurement(durations: [.milliseconds(10)])
-    /// let (result, measurement) = Tests.measure { operation() }
-    ///
-    /// try Tests.expect(
-    ///     current: measurement,
-    ///     baseline: baseline,
-    ///     tolerance: 0.10  // 10% regression allowed
-    /// )
-    /// ```
     public static func expect(
         current: Test.Benchmark.Measurement,
         baseline: Test.Benchmark.Measurement,
@@ -125,10 +97,6 @@ extension Tests {
 
 // swift-format-ignore: AmbiguousTrailingClosureOverload
 extension Tests {
-    /// Measure performance of an operation
-    ///
-    /// Runs the operation multiple times with optional warmup iterations,
-    /// collecting timing data for statistical analysis.
     @discardableResult
     public static func measure<T>(
         warmup: Cardinal = 0,
@@ -155,7 +123,6 @@ extension Tests {
         return (result, Test.Benchmark.Measurement(durations: durations))
     }
 
-    /// Measure performance of an async operation
     @discardableResult
     public static func measure<T, E: Swift.Error>(
         warmup: Cardinal = 0,
@@ -182,11 +149,6 @@ extension Tests {
         return (result, Test.Benchmark.Measurement(durations: durations))
     }
 
-    /// Single-shot timing measurement
-    ///
-    /// The async overload below shares this name deliberately: the compiler
-    /// prefers this synchronous, non-throwing candidate for a plain closure
-    /// literal and falls through to the async one only when the body needs it.
     @discardableResult
     public static func time<T>(operation: () -> T) -> (result: T, duration: Swift.Duration) {
         let start = Clock::Clock.Continuous.now
@@ -194,7 +156,6 @@ extension Tests {
         return (result, Clock::Clock.Continuous.now.offset - start.offset)
     }
 
-    /// Single-shot timing measurement for async operations
     @discardableResult
     public static func time<T, E: Swift.Error>(
         operation: () async throws(E) -> T

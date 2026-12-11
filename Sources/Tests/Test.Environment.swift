@@ -4,32 +4,17 @@ import Tagged
 import Time
 
 extension Test {
-    /// Runtime and compile-time environment fingerprint for performance diagnostics.
-    ///
-    /// Captures hardware characteristics, compiler settings, and feature flags
-    /// that affect performance measurement. Used to explain regressions caused
-    /// by environment differences (e.g., debug vs release, feature flags enabled).
-    public struct Environment: Sendable, Hashable {
-        /// CPU architecture (e.g., "arm64", "x86_64").
+    @frozen public struct Environment: Sendable, Hashable {
         public var architecture: Swift.String
 
-        /// The number of physical and logical processors.
         public var processors: Processors
 
-        /// Total physical memory in bytes.
         public var memoryBytes: Cardinal
 
-        /// The versions of the operating system and of the Swift compiler.
         public var version: Version
 
-        /// Build optimization level.
         public var optimization: Optimization
 
-        /// Enabled Swift feature flags.
-        ///
-        /// Note: detects flags for the *swift-tests* compilation unit, not necessarily
-        /// the test target's compilation unit. Still valuable for diagnosing whether
-        /// the test framework itself was compiled with those flags.
         public var features: Features
 
         public init(
@@ -51,7 +36,6 @@ extension Test {
 }
 
 extension Test.Environment {
-    /// Captures the current runtime and compile-time environment.
     public static func capture() -> Self {
         let system = Kernel.Name.current.map { "\($0.system) \($0.release)" } ?? "unknown"
         let memory = Memory.Physical.capacity.underlying
@@ -68,9 +52,6 @@ extension Test.Environment {
         )
     }
 
-    /// Human-readable fingerprint for file keying and display.
-    ///
-    /// Example: `"arm64-10c-debug-nnbd-sms"` or `"x86_64-8c-release"`
     public var fingerprint: Swift.String {
         var parts = [architecture, "\(processors.physical)c"]
         parts.append(optimization.rawValue)

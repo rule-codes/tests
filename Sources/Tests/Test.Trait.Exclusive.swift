@@ -1,11 +1,8 @@
 public import Dependency
 extension Test.Trait {
-    /// Dependency key for mutual exclusion.
-    public struct Exclusive: Sendable {
-        /// The exclusion group name.
+    @frozen public struct Exclusive: Sendable {
         public let group: Swift.String
 
-        /// Creates an exclusive value.
         public init(group: Swift.String) {
             self.group = group
         }
@@ -13,7 +10,6 @@ extension Test.Trait {
 }
 
 extension Test.Trait.Exclusive {
-    /// The default group for global exclusion.
     public static let globalGroup = "__global__"
 }
 

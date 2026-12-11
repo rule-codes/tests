@@ -8,8 +8,6 @@ extension Test::Test.Plan.Registry {
     }
 }
 
-// MARK: - Unit
-
 extension Test::Test.Plan.Registry.`Registry Tests`.Unit {
     @Test
     func `init creates empty registry`() {
@@ -38,19 +36,17 @@ extension Test::Test.Plan.Registry.`Registry Tests`.Unit {
     @Test
     func `add with async body closure`() {
         var registry = Test::Test.Plan.Registry()
-        registry.add(id: .stub("async")) { @Sendable () async in }  // async body
+        registry.add(id: .stub("async")) { @Sendable () async in }
         #expect(registry.count == 1)
     }
 
     @Test
     func `finalize produces plan with correct count`() {
-        // Per [TEST-012]: var binding for mutation, [TEST-013]: consuming last
         var registry = Test::Test.Plan.Registry()
         registry.add(id: .stub("a"), body: .sync {})
         registry.add(id: .stub("b"), body: .sync {})
         #expect(registry.count == 2)
 
-        // Consuming operation — must be last use of registry
         let plan = registry.finalize()
         #expect(plan.count == 2)
         #expect(!plan.isEmpty)
@@ -72,7 +68,6 @@ extension Test::Test.Plan.Registry.`Registry Tests`.Unit {
     func `suite trait propagation via finalize`() {
         var registry = Test::Test.Plan.Registry()
 
-        // Register a suite with .serialized
         registry.add(
             suite: Test::Test.Suite.Registration(
                 id: .init(module: "M", suite: "MySuite", name: "", sourceLocation: .stub()),
@@ -80,7 +75,6 @@ extension Test::Test.Plan.Registry.`Registry Tests`.Unit {
             )
         )
 
-        // Register a test inside that suite
         registry.add(
             id: .stub("testFoo", module: "M", suite: "MySuite"),
             body: .sync {}
@@ -88,7 +82,6 @@ extension Test::Test.Plan.Registry.`Registry Tests`.Unit {
 
         let plan = registry.finalize()
 
-        // The test node should have inherited .serialized from the suite
         let node: Test::Test.Plan.Node? = plan.tree["M", "MySuite", "testFoo"]
         #expect(node != nil)
         #expect(node?.traits[Test::Test.Trait.Serialized.self] == true)

@@ -1,14 +1,10 @@
 public import Dependency
 extension Test.Trait {
-    /// Dependency key for bug reference.
-    public struct Bug: Sendable {
-        /// The bug tracker identifier.
+    @frozen public struct Bug: Sendable {
         public let id: Swift.String
 
-        /// Optional context.
         public let comment: Test.Text?
 
-        /// Creates a bug reference.
         public init(id: Swift.String, comment: Test.Text? = nil) {
             self.id = id
             self.comment = comment

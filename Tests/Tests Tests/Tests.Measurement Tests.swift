@@ -9,8 +9,6 @@ extension Test::Test.Benchmark.Measurement {
     }
 }
 
-// MARK: - Unit
-
 extension Test::Test.Benchmark.Measurement.`Measurement Tests`.Unit {
     @Test
     func `init stores durations`() {
@@ -64,14 +62,9 @@ extension Test::Test.Benchmark.Measurement.`Measurement Tests`.Unit {
         let durations = (0..<100).map { Swift.Duration.milliseconds($0) }
         let measurement = Test::Test.Benchmark.Measurement(durations: durations)
 
-        // percentile(p) = sorted[Int(count * p)] clamped
-        // p75: index = Int(100 * 0.75) = 75
         #expect(measurement.p75 == .milliseconds(75))
-        // p90: index = Int(100 * 0.90) = 90
         #expect(measurement.p90 == .milliseconds(90))
-        // p95: index = Int(100 * 0.95) = 95
         #expect(measurement.p95 == .milliseconds(95))
-        // p99: index = Int(100 * 0.99) = 99 (clamped to 99)
         #expect(measurement.p99 == .milliseconds(99))
     }
 
@@ -95,8 +88,6 @@ extension Test::Test.Benchmark.Measurement.`Measurement Tests`.Unit {
         #expect(!(b < a))
     }
 }
-
-// MARK: - EdgeCase
 
 extension Test::Test.Benchmark.Measurement.`Measurement Tests`.`Edge Case` {
     @Test
@@ -143,7 +134,6 @@ extension Test::Test.Benchmark.Measurement.`Measurement Tests`.`Edge Case` {
         let measurement = Test::Test.Benchmark.Measurement(durations: [
             .seconds(3), .seconds(1), .seconds(2),
         ])
-        // percentile(1.0): index = Int(3 * 1.0) = 3, clamped to 2
         #expect(measurement.percentile(1.0) == .seconds(3))
     }
 }

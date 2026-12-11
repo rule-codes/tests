@@ -1,12 +1,7 @@
 internal import ASCII
 
 extension Test {
-    /// FourCC record kind values for test content records.
-    ///
-    /// Each kind is a big-endian FourCC code built from ASCII character values.
-    ///
-    /// - Warning: This type is used by the `@Test` macro. Do not use directly.
-    public struct __TestContentKind: RawRepresentable, Equatable, Sendable {
+    @frozen public struct __TestContentKind: RawRepresentable, Equatable, Sendable {
         public let rawValue: UInt32
 
         public init(rawValue: UInt32) {
@@ -16,7 +11,6 @@ extension Test {
 }
 
 extension Test.__TestContentKind {
-    /// Constructs a FourCC value from four ASCII bytes (big-endian).
     private static func fourCC(
         _ a: UInt8,
         _ b: UInt8,
@@ -26,7 +20,6 @@ extension Test.__TestContentKind {
         Self(rawValue: UInt32(a) << 24 | UInt32(b) << 16 | UInt32(c) << 8 | UInt32(d))
     }
 
-    /// A test declaration ('test').
     public static let test = fourCC(
         ASCII.Character.Graphic.t,
         ASCII.Character.Graphic.e,
@@ -34,7 +27,6 @@ extension Test.__TestContentKind {
         ASCII.Character.Graphic.t
     )
 
-    /// A suite declaration ('suit').
     public static let suite = fourCC(
         ASCII.Character.Graphic.s,
         ASCII.Character.Graphic.u,
@@ -42,7 +34,6 @@ extension Test.__TestContentKind {
         ASCII.Character.Graphic.t
     )
 
-    /// An exit test declaration ('exit').
     public static let exit = fourCC(
         ASCII.Character.Graphic.e,
         ASCII.Character.Graphic.x,

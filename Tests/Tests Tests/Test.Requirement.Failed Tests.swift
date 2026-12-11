@@ -9,8 +9,6 @@ extension Test::Test.Requirement.Failed {
     }
 }
 
-// MARK: - Unit
-
 extension Test::Test.Requirement.Failed.`Failed Tests`.Unit {
     @Test
     func `init stores message and sourceLocation`() {

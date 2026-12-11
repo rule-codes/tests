@@ -5,13 +5,6 @@ import Synchronization
 import Test
 
 extension Test.Reporter {
-    /// Creates a structured JSONL reporter.
-    ///
-    /// Writes one JSON object per line to the given file path.
-    /// Each record has the envelope: `{"version": 1, "kind": "<kind>", ...}`
-    ///
-    /// - Parameter path: File path for JSONL output.
-    /// - Returns: A reporter that writes structured JSONL.
     public static func structured(to path: Path::Path) -> Test.Reporter {
         Test.Reporter {
             Sink(StructuredSink(path: path.string))
@@ -20,20 +13,6 @@ extension Test.Reporter {
 }
 
 extension Test.Reporter {
-    /// Sink that accumulates JSON records and writes JSONL on finish.
-    ///
-    /// ## Safety Invariant
-    ///
-    /// Mutable `_records` is guarded by `Mutex`. The path is set once at init
-    /// and thereafter immutable.
-    ///
-    /// ## Intended Use
-    ///
-    /// - JSONL-structured test event capture for CI tools.
-    ///
-    /// ## Non-Goals
-    ///
-    /// - NOT for in-process consumption; `finish()` writes to disk.
     private final class StructuredSink: Sink.Implementation, Sendable {
         private let _path: Swift.String
         private let _records = Mutex<[JSON]>([])

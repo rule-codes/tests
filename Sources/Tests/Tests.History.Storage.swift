@@ -5,25 +5,10 @@ import JSON
 public import Thread
 
 extension Tests.History {
-    /// Handles history file I/O.
-    ///
-    /// History files are JSONL (one JSON object per line), stored alongside
-    /// baselines with a `.jsonl` extension. Each `.timed()` run appends one
-    /// line. Reading loads all records for trend analysis.
-    public enum Storage {}
+    @frozen public enum Storage {}
 }
 
 extension Tests.History.Storage {
-    /// Computes the history file path from test identity and fingerprint.
-    ///
-    /// Uses the same directory structure as baselines, differing only
-    /// in extension: `.json` for baselines, `.jsonl` for history.
-    ///
-    /// - Parameters:
-    ///   - root: The benchmark root directory.
-    ///   - testID: The test identifier.
-    ///   - fingerprint: The environment fingerprint.
-    /// - Returns: The history file path.
     public static func path(
         root: File.Path,
         testID: Test.ID,
@@ -44,11 +29,6 @@ extension Tests.History.Storage {
 }
 
 extension Tests.History.Storage {
-    /// Whether history recording is enabled.
-    ///
-    /// Resolved from `SWIFT_BENCHMARK_HISTORY`:
-    /// - unset or `"true"` → enabled (default)
-    /// - `"false"` → disabled
     public static var isEnabled: Bool {
         guard let value = Environment.read("SWIFT_BENCHMARK_HISTORY") else {
             return true
@@ -56,11 +36,6 @@ extension Tests.History.Storage {
         return value.lowercased() != "false"
     }
 
-    /// Maximum number of records to retain per history file.
-    ///
-    /// Resolved from `SWIFT_BENCHMARK_HISTORY_MAX`:
-    /// - unset → `nil` (unlimited)
-    /// - positive integer → that limit
     public static var maxRecords: Int? {
         guard let value = Environment.read("SWIFT_BENCHMARK_HISTORY_MAX"),
             let max = Int(value), max > 0
@@ -70,17 +45,6 @@ extension Tests.History.Storage {
 }
 
 extension Tests.History.Storage {
-    /// Appends a record to the history file.
-    ///
-    /// Creates parent directories as needed. Serializes the record
-    /// as a single JSON line and appends it to the JSONL file.
-    ///
-    /// If `maxRecords` is set and the file exceeds that limit,
-    /// the oldest records are pruned.
-    ///
-    /// - Parameters:
-    ///   - record: The record to append.
-    ///   - root: The benchmark root directory.
     public static func append(
         _ record: Tests.History.Record,
         root: File.Path
@@ -129,7 +93,6 @@ extension Tests.History.Storage {
         }
     }
 
-    /// Prunes the history file to the most recent N records.
     private static func _pruneIfNeeded(at path: File.Path, max: Int) {
         let records = load(at: path)
         guard records.count > max else { return }
@@ -152,13 +115,6 @@ extension Tests.History.Storage {
 }
 
 extension Tests.History.Storage {
-    /// Appends a record to the history file.
-    ///
-    /// Async variant - runs blocking I/O on a dedicated thread pool.
-    ///
-    /// - Parameters:
-    ///   - record: The record to append.
-    ///   - root: The benchmark root directory.
     public static func append(
         _ record: Tests.History.Record,
         root: File.Path
@@ -172,10 +128,6 @@ extension Tests.History.Storage {
 }
 
 extension Tests.History.Storage {
-    /// Loads all history records from a JSONL file.
-    ///
-    /// - Parameter path: Path to the history JSONL file.
-    /// - Returns: All successfully parsed records, in file order.
     public static func load(at path: File.Path) -> [Tests.History.Record] {
         let file = File(path)
         guard file.stat.exists else { return [] }
@@ -192,13 +144,6 @@ extension Tests.History.Storage {
         }
     }
 
-    /// Loads history records for a specific test and environment.
-    ///
-    /// - Parameters:
-    ///   - root: The benchmark root directory.
-    ///   - testID: The test identifier.
-    ///   - fingerprint: The environment fingerprint.
-    /// - Returns: All history records.
     public static func load(
         root: File.Path,
         testID: Test.ID,
@@ -207,7 +152,6 @@ extension Tests.History.Storage {
         load(at: path(root: root, testID: testID, fingerprint: fingerprint))
     }
 
-    /// Parses JSONL content into records, skipping malformed lines.
     private static func _parseJSONL(_ content: Swift.String) -> [Tests.History.Record] {
         var records: [Tests.History.Record] = []
         for line in content.split(separator: "\n", omittingEmptySubsequences: true) {
@@ -225,12 +169,6 @@ extension Tests.History.Storage {
 }
 
 extension Tests.History.Storage {
-    /// Loads all history records from a JSONL file.
-    ///
-    /// Async variant - runs blocking I/O on a dedicated thread pool.
-    ///
-    /// - Parameter path: Path to the history JSONL file.
-    /// - Returns: All successfully parsed records, in file order.
     public static func load(
         at path: File.Path
     ) async throws(Thread.Pool.Error) -> [Tests.History.Record] {
@@ -245,15 +183,6 @@ extension Tests.History.Storage {
         }
     }
 
-    /// Loads history records for a specific test and environment.
-    ///
-    /// Async variant - runs blocking I/O on a dedicated thread pool.
-    ///
-    /// - Parameters:
-    ///   - root: The benchmark root directory.
-    ///   - testID: The test identifier.
-    ///   - fingerprint: The environment fingerprint.
-    /// - Returns: All history records.
     public static func load(
         root: File.Path,
         testID: Test.ID,

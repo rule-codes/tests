@@ -4,53 +4,33 @@ public import Sample
 import Time
 
 extension Tests {
-    /// Structured performance diagnostic aggregating all enrichment data.
-    ///
-    /// Built by the `.timed` scope provider after measurement. Contains
-    /// everything an AI agent or developer needs to diagnose a performance
-    /// regression without further computation.
-    public struct Diagnostic: Sendable {
-        /// The names of the test: its own, its suite's, and the qualified one.
+    @frozen public struct Diagnostic: Sendable {
         public let name: Name
 
-        /// The metric that was checked (median, p95, etc.).
         public let metric: Test.Benchmark.Metric
 
-        /// Full measurement with all individual durations and batch statistics.
         public let measurement: Test.Benchmark.Measurement
 
-        /// Runtime and compile-time environment.
         public let environment: Test.Environment
 
-        /// Coefficient of variation (percentage). nil if < 2 iterations.
         public let coefficientOfVariation: Double?
 
-        /// Median Absolute Deviation. nil if empty.
         public let medianAbsoluteDeviation: Swift.Duration?
 
-        /// Number of outliers (> 3 MAD from median). nil if empty.
         public let outliers: Cardinal?
 
-        /// Temporal trend analysis result.
         public let trend: Test.Benchmark.Trend
 
-        /// Configured threshold, or nil if no threshold was set.
         public let threshold: Swift.Duration?
 
-        /// How much the actual value exceeds the threshold (actual / threshold).
-        /// nil if no threshold was configured or threshold was not exceeded.
         public let exceedanceFactor: Double?
 
-        /// Allocation statistics per iteration. nil if allocation tracking was not enabled.
         public let allocations: [Memory.Allocation.Statistics]?
 
-        /// Stored baseline measurement, if loaded.
         public let baseline: Test.Benchmark.Measurement?
 
-        /// Comparison result between current and baseline.
         public let comparison: Tests.Comparison?
 
-        /// Cross-run trend analysis from historical records.
         public let historyAnalysis: Tests.History.Analysis?
 
         public init(

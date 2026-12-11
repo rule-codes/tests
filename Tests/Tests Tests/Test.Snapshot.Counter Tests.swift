@@ -9,8 +9,6 @@ extension Test::Test.Snapshot.Counter {
     }
 }
 
-// MARK: - Unit
-
 extension Test::Test.Snapshot.Counter.`Counter Tests`.Unit {
     @Test
     func `next returns sequential values for same key`() {
@@ -58,8 +56,6 @@ extension Test::Test.Snapshot.Counter.`Counter Tests`.Unit {
         #expect(key == "/path/to/Tests.swift/testExample()")
     }
 }
-
-// MARK: - EdgeCase
 
 extension Test::Test.Snapshot.Counter.`Counter Tests`.`Edge Case` {
     @Test

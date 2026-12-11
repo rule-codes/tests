@@ -1,17 +1,7 @@
 extension Test.Environment {
-    /// Compile-time feature flags detected via `#if hasFeature(...)`.
-    ///
-    /// These are the flags most likely to affect performance characteristics.
-    /// Each flag is a compile-time constant determined by the Package.swift
-    /// swift settings of the package being tested.
-    ///
-    /// Note: detects flags for the *swift-tests* compilation unit, not necessarily
-    /// the test target's compilation unit.
-    public struct Features: Sendable, Codable, Hashable {
-        /// Whether `NonisolatedNonsendingByDefault` is enabled.
+    @frozen public struct Features: Sendable, Codable, Hashable {
         public var nonisolatedNonsendingByDefault: Bool
 
-        /// Whether `StrictMemorySafety` is enabled.
         public var strictMemorySafety: Bool
 
         public init(
@@ -25,7 +15,6 @@ extension Test.Environment {
 }
 
 extension Test.Environment.Features {
-    /// Detects feature flags for the current compilation unit.
     public static var current: Self {
         Self(
             nonisolatedNonsendingByDefault: {

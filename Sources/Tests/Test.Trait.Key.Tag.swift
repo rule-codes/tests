@@ -10,8 +10,7 @@ public import Set_Ordered
 public import Storage
 
 extension Test.Trait {
-    /// Dependency key for tag collection.
-    public struct Tag: Sendable {}
+    @frozen public struct Tag: Sendable {}
 }
 
 extension Test.Trait.Tag: Dependency.Key {

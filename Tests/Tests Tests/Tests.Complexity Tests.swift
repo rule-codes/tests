@@ -1,10 +1,3 @@
-//
-//  Tests.Complexity Tests.swift
-//  swift-tests
-//
-//  Unit tests for policy-based complexity classification.
-//
-
 import Testing
 import Tests_Test_Support
 
@@ -20,17 +13,12 @@ extension `Tests.Complexity Tests` {
     }
 }
 
-// MARK: - Helpers
-
 extension `Tests.Complexity Tests`.Test {
-    /// Default sizes spanning 5 orders of magnitude (10 points).
-    /// Mann-Kendall needs ≥10 points for z-score significance.
     static let defaultSizes = [
         100, 300, 1_000, 3_000, 10_000,
         30_000, 100_000, 300_000, 1_000_000, 3_000_000,
     ]
 
-    /// Builds linear evidence: T(n) = c · n.
     fileprivate static func linearEvidence(
         coefficient c: Double = 1e-8,
         sizes: [Int] = defaultSizes
@@ -44,7 +32,6 @@ extension `Tests.Complexity Tests`.Test {
         )
     }
 
-    /// Builds quadratic evidence: T(n) = c · n².
     fileprivate static func quadraticEvidence(
         coefficient c: Double = 1e-12,
         sizes: [Int] = defaultSizes
@@ -59,7 +46,6 @@ extension `Tests.Complexity Tests`.Test {
         )
     }
 
-    /// Builds cubic evidence: T(n) = c · n³.
     fileprivate static func cubicEvidence(
         coefficient c: Double = 1e-17,
         sizes: [Int] = defaultSizes
@@ -75,8 +61,6 @@ extension `Tests.Complexity Tests`.Test {
     }
 }
 
-// MARK: - Classify
-
 extension `Tests.Complexity Tests`.Test.Unit {
 
     @Test
@@ -87,8 +71,6 @@ extension `Tests.Complexity Tests`.Test.Unit {
         #expect(result.best?.complexity == .linear)
         #expect(result.confidence != .inconclusive)
         #expect(result.isCompatible(with: .linear))
-        // Linear and linearithmic are legitimately hard to separate,
-        // so linearithmic may appear in the ambiguous set.
     }
 
     @Test
@@ -135,7 +117,6 @@ extension `Tests.Complexity Tests`.Test.Unit {
 
     @Test
     func `minimum size points succeeds with clean data`() {
-        // Exactly 5 points (the default minimum) with clear quadratic data.
         let sizes = [100, 1_000, 10_000, 100_000, 1_000_000]
         let evidence = `Tests.Complexity Tests`.Test.quadraticEvidence(sizes: sizes)
         let result = Tests.Complexity.classify(evidence)
@@ -145,8 +126,6 @@ extension `Tests.Complexity Tests`.Test.Unit {
     }
 }
 
-// MARK: - Result assertions
-
 extension `Tests.Complexity Tests`.Test.Unit {
 
     @Test
@@ -155,8 +134,6 @@ extension `Tests.Complexity Tests`.Test.Unit {
         let result = Tests.Complexity.classify(evidence)
 
         #expect(result.isNoWorseThan(.quadratic))
-        // Linear may have linearithmic in ambiguousWith, so
-        // isNoWorseThan(.linear) can fail. Test the bound instead.
         #expect(result.isNoWorseThan(.linearithmic))
     }
 
@@ -189,8 +166,6 @@ extension `Tests.Complexity Tests`.Test.Unit {
     }
 }
 
-// MARK: - Sizes helper
-
 extension `Tests.Complexity Tests`.Test.Unit {
 
     @Test
@@ -218,14 +193,10 @@ extension `Tests.Complexity Tests`.Test.Unit {
     }
 }
 
-// MARK: - Edge Case
-
 extension `Tests.Complexity Tests`.Test.`Edge Case` {
 
     @Test
     func `constant data classified as constant`() {
-        // T(n) = constant, regardless of n. Uses enough points for
-        // Mann-Kendall and scale range requirements.
         let sizes = [
             100, 300, 1_000, 3_000, 10_000,
             30_000, 100_000, 300_000, 1_000_000, 3_000_000,
@@ -246,12 +217,10 @@ extension `Tests.Complexity Tests`.Test.`Edge Case` {
 
     @Test
     func `near-constant data with low noise classified as constant`() {
-        // T(n) = 50ms ± small noise (CV ≈ 3%).
         let sizes = [
             100, 300, 1_000, 3_000, 10_000,
             30_000, 100_000, 300_000, 1_000_000, 3_000_000,
         ]
-        // Deterministic slight variation per size.
         let durations: [Swift.Duration] = [49, 51, 48, 52, 50, 49, 51, 48, 52, 50]
             .map { Swift.Duration.milliseconds($0) }
 
@@ -287,7 +256,6 @@ extension `Tests.Complexity Tests`.Test.`Edge Case` {
 
         let result = Tests.Complexity.classify(evidence, under: policy)
 
-        // With constant detection disabled, the non-monotone gate fires.
         #expect(result.confidence == .inconclusive)
         #expect(result.reasons.contains(.nonMonotone))
     }

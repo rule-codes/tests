@@ -12,8 +12,6 @@ extension `Tests.History.Analysis Tests` {
     }
 }
 
-// MARK: - Helpers
-
 private func _makeRecord(
     secondsSinceUnixEpoch: Int64,
     value: Swift.Duration,
@@ -36,17 +34,11 @@ private func _makeRecord(
     )
 }
 
-/// The `none` interpretation for stable trends.
-///
-/// Avoids ambiguity with `Optional.none`.
 private let _noTrend = Test::Test.Benchmark.Trend.Interpretation.none
-
-// MARK: - Unit
 
 extension `Tests.History.Analysis Tests`.Test.Unit {
     @Test
     func `detects increasing trend from degrading records`() {
-        // Mann-Kendall needs ~8 monotonic points for Z > 1.96
         let records = (0..<10).map { i in
             _makeRecord(
                 secondsSinceUnixEpoch: Int64(i),
@@ -85,7 +77,6 @@ extension `Tests.History.Analysis Tests`.Test.Unit {
         let analysis = Tests.History.Analysis.analyze(records)
         #expect(analysis != nil)
 
-        // (120 - 100) / 100 = 0.2
         if let analysis {
             #expect(abs(analysis.overallChange - 0.2) < 0.001)
         }
@@ -110,8 +101,6 @@ extension `Tests.History.Analysis Tests`.Test.Unit {
         }
     }
 }
-
-// MARK: - EdgeCase
 
 extension `Tests.History.Analysis Tests`.Test.`Edge Case` {
     @Test

@@ -1,25 +1,6 @@
 #if SwiftSyntax
     public import Test
 
-    /// Verifies that a value matches all facets of a faceted snapshot.
-    ///
-    /// Returns the first failure message encountered, or `nil` if all facets match.
-    ///
-    /// The primary strategy verifies against a file-based reference. Each facet
-    /// verifies against either an inline expected value (if provided in `matches`)
-    /// or a file-based reference with a `.facetName` name suffix.
-    ///
-    /// - Parameters:
-    ///   - value: The value to snapshot.
-    ///   - faceted: The faceted snapshot configuration.
-    ///   - name: Optional base name for the snapshot files.
-    ///   - recording: Recording mode override.
-    ///   - matches: Inline expected values keyed by facet name.
-    ///   - filePath: Source path (captured automatically).
-    ///   - line: Source line (captured automatically).
-    ///   - column: Source column (captured automatically).
-    ///   - function: Test function name (captured automatically).
-    /// - Returns: `nil` if all facets match, or an error message describing the first failure.
     public func verify<Value: Sendable>(
         of value: Value,
         as faceted: Test::Test.Snapshot.Faceted<Value>,
@@ -87,19 +68,6 @@
         return nil
     }
 
-    /// Verifies that a value matches all facets of a faceted snapshot (async variant).
-    ///
-    /// - Parameters:
-    ///   - value: The value to snapshot.
-    ///   - faceted: The faceted snapshot configuration.
-    ///   - name: Optional base name for the snapshot files.
-    ///   - recording: Recording mode override.
-    ///   - matches: Inline expected values keyed by facet name.
-    ///   - filePath: Source path (captured automatically).
-    ///   - line: Source line (captured automatically).
-    ///   - column: Source column (captured automatically).
-    ///   - function: Test function name (captured automatically).
-    /// - Returns: `nil` if all facets match, or an error message describing the first failure.
     public func verify<Value: Sendable>(
         of value: Value,
         as faceted: Test::Test.Snapshot.Faceted<Value>,

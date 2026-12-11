@@ -3,9 +3,6 @@
     import Test
 
     extension Test::Test.Snapshot.Storage {
-        /// Resolves a file-backed snapshot against the filesystem reference.
-        ///
-        /// Returns a failure message, or `nil` when the snapshot matches.
         static func resolve<Value, Format: Sendable>(
             actual: Format,
             strategy: Test::Test.Snapshot.Strategy<Value, Format>,

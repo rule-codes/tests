@@ -9,8 +9,6 @@ extension Test::Test.Benchmark.Configuration {
     }
 }
 
-// MARK: - Unit
-
 extension Test::Test.Benchmark.Configuration.`Configuration Tests`.Unit {
     @Test
     func `default values match specification`() {
@@ -73,8 +71,6 @@ extension Test::Test.Benchmark.Configuration.`Configuration Tests`.Unit {
         #expect(a == b)
     }
 }
-
-// MARK: - EdgeCase
 
 extension Test::Test.Benchmark.Configuration.`Configuration Tests`.`Edge Case` {
     @Test

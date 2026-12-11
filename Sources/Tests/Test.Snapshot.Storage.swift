@@ -3,45 +3,10 @@ public import File_System
 public import Test
 
 extension Test.Snapshot {
-    /// Handles snapshot file I/O.
-    ///
-    /// Storage provides methods for reading, writing, and locating snapshot files.
-    /// Uses `swift-file-system` for Foundation-free file operations.
-    ///
-    /// ## Path Convention
-    ///
-    /// Snapshots are stored flat relative to the test file:
-    /// ```
-    /// <testDir>/.snapshots/<name>.<ext>
-    /// ```
-    ///
-    /// When no `name` is provided, the function name and counter are used:
-    /// ```
-    /// <testDir>/.snapshots/<function>.<counter>.<ext>
-    /// ```
-    ///
-    /// An optional ``Test.Snapshot.Configuration/subdirectory`` adds grouping:
-    /// ```
-    /// <testDir>/.snapshots/<subdirectory>/<name>.<ext>
-    /// ```
-    ///
-    /// The base directory defaults to `.snapshots` but can be overridden
-    /// via ``Test.Snapshot.Configuration/snapshotDirectory``.
-    public enum Storage {}
+    @frozen public enum Storage {}
 }
 
 extension Test.Snapshot.Storage {
-    /// Computes the snapshot file path.
-    ///
-    /// - Parameters:
-    ///   - testFilePath: Full path to the test file (from `#filePath`).
-    ///   - function: Test function name (from `#function`).
-    ///   - name: Optional custom snapshot name.
-    ///   - counter: Counter for unnamed snapshots in the same test.
-    ///   - pathExtension: File extension for the snapshot.
-    ///   - directory: Custom snapshot directory. When `nil`, defaults to `.snapshots`.
-    ///   - subdirectory: Optional subdirectory within the snapshot directory.
-    /// - Returns: The computed snapshot file path.
     public static func path(
         // swift-linter:disable:next raw concept
         // REASON: the #filePath text of the test's call site, forwarded by callers that captured it; a leaf as Source.Location.filePath is, and File.Path refuses what a #filePath remapping or an empty location may hold.
@@ -69,9 +34,6 @@ extension Test.Snapshot.Storage {
         return snapshotDir / File.Path.Component(unchecked: "\(name).\(pathExtension)")
     }
 
-    /// Extracts the function name without parentheses and parameters.
-    ///
-    /// `testFoo(bar:)` → `testFoo`
     private static func functionName(_ function: Swift.String) -> Swift.String {
         if let parenIndex = function.firstIndex(of: "(") {
             return Swift.String(function[..<parenIndex])
@@ -81,10 +43,6 @@ extension Test.Snapshot.Storage {
 }
 
 extension Test.Snapshot.Storage {
-    /// Reads a reference snapshot from disk.
-    ///
-    /// - Parameter path: Path to the snapshot file.
-    /// - Returns: The file contents, or `nil` if the file doesn't exist.
     public static func reference(at path: File.Path) -> [Byte]? {
         let file = File(path)
         guard file.stat.exists else { return nil }
@@ -98,24 +56,12 @@ extension Test.Snapshot.Storage {
         }
     }
 
-    /// Checks if a reference snapshot exists.
-    ///
-    /// - Parameter path: Path to check.
-    /// - Returns: `true` if the snapshot file exists.
     public static func exists(at path: File.Path) -> Bool {
         File(path).stat.exists
     }
 }
 
 extension Test.Snapshot.Storage {
-    /// Writes a snapshot to disk.
-    ///
-    /// Creates parent directories as needed.
-    ///
-    /// - Parameters:
-    ///   - bytes: The snapshot content.
-    ///   - path: The destination path.
-    /// - Throws: `Storage.Error` on failure.
     public static func write(
         bytes: [Byte],
         to path: File.Path
@@ -134,10 +80,6 @@ extension Test.Snapshot.Storage {
         }
     }
 
-    /// Ensures a directory exists, creating it if needed.
-    ///
-    /// - Parameter directory: The directory path.
-    /// - Throws: `Storage.Error` on failure.
     public static func ensure(directory path: File.Path) throws(Self.Error) {
         let dir = File.Directory(path)
 
@@ -157,15 +99,11 @@ extension Test.Snapshot.Storage {
 }
 
 extension Test.Snapshot.Storage {
-    /// Errors that can occur during snapshot storage operations.
-    public enum Error: Swift.Error, Sendable {
-        /// Failed to read a snapshot file.
+    @frozen public enum Error: Swift.Error, Sendable {
         case readFailed(path: File.Path, underlying: Swift.String)
 
-        /// Failed to write a snapshot file.
         case writeFailed(path: File.Path, underlying: Swift.String)
 
-        /// Failed to create the snapshot directory.
         case directoryCreationFailed(path: File.Path, underlying: Swift.String)
     }
 }

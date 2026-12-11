@@ -1,18 +1,12 @@
 public import Dependency
 extension Test.Trait {
-    /// A type-safe, extensible collection of traits backed by ``Dependency/Values``.
-    public struct Collection: Sendable {
-        /// The underlying witness values storage.
+    @frozen public struct Collection: Sendable {
         public var storage: Dependency.Values
 
-        /// Creates an empty trait collection.
         public init() {
             self.storage = .init()
         }
 
-        /// Converts from the Layer 1 enum-based trait array.
-        ///
-        /// - Parameter traits: The array of enum-based traits to convert.
         public init(from traits: [Test.Trait]) {
             self.storage = .init()
             for trait in traits {
@@ -43,9 +37,6 @@ extension Test.Trait {
             }
         }
 
-        /// Creates a trait collection from modifiers.
-        ///
-        /// - Parameter modifiers: The modifiers to apply.
         public init(modifiers: [Modifier]) {
             self.storage = .init()
             for modifier in modifiers {
@@ -56,7 +47,6 @@ extension Test.Trait {
 }
 
 extension Test.Trait.Collection {
-    /// Type-safe subscript for any witness key.
     public subscript<K: Dependency.Key>(key: K.Type) -> K.Value
     where K.Value: Copyable, K.Value: Escapable {
         get { storage[key] }

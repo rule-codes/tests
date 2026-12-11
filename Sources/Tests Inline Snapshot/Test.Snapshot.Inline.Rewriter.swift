@@ -6,26 +6,11 @@
     public import Test
 
     extension Test::Test.Snapshot.Inline {
-        /// SwiftSyntax-based source file rewriter for inline snapshots.
-        ///
-        /// Processes accumulated ``State/Entry`` values by parsing each source
-        /// file, locating the call sites by line/column, and inserting or
-        /// replacing trailing closures containing the snapshot value.
-        public enum Rewriter {
+        @frozen public enum Rewriter {
         }
     }
 
     extension Test::Test.Snapshot.Inline.Rewriter {
-        /// Writes all pending inline snapshots to their source files.
-        ///
-        /// For each source file with pending entries:
-        /// 1. Reads the source
-        /// 2. Parses with SwiftParser
-        /// 3. Rewrites call sites using a `SyntaxRewriter`
-        /// 4. Writes the modified source atomically
-        ///
-        /// - Parameter entries: Entries grouped by source file path.
-        /// - Throws: ``Error`` if reading, parsing, or writing fails.
         public static func write(
             from entries: [Swift.String: [Test::Test.Snapshot.Inline.State.Entry]]
         ) throws(Error) {
@@ -36,7 +21,6 @@
     }
 
     extension Test::Test.Snapshot.Inline.Rewriter {
-        /// Rewrites a single source file with the given entries.
         private static func rewriteFile(
             at filePath: Swift.String,
             entries: [Test::Test.Snapshot.Inline.State.Entry]
@@ -76,8 +60,6 @@
     }
 
     extension Test::Test.Snapshot.Inline.Rewriter {
-        /// Visits call sites and rewrites matching snapshot calls with the
-        /// recorded expected value.
         private final class Syntax: SyntaxRewriter {
             let entries: [Test::Test.Snapshot.Inline.State.Entry]
             let locationConverter: SourceLocationConverter
@@ -116,16 +98,10 @@
         }
     }
 
-    /// Checks whether a function call is a `snapshot(as:)` call.
     private func isSnapshotCall(_ node: FunctionCallExprSyntax) -> Bool {
         node.calledExpression.trimmedDescription == "snapshot"
     }
 
-    /// Applies the inline snapshot value to a `snapshot(as:)` function call site.
-    ///
-    /// For `snapshot(as:) { value } matches: { expected }`, the expected value
-    /// goes in a `matches:` additional trailing closure. The first trailing
-    /// closure (value) is preserved.
     private func applySnapshotFunction(
         to node: FunctionCallExprSyntax,
         value: Swift.String
@@ -158,8 +134,6 @@
         return updated
     }
 
-    /// Builds a `ClosureExprSyntax` containing a multiline string literal
-    /// with the snapshot value.
     private func buildSnapshotClosure(
         value: Swift.String,
         indent: Swift.String
@@ -206,7 +180,6 @@
         )
     }
 
-    /// Extracts the leading indentation from a syntax node.
     private func extractIndentation(from node: some SyntaxProtocol) -> Swift.String {
         var indent = ""
         for piece in node.leadingTrivia.pieces {
@@ -224,18 +197,6 @@
         return indent
     }
 
-    /// Computes the minimum number of `#` delimiters needed for a multiline
-    /// extended string literal that contains the given value.
-    ///
-    /// For a `"""..."""` literal, the problematic sequences are:
-    /// - `"""` (three+ consecutive quotes) closes the literal prematurely
-    /// - `\(` starts string interpolation
-    ///
-    /// For a `#"""...#"""` literal:
-    /// - `"""#` closes the literal prematurely
-    /// - `\#(` starts interpolation
-    ///
-    /// This function returns the minimum hash count that avoids all conflicts.
     func hashCount(for value: Swift.String) -> Int {
         var needed = 0
 

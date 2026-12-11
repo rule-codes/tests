@@ -8,13 +8,6 @@ import Time
 private let durationFormat = Formatter::Formatter.Duration(numeric: Formatter::Formatter.Number())
 
 extension Tests {
-    /// Print a performance measurement summary
-    ///
-    /// Example:
-    /// ```swift
-    /// let measurement = Tests.measure(iterations: 100) { operation() }
-    /// Tests.report("Operation Name", measurement)
-    /// ```
     public static func report(
         _ name: Swift.String,
         _ measurement: Test.Benchmark.Measurement,
@@ -57,10 +50,8 @@ extension Tests {
 }
 
 extension Tests {
-    /// Console capability detection (cached).
     internal static let consoleCapability = Console.Capability.detect()
 
-    /// Center text within a given width.
     internal static func center(_ text: Swift.String, width: Int) -> Swift.String {
         let padding = width - text.count
         guard padding > 0 else { return text }
@@ -71,7 +62,6 @@ extension Tests {
 }
 
 extension Tests {
-    /// Print comparison report for multiple benchmarks
     public static func report(comparisons: [Tests.Comparison]) {
         let boxWidth = 58
         let title = "PERFORMANCE COMPARISON REPORT"

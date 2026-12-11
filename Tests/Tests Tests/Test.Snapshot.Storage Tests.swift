@@ -10,8 +10,6 @@ extension Test::Test.Snapshot.Storage {
     }
 }
 
-// MARK: - Unit
-
 extension Test::Test.Snapshot.Storage.`Storage Tests`.Unit {
     @Test
     func `path is flat under .snapshots by default`() {
@@ -84,8 +82,6 @@ extension Test::Test.Snapshot.Storage.`Storage Tests`.Unit {
         #expect(pathString == Swift.String(File.Path("/path/to/.snapshots/user-profile.json")))
     }
 }
-
-// MARK: - EdgeCase
 
 extension Test::Test.Snapshot.Storage.`Storage Tests`.`Edge Case` {
     @Test

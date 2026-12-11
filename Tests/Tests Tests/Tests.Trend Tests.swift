@@ -1,17 +1,12 @@
 import Testing
 import Tests_Test_Support
 
-// NOTE: filename says "Tests.Trend" but the tested type is Test.Test.Benchmark.Trend
-// (grep-resolved per [SWIFT-TEST-002] STEP-2 ladder step 2 — "Tests.Trend" does
-// not exist as a type in this repo or its dependencies).
 extension Test::Test.Benchmark.Trend {
     @Suite
     struct `Trend Tests` {
         @Suite struct Unit {}
     }
 }
-
-// MARK: - Mann-Kendall
 
 extension Test::Test.Benchmark.Trend.`Trend Tests`.Unit {
     @Test

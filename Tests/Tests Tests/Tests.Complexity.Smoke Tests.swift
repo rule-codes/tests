@@ -1,11 +1,3 @@
-//
-//  Tests.Complexity.Smoke Tests.swift
-//  swift-tests
-//
-//  End-to-end smoke test: real workloads through the full
-//  analyze → evidence → classify pipeline.
-//
-
 import Testing
 import Tests
 

@@ -1,11 +1,3 @@
-//
-//  Tests.Complexity.Classify Tests.swift
-//  swift-tests
-//
-//  Tests for confidence levels, policy thresholds, and inconclusive
-//  reason cases not covered by the main classification tests.
-//
-
 import Numeric
 import Testing
 import Tests_Test_Support
@@ -19,8 +11,6 @@ extension `Tests.Complexity Tests` {
         @Suite struct `Edge Case` {}
     }
 }
-
-// MARK: - Helpers
 
 extension `Tests.Complexity Tests`.Classify {
     static let defaultSizes = [
@@ -42,8 +32,6 @@ extension `Tests.Complexity Tests`.Classify {
         return SUT.Benchmark.Complexity.evidence(from: points, classes: classes)
     }
 }
-
-// MARK: - Confidence Levels
 
 extension `Tests.Complexity Tests`.Classify.Unit {
 
@@ -76,8 +64,6 @@ extension `Tests.Complexity Tests`.Classify.Unit {
 
     @Test
     func `relaxed separation thresholds elevate confidence`() {
-        // Default thresholds may give low confidence even with clean data
-        // when candidate R² values are close. Lowering thresholds helps.
         let evidence = `Tests.Complexity Tests`.Classify.evidence { n in 1e-8 * n }
 
         let defaultResult = Tests.Complexity.classify(evidence)
@@ -88,24 +74,17 @@ extension `Tests.Complexity Tests`.Classify.Unit {
 
         let relaxedResult = Tests.Complexity.classify(evidence, under: relaxed)
 
-        // Relaxed thresholds should produce equal or higher confidence.
         #expect(relaxedResult.confidence == .high || relaxedResult.confidence == .medium)
         #expect(defaultResult.best?.complexity == relaxedResult.best?.complexity)
     }
 }
 
-// MARK: - Inconclusive Reasons
-
 extension `Tests.Complexity Tests`.Classify.`Edge Case` {
 
     @Test
     func `weak continuous fit triggers weakContinuousFit reason`() {
-        // Data that fits poorly in log-log space: mix linear and constant.
-        // Use sizes where some are constant and some grow,
-        // creating a bad log-log R².
         let sizes = `Tests.Complexity Tests`.Classify.defaultSizes
         let points: [(size: Int, metric: Swift.Duration)] = sizes.enumerated().map { i, n in
-            // Alternating between constant and growing durations.
             let seconds = i % 2 == 0 ? 0.001 : 1e-8 * Double(n)
             return (size: n, metric: Swift.Duration.seconds(seconds))
         }
@@ -114,7 +93,6 @@ extension `Tests.Complexity Tests`.Classify.`Edge Case` {
             classes: `Tests.Complexity Tests`.Classify.classes
         )
 
-        // Force the R² floor high enough to trigger.
         var policy = Tests.Complexity.Policy.default
         policy.floor.logLog = 0.99
         policy.variation = 0
@@ -127,13 +105,9 @@ extension `Tests.Complexity Tests`.Classify.`Edge Case` {
 
     @Test
     func `no viable candidates triggers noSeparatedWinner`() {
-        // Data that is noisy enough that no candidate achieves R² ≥ floor.
-        // Use alternating growth rates to create poor discrete fits
-        // while keeping a monotonic trend.
         let sizes = `Tests.Complexity Tests`.Classify.defaultSizes
         let points: [(size: Int, metric: Swift.Duration)] = sizes.enumerated().map { i, n in
             let base = 1e-8 * Double(n)
-            // Add oscillation: even indices get 3× longer.
             let seconds = i % 2 == 0 ? base * 3.0 : base
             return (size: n, metric: Swift.Duration.seconds(seconds))
         }
@@ -142,21 +116,17 @@ extension `Tests.Complexity Tests`.Classify.`Edge Case` {
             classes: `Tests.Complexity Tests`.Classify.classes
         )
 
-        // Set the candidate floor very high so noisy fits don't pass.
         var policy = Tests.Complexity.Policy.default
         policy.floor.candidate = 0.9999
         policy.variation = 0
 
         let result = Tests.Complexity.classify(evidence, under: policy)
 
-        // If all candidates are filtered out, we get noSeparatedWinner.
-        // If the gate fires first (e.g., weakContinuousFit), that's also valid.
         #expect(result.confidence == .inconclusive)
     }
 
     @Test
     func `multiple gates can fire simultaneously`() {
-        // Only 2 points with narrow scale range.
         let points: [(size: Int, metric: Swift.Duration)] = [
             (size: 100, metric: .milliseconds(1)),
             (size: 110, metric: .milliseconds(2)),
@@ -177,8 +147,6 @@ extension `Tests.Complexity Tests`.Classify.`Edge Case` {
     }
 }
 
-// MARK: - Custom Policy
-
 extension `Tests.Complexity Tests`.Classify.Unit {
 
     @Test
@@ -191,8 +159,6 @@ extension `Tests.Complexity Tests`.Classify.Unit {
 
         let result = Tests.Complexity.classify(evidence, under: relaxed)
 
-        // With very relaxed thresholds, even linear (with linearithmic nearby)
-        // should get higher confidence.
         #expect(result.best?.complexity == .linear)
         #expect(result.confidence == .high || result.confidence == .medium)
     }
@@ -208,34 +174,26 @@ extension `Tests.Complexity Tests`.Classify.Unit {
         let result = Tests.Complexity.classify(evidence, under: strict)
 
         #expect(result.best?.complexity == .quadratic)
-        // Even quadratic may not reach 0.5 R² gap, so confidence may drop.
         #expect(result.confidence != .inconclusive)
     }
 
     @Test
     func `reduced candidate set at evidence level changes classification`() {
-        // When Evidence is built with only constant and cubic,
-        // linear data can't match linear.
         let sizes = `Tests.Complexity Tests`.Classify.defaultSizes
         let points: [(size: Int, metric: Swift.Duration)] = sizes.map { n in
             (size: n, metric: Swift.Duration.seconds(1e-8 * Double(n)))
         }
-        // Build evidence with restricted classes (at L1 level).
         let evidence = SUT.Benchmark.Complexity.evidence(
             from: points,
             classes: [.constant, .cubic]
         )
         let result = Tests.Complexity.classify(evidence)
 
-        // Linear is not in the candidate set, so it cannot be selected.
         #expect(result.best?.complexity != .linear)
     }
 
     @Test
     func `high candidate floor filters marginal fits`() {
-        // Raise the candidate R² floor so that only the best-fitting
-        // class survives. With linear data, linear should still pass
-        // even a high floor, but other classes may be filtered.
         let evidence = `Tests.Complexity Tests`.Classify.evidence { n in 1e-8 * n }
 
         var policy = Tests.Complexity.Policy.default
@@ -243,7 +201,6 @@ extension `Tests.Complexity Tests`.Classify.Unit {
 
         let result = Tests.Complexity.classify(evidence, under: policy)
 
-        // Classification should still work (linear fits perfectly).
         #expect(result.best?.complexity == .linear)
         #expect(result.confidence != Tests.Complexity.Confidence.inconclusive)
     }

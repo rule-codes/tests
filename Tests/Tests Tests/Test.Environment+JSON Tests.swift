@@ -6,14 +6,9 @@ extension Test::Test.Environment.`Environment Tests` {
     @Suite struct JSON {}
 }
 
-// MARK: - JSON
-
 extension Test::Test.Environment.`Environment Tests`.JSON {
     @Test
     func `serialize and deserialize preserves all fields`() throws {
-        // `Test` here names this suite's enclosing Suite (see Test.Environment
-        // Tests.swift), which shadows the top-level `Test.Test`
-        // namespace, so the source type must be qualified from the module root.
         let original = Test::Test.Environment.capture()
 
         let json = Test::Test.Environment.serialize(original)

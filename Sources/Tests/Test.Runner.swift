@@ -5,52 +5,13 @@ import Standard_Library_Extensions
 import Tree_Keyed
 
 extension Test {
-    /// Executes test plans and reports results.
-    ///
-    /// `Runner` is the core execution engine that:
-    /// - Walks the hierarchical test tree from a ``Test/Plan``
-    /// - Applies traits (time limits, serialization, etc.)
-    /// - Controls concurrency per-suite via ``Concurrency``
-    /// - Sends events to a ``Test/Reporter``
-    /// - Tracks timing via Duration offsets
-    ///
-    /// ## Example
-    ///
-    /// ```swift
-    /// let runner = Test.Runner(reporter: .console)
-    /// let result = await runner.run(plan)
-    ///
-    /// if result.hasFailures {
-    ///     print("Tests failed!")
-    /// }
-    /// ```
-    ///
-    /// ## Concurrency
-    ///
-    /// By default, sibling tests and suites run concurrently. Suites with
-    /// the `.serialized` trait force their children to run sequentially.
-    /// Use ``run(_:concurrency:)`` to control maximum parallelism:
-    /// - `.automatic` — siblings run in parallel (default)
-    /// - `.serial` — all tests run sequentially
-    /// - `.limited(N)` — at most N concurrent siblings
-    public struct Runner: Sendable {
-        /// The reporter to send events to.
+    @frozen public struct Runner: Sendable {
         public let reporter: Reporter
 
-        /// Scope providers that wrap test execution.
-        ///
-        /// Includes `.snapshot`, so a `.snapshots(...)` modifier takes effect under this runner.
         public var scopeProviders: [Test.Trait.Scope.Provider] = [.timed, .timeLimit, .exclusive, .snapshot]
 
-        /// Actions to execute after all tests complete but before the reporter finishes.
-        ///
-        /// Used by inline snapshot testing to write accumulated snapshots back
-        /// to source files after the test run.
         public var postRunActions: [@Sendable () async -> Void] = []
 
-        /// Creates a runner with the given reporter.
-        ///
-        /// - Parameter reporter: The reporter for test events.
         public init(reporter: Reporter) {
             self.reporter = reporter
         }
@@ -58,24 +19,10 @@ extension Test {
 }
 
 extension Test.Runner {
-    /// Runs a test plan with default concurrency.
-    ///
-    /// - Parameter plan: The plan to execute.
-    /// - Returns: The run result.
     public func run(_ plan: Test.Plan) async -> Result {
         await run(plan, concurrency: .automatic)
     }
 
-    /// Runs a test plan with specified concurrency.
-    ///
-    /// Walks the plan's hierarchical tree, executing tests and suites
-    /// with the given concurrency mode. The `.serialized` trait on a
-    /// suite overrides to `.serial` for that subtree's children.
-    ///
-    /// - Parameters:
-    ///   - plan: The plan to execute.
-    ///   - concurrency: The concurrency mode.
-    /// - Returns: The run result.
     public func run(_ plan: Test.Plan, concurrency: Concurrency) async -> Result {
         let sink = reporter.sink()
         let sender = sink.sender
@@ -149,15 +96,6 @@ extension Test.Runner {
         return Result(passed: counters.passed, failed: counters.failed, skipped: counters.skipped)
     }
 
-    /// Walks a single node in the test tree.
-    ///
-    /// Named `walk(_:at:...)` per [API-NAME-002] — single-word verb
-    /// with `at:` label for the position parameter.
-    ///
-    /// Dispatches based on node type:
-    /// - `nil` value (structural intermediate) → dispatch children
-    /// - Suite node (body == nil) → emit suite events, dispatch children
-    /// - Test node (body != nil) → execute with scope providers
     private func walk(
         _ tree: __Tree<__TreeColumn.Keyed<Test.Plan.Node?, Swift.String>>,
         at position: __Tree<__TreeColumn.Keyed<Test.Plan.Node?, Swift.String>>.Position,
@@ -232,13 +170,6 @@ extension Test.Runner {
         }
     }
 
-    /// Dispatches children of a node according to the concurrency mode.
-    ///
-    /// Named `dispatch(_:childrenOf:...)` per [API-NAME-002] — single-word
-    /// verb. The `childrenOf:` label communicates the scope.
-    ///
-    /// If the node has the `.serialized` trait, forces serial execution
-    /// regardless of the top-level concurrency setting.
     private func dispatch(
         _ tree: __Tree<__TreeColumn.Keyed<Test.Plan.Node?, Swift.String>>,
         childrenOf position: __Tree<__TreeColumn.Keyed<Test.Plan.Node?, Swift.String>>.Position,
@@ -340,9 +271,6 @@ extension Test.Runner {
         }
     }
 
-    /// Executes a single test node with scope providers.
-    ///
-    /// Named `execute(_:traits:...)` per [API-NAME-002] — single-word verb.
     private func execute(
         _ node: Test.Plan.Node,
         traits: Test.Trait.Collection,
@@ -451,12 +379,10 @@ extension Test.Runner {
             : Counters(passed: 0, failed: 1, skipped: 0)
     }
 
-    /// Computes elapsed duration since start.
     private func elapsed(since start: Clock::Clock.Continuous.Instant) -> Swift.Duration {
         Clock::Clock.Continuous.now.offset - start.offset
     }
 
-    /// Checks if a test is enabled based on its trait collection.
     private func isEnabled(_ traits: Test.Trait.Collection) -> Bool {
         guard let enabled = traits[Test.Trait.Enabled.self] else {
             return true
@@ -464,15 +390,10 @@ extension Test.Runner {
         return enabled.isEnabled
     }
 
-    /// Gets the disabled reason from a trait collection, if any.
     private func reason(disabled traits: Test.Trait.Collection) -> Test.Text? {
         traits[Test.Trait.Enabled.self].flatMap { !$0.isEnabled ? $0.comment : nil }
     }
 
-    /// Returns the source location for the node at a position.
-    ///
-    /// Named `sourceLocation(of:in:)` per [API-NAME-002] — labels
-    /// carry the semantics instead of a compound method name.
     private func sourceLocation(
         of position: __Tree<__TreeColumn.Keyed<Test.Plan.Node?, Swift.String>>.Position,
         in tree: __Tree<__TreeColumn.Keyed<Test.Plan.Node?, Swift.String>>
@@ -483,7 +404,6 @@ extension Test.Runner {
         }
     }
 
-    /// Runs an entry with trait handling via composable scope providers.
     private func run(_ entry: Test.Plan.Entry, traits: Test.Trait.Collection) async throws(Error) {
         let providers = self.scopeProviders
             .filter { $0.shouldActivate(traits) }
@@ -510,7 +430,6 @@ extension Test.Runner {
 }
 
 extension Test.Runner {
-    /// Serializes the test plan as a JSON record.
     fileprivate static func planJSON(_ plan: Test.Plan) -> JSON {
         let git = Test.Git.capture()
         let env = Test.Environment.capture()
@@ -544,7 +463,6 @@ extension Test.Runner {
         ])
     }
 
-    /// Serializes the run summary as a JSON record.
     private static func summaryJSON(_ counters: Counters, elapsed: Swift.Duration) -> JSON {
         .object([
             ("duration_seconds", .number(elapsed.in.seconds)),
@@ -561,11 +479,6 @@ extension Test.Runner {
 }
 
 extension Test.Runner {
-    /// Aggregated test result counters.
-    ///
-    /// Each `walk` call returns a `Counters` value. These are aggregated
-    /// functionally — no shared mutable state needed, even across concurrent
-    /// task groups.
     fileprivate struct Counters: Sendable {
         var passed: Int = 0
         var failed: Int = 0
@@ -574,59 +487,40 @@ extension Test.Runner {
 }
 
 extension Test.Runner {
-    /// Concurrency mode for test execution.
-    public enum Concurrency: Sendable {
-        /// System determines concurrency level.
-        ///
-        /// Sibling tests and suites run in parallel via `withTaskGroup`.
+    @frozen public enum Concurrency: Sendable {
         case automatic
 
-        /// Run tests serially.
-        ///
-        /// All tests execute sequentially, sorted by source location.
         case serial
 
-        /// Run up to N tests in parallel.
-        ///
-        /// Uses `withTaskGroup` with backpressure: at most N concurrent
-        /// tasks at any time.
         case limited(Int)
     }
 }
 
 extension Test.Runner {
-    /// The result of a test run.
-    public struct Result: Sendable {
-        /// Number of tests that passed.
+    @frozen public struct Result: Sendable {
         public let passed: Int
 
-        /// Number of tests that failed.
         public let failed: Int
 
-        /// Number of tests that were skipped.
         public let skipped: Int
     }
 }
 
 extension Test.Runner.Result {
-    /// Total number of tests.
     public var total: Int {
         passed + failed + skipped
     }
 
-    /// Whether any tests failed.
     public var hasFailures: Bool {
         failed > 0
     }
 
-    /// Whether all tests passed.
     public var allPassed: Bool {
         failed == 0
     }
 }
 
 extension Test.Runner {
-    /// Errors thrown during test execution.
     public typealias Error = Test.Trait.Scope.Provider.Error
 }
 

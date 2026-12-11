@@ -12,8 +12,6 @@ extension `Tests.History.Record Tests` {
     }
 }
 
-// MARK: - Unit
-
 extension `Tests.History.Record Tests`.Test.Unit {
     @Test
     func `serialize roundtrip preserves all fields`() throws {
@@ -115,8 +113,6 @@ extension `Tests.History.Record Tests`.Test.Unit {
         }
     }
 }
-
-// MARK: - EdgeCase
 
 extension `Tests.History.Record Tests`.Test.`Edge Case` {
     @Test

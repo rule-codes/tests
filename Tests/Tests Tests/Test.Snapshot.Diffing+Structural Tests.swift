@@ -1,9 +1,6 @@
 import Testing
 import Tests_Test_Support
 
-// NOTE: Test.Snapshot.Diffing<Format> is generic — the [SWIFT-TEST-002]
-// extension pattern is a hard compiler error here, so [SWIFT-TEST-003]'s
-// backticked top-level parallel namespace applies instead.
 @Suite
 struct `Test.Snapshot.Diffing+Structural Tests` {
     @Suite struct Unit {}
@@ -109,11 +106,6 @@ extension `Test.Snapshot.Diffing+Structural Tests`.Unit {
     }
 
     @Test func `duplicate object member names fall back to line diff`() {
-        // RFC_8259.Object preserves every member, including duplicates, so the
-        // structural mapping's insertion into a keyed tree fails with
-        // `.keyOccupied` on the second occurrence. The diffing strategy must
-        // catch that typed failure and fall back to a line diff instead of
-        // terminating, matching the invalid-JSON fallback below.
         let diffing = Test::Test.Snapshot.Diffing<Swift.String>.json
         let result = diffing.diff(
             #"{"name":"Alice","name":"Alicia"}"#,

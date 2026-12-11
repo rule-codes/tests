@@ -11,8 +11,6 @@ extension `Tests.Baseline.Storage Tests` {
     }
 }
 
-// MARK: - Unit
-
 extension `Tests.Baseline.Storage Tests`.Test.Unit {
     @Test
     func `path includes module and name`() {
@@ -101,8 +99,6 @@ extension `Tests.Baseline.Storage Tests`.Test.Unit {
         }
     }
 }
-
-// MARK: - EdgeCase
 
 extension `Tests.Baseline.Storage Tests`.Test.`Edge Case` {
     @Test

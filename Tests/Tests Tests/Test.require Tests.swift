@@ -9,8 +9,6 @@ extension Test::Test {
     }
 }
 
-// MARK: - Runner
-
 extension Test::Test.`require Tests`.Integration {
 
     @Test
@@ -144,8 +142,6 @@ extension Test::Test.`require Tests`.Integration {
         )
     }
 }
-
-// MARK: - Unit
 
 extension Test::Test.`require Tests`.Unit {
 

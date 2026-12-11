@@ -1,12 +1,6 @@
 import Testing
 import Tests_Test_Support
 
-// NOTE: Test.Benchmark.Metric already carries a Test suite (see
-// "Tests.Metric Tests.swift"). Per [SWIFT-TEST-002] collision rule (no
-// leftover tokens from "BenchmarkMetricTests"), these members are merged
-// directly into the existing Test.Unit category rather than declaring a
-// second Test suite for the same type.
-
 extension Test::Test.Benchmark.Metric.`Metric Tests`.Unit {
     @Test
     func `each case extracts correct field`() {

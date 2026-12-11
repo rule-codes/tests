@@ -8,8 +8,6 @@ extension Test::Test {
     }
 }
 
-// MARK: - Unit
-
 extension Test::Test.`expect Tests`.Unit {
 
     @Test

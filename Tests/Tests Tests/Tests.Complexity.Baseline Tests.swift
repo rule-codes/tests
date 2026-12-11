@@ -1,11 +1,3 @@
-//
-//  Tests.Complexity.Baseline Tests.swift
-//  swift-tests
-//
-//  Tests for complexity baseline construction, comparison, and
-//  JSON round-trip serialization.
-//
-
 import JSON
 import Testing
 import Tests_Test_Support
@@ -21,8 +13,6 @@ extension `Tests.Complexity.Baseline Tests` {
         @Suite struct Integration {}
     }
 }
-
-// MARK: - Helpers
 
 extension `Tests.Complexity.Baseline Tests`.Test {
     static let defaultSizes = [
@@ -51,8 +41,6 @@ extension `Tests.Complexity.Baseline Tests`.Test {
         )
     }
 }
-
-// MARK: - Construction
 
 extension `Tests.Complexity.Baseline Tests`.Test.Unit {
 
@@ -93,8 +81,6 @@ extension `Tests.Complexity.Baseline Tests`.Test.Unit {
         #expect(abs(baseline.exponent - 2.0) < 0.2)
     }
 }
-
-// MARK: - Comparison
 
 extension `Tests.Complexity.Baseline Tests`.Test.Unit {
 
@@ -246,14 +232,11 @@ extension `Tests.Complexity.Baseline Tests`.Test.Unit {
             current: current
         )
 
-        // nil class -> classRegressed is false (nil-safety)
         #expect(!comparison.regressed)
         #expect(!comparison.improved)
         #expect(comparison.changed)
     }
 }
-
-// MARK: - JSON Round Trip
 
 extension `Tests.Complexity.Baseline Tests`.Test.Integration {
 

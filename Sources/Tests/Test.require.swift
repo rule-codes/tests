@@ -1,33 +1,5 @@
 public import Test
 
-/// Evaluates a requirement and throws if it fails.
-///
-/// Use `require` when a failing condition should stop test execution.
-/// Unlike `expect`, a failing requirement throws immediately.
-///
-/// ## Example
-///
-/// ```swift
-/// @Test
-/// func testFileProcessing() throws {
-///     let file = try require(loadFile("data.json"))
-///     // Test stops here if file is nil
-///
-///     let parsed = try require(parseJSON(file))
-///     // Test stops here if parsing fails
-///
-///     expect(parsed.count > 0)
-/// }
-/// ```
-///
-/// - Parameters:
-///   - condition: The condition to evaluate.
-///   - comment: Optional comment explaining the requirement.
-///   - fileID: The file ID (captured automatically).
-///   - filePath: The file path (captured automatically).
-///   - line: The line number (captured automatically).
-///   - column: The column number (captured automatically).
-/// - Throws: `Test.Requirement.Failed` if the condition is false.
 public func require(
     _ condition: @autoclosure () -> Bool,
     _ comment: Test.Text? = nil,
@@ -75,17 +47,6 @@ public func require(
     Test.Expectation.Collector.current?.record(expectation)
 }
 
-/// Unwraps an optional value, throwing if nil.
-///
-/// - Parameters:
-///   - optional: The optional value to unwrap.
-///   - comment: Optional comment.
-///   - fileID: The file ID.
-///   - filePath: The file path.
-///   - line: The line number.
-///   - column: The column number.
-/// - Returns: The unwrapped value.
-/// - Throws: `Test.Requirement.Failed` if the optional is nil.
 public func require<T>(
     _ optional: T?,
     _ comment: Test.Text? = nil,
@@ -134,17 +95,6 @@ public func require<T>(
     return value
 }
 
-/// Evaluates an equality requirement.
-///
-/// - Parameters:
-///   - lhs: The actual value.
-///   - rhs: The expected value.
-///   - comment: Optional comment.
-///   - fileID: The file ID.
-///   - filePath: The file path.
-///   - line: The line number.
-///   - column: The column number.
-/// - Throws: `Test.Requirement.Failed` if values are not equal.
 public func require<T: Equatable>(
     _ lhs: T,
     equals rhs: T,

@@ -66,14 +66,6 @@ extension Tests.Complexity.Baseline: JSON.Serializable {
 
 extension Tests.Complexity.Baseline {
 
-    /// Resolves the complexity baseline file path.
-    ///
-    /// Uses the same `.benchmarks/` root as performance baselines but
-    /// nests under a `complexity/` subdirectory to avoid collision.
-    ///
-    /// ```
-    /// .benchmarks/complexity/{key}.json
-    /// ```
     public static func path(
         root: File.Path? = nil,
         key: Swift.String
@@ -82,7 +74,6 @@ extension Tests.Complexity.Baseline {
         return baseRoot / "complexity" / File.Path.Component(unchecked: "\(key).json")
     }
 
-    /// Loads a stored complexity baseline, or `nil` if none exists.
     public static func load(at path: File.Path) -> Tests.Complexity.Baseline? {
         let file = File(path)
         guard file.stat.exists else { return nil }
@@ -97,7 +88,6 @@ extension Tests.Complexity.Baseline {
         }
     }
 
-    /// Saves this baseline to disk. Creates parent directories as needed.
     public func save(
         to path: File.Path
     ) throws(Tests.Baseline.Storage.Error) {
@@ -129,9 +119,6 @@ extension Tests.Complexity.Baseline {
 }
 
 extension Tests.Complexity.Baseline {
-    /// Loads a stored complexity baseline, or `nil` if none exists.
-    ///
-    /// Async variant - runs blocking I/O on a dedicated thread pool.
     public static func load(
         at path: File.Path
     ) async throws(Thread.Pool.Error) -> Tests.Complexity.Baseline? {
@@ -146,9 +133,6 @@ extension Tests.Complexity.Baseline {
         }
     }
 
-    /// Saves this baseline to disk. Creates parent directories as needed.
-    ///
-    /// Async variant - runs blocking I/O on a dedicated thread pool.
     public func save(
         to path: File.Path
     ) async throws(Either<Thread.Pool.Error, Tests.Baseline.Storage.Error>) {

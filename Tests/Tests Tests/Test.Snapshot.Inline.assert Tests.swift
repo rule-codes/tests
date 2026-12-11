@@ -10,8 +10,6 @@
         }
     }
 
-    // MARK: - Unit
-
     extension Test::Test.Snapshot.Inline.`Inline Tests`.Unit {
 
         @Test

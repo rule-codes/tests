@@ -2,51 +2,6 @@
     import File_System
     public import Test
 
-    /// Asserts that a value matches its snapshot.
-    ///
-    /// Configuration goes first, value as trailing closure, expected as
-    /// `matches:` additional trailing closure.
-    ///
-    /// ## Inline Snapshot
-    ///
-    /// ```swift
-    /// // First run — records and rewrites source:
-    /// snapshot(as: .html) {
-    ///     VStack { div { "Hello" } }
-    /// }
-    ///
-    /// // After recording, source becomes:
-    /// snapshot(as: .html) {
-    ///     VStack { div { "Hello" } }
-    /// } matches: {
-    ///     """
-    ///     <div>Hello</div>
-    ///     """
-    /// }
-    /// ```
-    ///
-    /// ## File-Backed Snapshot
-    ///
-    /// ```swift
-    /// snapshot(as: .json, named: "user-profile") {
-    ///     user
-    /// }
-    /// ```
-    ///
-    /// - Parameters:
-    ///   - strategy: How to convert and compare the value (String format).
-    ///   - name: File-backed storage name. When `nil`, uses inline storage.
-    ///   - recording: Recording mode override.
-    ///   - redactions: Redaction rules applied before comparison.
-    ///   - value: Trailing closure producing the value to snapshot.
-    ///   - expected: Additional trailing closure containing the expected value
-    ///     (inline only).
-    ///   - fileID: Source file ID (captured automatically).
-    ///   - filePath: Source path (captured automatically).
-    ///   - line: Source line (captured automatically).
-    ///   - column: Source column (captured automatically).
-    ///   - function: Test function name (captured automatically).
-    /// - Returns: The snapshot expectation result.
     @discardableResult
     public func snapshot<Value>(
         as strategy: Test::Test.Snapshot.Strategy<Value, Swift.String>,
@@ -115,7 +70,6 @@
         return .record(passing: "snapshot(as: ...)", at: location)
     }
 
-    /// Asserts that a value matches its snapshot (async variant).
     @discardableResult
     public func snapshot<Value>(
         as strategy: Test::Test.Snapshot.Strategy<Value, Swift.String>,
@@ -176,9 +130,6 @@
         return .record(passing: "snapshot(as: ...)", at: location)
     }
 
-    /// Asserts that a value matches its file-backed snapshot.
-    ///
-    /// Use this overload for non-String formats (binary, image, etc.).
     @discardableResult
     public func snapshot<Value, Format: Sendable>(
         as strategy: Test::Test.Snapshot.Strategy<Value, Format>,
@@ -228,7 +179,6 @@
         return .record(passing: "snapshot(as: ..., named: ...)", at: location)
     }
 
-    /// Asserts that a value matches its file-backed snapshot (async variant).
     @discardableResult
     public func snapshot<Value, Format: Sendable>(
         as strategy: Test::Test.Snapshot.Strategy<Value, Format>,

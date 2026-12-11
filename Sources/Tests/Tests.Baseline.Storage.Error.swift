@@ -1,18 +1,13 @@
 public import File_System
 
 extension Tests.Baseline.Storage {
-    /// Errors that can occur during baseline storage operations.
-    public enum Error: Swift.Error, Sendable {
-        /// Failed to read a baseline file.
+    @frozen public enum Error: Swift.Error, Sendable {
         case readFailed(path: File.Path, underlying: Swift.String)
 
-        /// Failed to write a baseline file.
         case writeFailed(path: File.Path, underlying: Swift.String)
 
-        /// Failed to create the baseline directory.
         case directoryCreationFailed(path: File.Path, underlying: Swift.String)
 
-        /// No baseline exists and recording mode forbids creation.
         case baselineMissing(path: File.Path)
     }
 }

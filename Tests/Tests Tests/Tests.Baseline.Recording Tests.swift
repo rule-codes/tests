@@ -10,8 +10,6 @@ extension `Tests.Baseline.Recording Tests` {
     }
 }
 
-// MARK: - Unit
-
 extension `Tests.Baseline.Recording Tests`.Test.Unit {
     @Test
     func `raw values match expected strings`() {
@@ -22,7 +20,6 @@ extension `Tests.Baseline.Recording Tests`.Test.Unit {
 
     @Test
     func `current defaults to normal`() {
-        // Assumes SWIFT_BENCHMARK_RECORD is not set in the test process.
         let mode = Tests.Baseline.Recording.current
         #expect(mode == .normal)
     }

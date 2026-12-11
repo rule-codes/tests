@@ -2,55 +2,17 @@ public import Cardinal
 public import Test
 
 extension Tests.Complexity {
-    /// Configurable thresholds for complexity classification.
-    ///
-    /// All numeric values in this struct are **provisional** — they are
-    /// implementation heuristics for the prototype, not normative API
-    /// constants. They must be validated against a calibration suite of
-    /// synthetic workloads before standardization.
-    public struct Policy: Sendable {
-        /// Candidate complexity classes to fit against.
-        ///
-        /// Default excludes ``Test/Benchmark/Complexity/Class/squareRoot``
-        /// and ``Test/Benchmark/Complexity/Class/exponential`` for robustness.
+    @frozen public struct Policy: Sendable {
         public var candidates: [Test.Benchmark.Complexity.Class]
 
-        /// The minimum number of size points, and the minimum ratio between
-        /// the largest and the smallest input size.
-        ///
-        /// `points` must be at least 5 for Mann-Kendall monotonicity testing to
-        /// reach statistical significance (α = 0.05) with perfectly
-        /// monotonic data. Recommend 8+ for noisy real-world benchmarks.
-        /// A `scale` of 100.0 means sizes must span at least 2 orders
-        /// of magnitude (e.g., 100 to 10,000).
         public var minimum: (points: Cardinal, scale: Double)
 
-        /// The minimum R² for the log-log regression to be considered valid,
-        /// and for a discrete candidate to be considered viable.
         public var floor: (logLog: Double, candidate: Double)
 
-        /// The R² gaps above which the winner has high and medium confidence.
         public var separation: (high: Double, medium: Double)
 
-        /// Minimum exponent deviation before cross-validation fails.
-        ///
-        /// This is the **floor** of the tolerance. The actual tolerance
-        /// applied is `max(this, 0.3 × |effectiveExponent|)`, so higher
-        /// exponents tolerate proportionally more noise. For sublinear
-        /// classes (logarithmic, √n) the floor dominates, keeping
-        /// cross-validation tight enough to catch misclassifications.
         public var exponentConsistencyTolerance: Double
 
-        /// Maximum coefficient of variation for constant-time detection.
-        ///
-        /// When durations show no monotonic trend and their CV across
-        /// sizes is below this threshold, the data is classified as
-        /// constant-time without relying on OLS. Set to 0 to disable.
-        ///
-        /// Confidence scales with CV relative to this threshold:
-        /// - CV < threshold × 0.2 → high confidence
-        /// - CV < threshold × 0.5 → medium confidence
-        /// - CV < threshold → low confidence
         public var variation: Double
 
         public init(
@@ -72,9 +34,6 @@ extension Tests.Complexity {
 }
 
 extension Tests.Complexity.Policy {
-    /// Default policy with provisional thresholds.
-    ///
-    /// These values are implementation heuristics pending calibration.
     public static var `default`: Self {
         Self(
             candidates: [

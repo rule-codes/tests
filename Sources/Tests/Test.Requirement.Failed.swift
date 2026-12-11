@@ -1,21 +1,11 @@
 public import Test
 
 extension Test.Requirement {
-    /// Error thrown when a requirement fails.
-    ///
-    /// Contains information about what failed and where.
-    public struct Failed: Swift.Error, Sendable {
-        /// A message describing the failure.
+    @frozen public struct Failed: Swift.Error, Sendable {
         public let message: Test.Text
 
-        /// The source location where the requirement failed.
         public let sourceLocation: Source.Location
 
-        /// Creates a requirement failure.
-        ///
-        /// - Parameters:
-        ///   - message: The failure message.
-        ///   - sourceLocation: Where the failure occurred.
         public init(message: Test.Text, sourceLocation: Source.Location) {
             self.message = message
             self.sourceLocation = sourceLocation

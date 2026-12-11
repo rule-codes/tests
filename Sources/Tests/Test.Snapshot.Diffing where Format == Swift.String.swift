@@ -4,30 +4,10 @@ public import Test
 internal import Tree_Keyed
 
 extension Test.Snapshot.Diffing where Format == Swift.String {
-    /// Structural JSON diff — parses to tree, compares by key, produces semantic output.
-    ///
-    /// Unlike ``lines`` which compares text line-by-line, structural diffing
-    /// understands JSON semantics. It identifies exactly which keys changed,
-    /// were added, or were removed — independent of formatting or key ordering.
-    ///
-    /// ## Example Output
-    ///
-    /// ```
-    /// 3 structural changes:
-    /// + email: "alice@example.com"
-    /// ~ name: "Alice" → "Bob"
-    /// - phone: "555-1234"
-    /// ```
     public static var json: Self {
         json()
     }
 
-    /// Structural JSON diff with formatting options.
-    ///
-    /// - Parameters:
-    ///   - sortKeys: Whether to sort keys in serialized output. Default: `true`.
-    ///   - pretty: Whether to pretty-print serialized output. Default: `true`.
-    /// - Returns: A diffing strategy that performs structural JSON comparison.
     public static func json(
         // swift-linter:disable:next bool public parameter
         // REASON: the flags are those of JSON.serialize(pretty:sortKeys:) on json's main; they follow json's JSON.Layout and JSON.Order when that branch lands.

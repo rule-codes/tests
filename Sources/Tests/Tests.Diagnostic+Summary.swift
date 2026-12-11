@@ -3,11 +3,6 @@ import Formatter
 import Time
 
 extension Tests.Diagnostic {
-    /// Prints a summary comparison table from an array of diagnostics.
-    ///
-    /// The table is sorted by qualified name and shows median and min
-    /// for each test. When called after all `.timed()` tests complete,
-    /// this provides a single view of all performance results.
     public static func summary(_ diagnostics: [Tests.Diagnostic]) {
         guard !diagnostics.isEmpty else { return }
 
@@ -57,9 +52,6 @@ extension Tests.Diagnostic {
         Swift.String(repeating: "-", count: width + 2)
     }
 
-    /// Strips the longest common dot-separated prefix from all names.
-    ///
-    /// `["M.A._10", "M.A._20", "M.B._10"]` → `["A._10", "A._20", "B._10"]`
     private static func _stripCommonPrefix(_ names: [Swift.String]) -> [Swift.String] {
         guard let first = names.first else { return names }
         let parts = first.split(separator: ".")

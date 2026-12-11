@@ -1,18 +1,6 @@
 import JSON
 internal import Tree_Keyed
 
-/// Converts an RFC 8259 value to a keyed tree for structural comparison.
-///
-/// Container nodes (objects, arrays) store an empty marker as their value.
-/// Children carry the actual content. Scalars become leaf nodes with
-/// their value stored directly.
-///
-/// Object keys map to tree child keys directly. Array elements use
-/// their string index ("0", "1", ...) as the child key.
-///
-/// - Throws: The keyed tree's insertion error. Reachable for parsed JSON whose
-///   objects carry duplicate member names — `RFC_8259.Object` preserves every
-///   member, so a duplicate key maps to `.keyOccupied` at its parent node.
 func _jsonToKeyedTree(
     _ value: IETF.RFC.`8259`.Value
 ) throws(__Tree<__TreeColumn.Keyed<IETF.RFC.`8259`.Value, Swift.String>>.Error) -> __Tree<
@@ -44,7 +32,6 @@ func _jsonToKeyedTree(
     return tree
 }
 
-/// Returns the local value for a JSON node — containers become empty markers.
 private func _jsonLocalValue(_ value: IETF.RFC.`8259`.Value) -> IETF.RFC.`8259`.Value {
     switch value {
     case .object: .object(.init())
@@ -53,7 +40,6 @@ private func _jsonLocalValue(_ value: IETF.RFC.`8259`.Value) -> IETF.RFC.`8259`.
     }
 }
 
-/// Appends child entries for containers onto the pending stack.
 private func _jsonAppendChildren(
     of value: IETF.RFC.`8259`.Value,
     parent: __Tree<__TreeColumn.Keyed<IETF.RFC.`8259`.Value, Swift.String>>.Position,
@@ -80,7 +66,6 @@ private func _jsonAppendChildren(
     }
 }
 
-/// Formats an RFC 8259 value as a display string for diff output.
 func _jsonDisplayValue(_ value: IETF.RFC.`8259`.Value) -> Swift.String {
     switch value {
     case .null: "null"
@@ -92,7 +77,6 @@ func _jsonDisplayValue(_ value: IETF.RFC.`8259`.Value) -> Swift.String {
     }
 }
 
-/// Whether a JSON value is a container (object or array).
 func _jsonIsContainer(_ value: IETF.RFC.`8259`.Value) -> Bool {
     switch value {
     case .object, .array: true
@@ -100,11 +84,6 @@ func _jsonIsContainer(_ value: IETF.RFC.`8259`.Value) -> Bool {
     }
 }
 
-/// Formats a key path as a dot-separated string with array index notation.
-///
-/// - `["user", "name"]` → `"user.name"`
-/// - `["items", "0", "name"]` → `"items[0].name"`
-/// - `[]` → `"(root)"`
 func _jsonFormatPath(_ path: [Swift.String]) -> Swift.String {
     guard !path.isEmpty else { return "(root)" }
 

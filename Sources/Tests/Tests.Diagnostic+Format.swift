@@ -7,7 +7,6 @@ private let durationFormat = Formatter::Formatter.Duration(numeric: Formatter::F
 
 extension Tests.Diagnostic {
 
-    /// Human-readable formatted diagnostic for console output.
     public func formatted() -> Swift.String {
         let m = measurement
         let cap = Tests.consoleCapability
@@ -182,11 +181,6 @@ extension Tests.Diagnostic {
         return lines.joined(separator: "\n")
     }
 
-    /// Structured JSON block delimited for AI agent parsing.
-    ///
-    /// Emits JSON between `<!-- PERFORMANCE_DIAGNOSTIC_BEGIN -->` and
-    /// `<!-- PERFORMANCE_DIAGNOSTIC_END -->` markers. AI agents can extract
-    /// this block via simple string search without regex.
     public func json() -> Swift.String {
         let m = measurement
         let metricValue = metric.extract(from: m)
@@ -301,7 +295,6 @@ extension Tests.Diagnostic {
         return json.joined(separator: "\n")
     }
 
-    /// Simple JSON string escaping without Foundation.
     private func _jsonString(_ s: Swift.String) -> Swift.String {
         var result = "\""
         for c in s {

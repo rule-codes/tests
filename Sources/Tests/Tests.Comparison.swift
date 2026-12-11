@@ -4,8 +4,7 @@ public import Sample
 import Time
 
 extension Tests {
-    /// Performance comparison report between current and baseline measurements.
-    public struct Comparison: Sendable {
+    @frozen public struct Comparison: Sendable {
         public let name: Swift.String
         public let current: Test.Benchmark.Measurement
         public let baseline: Test.Benchmark.Measurement
@@ -26,7 +25,6 @@ extension Tests {
 }
 
 extension Tests.Comparison {
-    /// The metric's value of the current and of the baseline measurement.
     public var values: (current: Swift.Duration, baseline: Swift.Duration) {
         (metric.extract(from: current), metric.extract(from: baseline))
     }

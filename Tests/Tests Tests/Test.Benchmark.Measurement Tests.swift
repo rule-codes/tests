@@ -2,12 +2,6 @@ import Testing
 import Tests_Test_Support
 import Time
 
-// NOTE: Test.Benchmark.Measurement already carries a Test suite (see
-// "Tests.Measurement Tests.swift"). Per [SWIFT-TEST-002] collision rule
-// (no leftover tokens from "BenchmarkMeasurementTests"), these members are
-// merged directly into the existing Test.Unit / Test.EdgeCase categories
-// rather than declaring a second Test suite for the same type.
-
 extension Test::Test.Benchmark.Measurement.`Measurement Tests`.Unit {
     @Test
     func `min max median mean compute correctly`() {
@@ -16,9 +10,7 @@ extension Test::Test.Benchmark.Measurement.`Measurement Tests`.Unit {
         ])
         #expect(measurement.min == .milliseconds(5))
         #expect(measurement.max == .milliseconds(20))
-        // sorted: [5, 10, 20], median index = Int(3 * 0.5) = 1
         #expect(measurement.median == .milliseconds(10))
-        // mean = (5 + 10 + 20) / 3 ≈ 11.67ms
         #expect(measurement.mean > .milliseconds(11))
         #expect(measurement.mean < .milliseconds(12))
     }
@@ -42,8 +34,6 @@ extension Test::Test.Benchmark.Measurement.`Measurement Tests`.Unit {
         #expect(measurement.deviation.standard == .zero)
     }
 }
-
-// MARK: - EdgeCase
 
 extension Test::Test.Benchmark.Measurement.`Measurement Tests`.`Edge Case` {
     @Test

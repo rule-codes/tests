@@ -3,29 +3,13 @@ import Synchronization
 public import Test
 public import Tests
 
-// MARK: - Test.Benchmark.Measurement Factory
-
 extension Test::Test.Benchmark.Measurement {
-    /// Creates a measurement from millisecond integer values.
-    ///
-    /// Simplifies test data construction:
-    /// ```swift
-    /// let measurement = Test.Benchmark.Measurement.with([10, 20, 30, 40, 50])
-    /// #expect(measurement.median == .milliseconds(30))
-    /// ```
     public static func with(_ milliseconds: [Int]) -> Self {
         Self(durations: milliseconds.map { .milliseconds($0) })
     }
 }
 
-// MARK: - Test.Plan.Entry Factory
-
 extension Test::Test.Plan.Entry {
-    /// Creates a plan entry with sensible defaults.
-    ///
-    /// ```swift
-    /// let entry = Test.Plan.Entry.stub("myTest")
-    /// ```
     public static func stub(
         _ name: Swift.String,
         module: Swift.String = "TestModule",
@@ -40,10 +24,7 @@ extension Test::Test.Plan.Entry {
     }
 }
 
-// MARK: - Spy
-
 extension Test::Test.Reporter {
-    /// A sink that captures all events for test assertions.
     public final class Spy: Test::Test.Reporter.Sink.Implementation, @unchecked Sendable {
         private let _events = Mutex<[Test::Test.Event]>([])
 
@@ -62,7 +43,6 @@ extension Test::Test.Reporter.Spy {
 
     public func finish() async {}
 
-    /// Creates a reporter and the spy that captures its events.
     public static func make() -> (Test::Test.Reporter, Test::Test.Reporter.Spy) {
         let spy = Test::Test.Reporter.Spy()
         let reporter = Test::Test.Reporter {

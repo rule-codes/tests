@@ -1,10 +1,3 @@
-//
-//  Tests.Complexity.Diagnostic Tests.swift
-//  swift-tests
-//
-//  Tests for complexity diagnostic formatting and construction.
-//
-
 import Testing
 import Tests_Test_Support
 
@@ -18,8 +11,6 @@ extension `Tests.Complexity.Diagnostic Tests` {
         @Suite struct Unit {}
     }
 }
-
-// MARK: - Helpers
 
 extension `Tests.Complexity.Diagnostic Tests`.Test {
     static let defaultSizes = [
@@ -64,8 +55,6 @@ extension `Tests.Complexity.Diagnostic Tests`.Test {
         )
     }
 }
-
-// MARK: - Formatted Output
 
 extension `Tests.Complexity.Diagnostic Tests`.Test.Unit {
 
@@ -147,8 +136,6 @@ extension `Tests.Complexity.Diagnostic Tests`.Test.Unit {
         #expect(output.contains("Reasons"))
     }
 }
-
-// MARK: - JSON Output
 
 extension `Tests.Complexity.Diagnostic Tests`.Test.Unit {
 

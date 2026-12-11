@@ -5,20 +5,13 @@ import IEC_80000_13_Formatting
 import Memory_Mapping
 
 extension Tests {
-    /// Errors thrown during performance testing operations.
-    ///
-    /// Composes leaf errors from domain-specific error types.
-    public enum Error: Swift.Error, CustomStringConvertible {
-        /// A benchmark operation failed.
+    @frozen public enum Error: Swift.Error, CustomStringConvertible {
         case benchmarkFailed(Test.Benchmark.Error)
 
-        /// Memory allocation limit was exceeded during test execution.
         case allocationLimitExceeded(test: Swift.String, limit: Int, actual: Int)
 
-        /// Memory leak was detected during test execution.
         case memoryLeakDetected(test: Swift.String, netAllocations: Int, netBytes: Int)
 
-        /// Peak memory limit was exceeded during test execution.
         case peakMemoryExceeded(test: Swift.String, limit: Int, actual: Int)
     }
 }

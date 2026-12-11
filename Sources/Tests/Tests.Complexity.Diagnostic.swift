@@ -3,31 +3,15 @@ import Formatter
 import Test
 
 extension Tests.Complexity {
-    /// Structured complexity diagnostic aggregating classification results.
-    ///
-    /// Built by ``analyze(sizes:warmup:iterations:metric:policy:operation:)``
-    /// and returned directly. Contains the ``Result`` plus everything needed
-    /// to diagnose a complexity regression or understand a classification.
-    ///
-    /// Access the interpreted result via ``result``:
-    /// ```swift
-    /// let diagnostic = try Tests.Complexity.analyze(sizes: [...]) { n in ... }
-    /// #expect(diagnostic.result.isNoWorseThan(.linearithmic))
-    /// ```
-    public struct Diagnostic: Sendable {
-        /// The classification result.
+    @frozen public struct Diagnostic: Sendable {
         public let result: Tests.Complexity.Result
 
-        /// Per-size-point measurements as (size, duration) pairs.
         public let points: [(size: Int, metric: Swift.Duration)]
 
-        /// The metric used for extraction.
         public let metric: Sample.Metric
 
-        /// The policy applied.
         public let policy: Policy
 
-        /// Baseline comparison, populated when a baseline key is provided.
         public var baselineComparison: Baseline.Comparison?
 
         public init(
@@ -48,7 +32,6 @@ extension Tests.Complexity {
 
 extension Tests.Complexity.Diagnostic {
 
-    /// Human-readable formatted diagnostic for console output.
     public func formatted() -> Swift.String {
         let cap = Tests.consoleCapability
         let evidence = result.evidence
@@ -206,7 +189,6 @@ extension Tests.Complexity.Diagnostic {
         return lines.joined(separator: "\n")
     }
 
-    /// Structured JSON block delimited for AI agent parsing.
     public func json() -> Swift.String {
         let evidence = result.evidence
         var json: [Swift.String] = []
